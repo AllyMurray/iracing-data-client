@@ -55,6 +55,23 @@ export function pending(cwd) {
   );
 }
 
+export function releaseMode({ previous, current, hasChangesets, recovery, publishExisting }) {
+  assert.ok(!(recovery && publishExisting), 'Choose recovery or publishing the current version');
+  if (recovery) return 'recover';
+  if (publishExisting) {
+    assert.ok(!hasChangesets, 'Consume pending changesets in a release PR before publishing');
+    return 'publish';
+  }
+  if (previous === current) return 'prepare';
+  for (const version of [previous, current]) assert.match(version, /^\d+\.\d+\.\d+$/);
+  const before = previous.split('.').map(Number);
+  const after = current.split('.').map(Number);
+  const changed = after.findIndex((part, index) => part !== before[index]);
+  assert.ok(after[changed] > before[changed], 'Release version must increase');
+  assert.ok(!hasChangesets, 'Release PR must consume all pending changesets');
+  return 'publish';
+}
+
 export async function prepare(ctx) {
   clean(ctx);
   // Generate and consume the automatic Changeset in the same version commit.
@@ -95,6 +112,22 @@ export async function prepare(ctx) {
   }
 }
 
+export function prepareReleasePullRequest(ctx, repository) {
+  clean(ctx);
+  const base = git(ctx, 'rev-parse', 'HEAD^');
+  const branch = `release/changesets-${base}`;
+  const ref = `refs/heads/${branch}`;
+  if (git(ctx, 'ls-remote', 'origin', ref)) {
+    git(ctx, 'fetch', 'origin', ref);
+    git(ctx, 'diff', '--exit-code', 'FETCH_HEAD', 'HEAD');
+  } else {
+    git(ctx, 'push', 'origin', `HEAD:${ref}`);
+  }
+  // Repository settings prohibit the Actions token from creating PRs. Keep the
+  // version change on a branch and let a maintainer open the normal PR form.
+  return `https://github.com/${repository}/compare/main...${branch}?quick_pull=1`;
+}
+
 function integrity(file) {
   return `sha512-${createHash('sha512').update(readFileSync(file)).digest('base64')}`;
 }
@@ -105,6 +138,7 @@ export function stage(ctx, { repository, runId }) {
   const tag = `${pkg.name}@${pkg.version}`;
   const commit = git(ctx, 'rev-parse', 'HEAD');
   const base = git(ctx, 'rev-parse', 'HEAD^');
+  if (!git(ctx, 'tag', '--list', tag)) git(ctx, 'tag', tag);
   assert.equal(git(ctx, 'rev-parse', `refs/tags/${tag}`), commit);
   mkdirSync(ctx.artifactDir, { recursive: true });
   const tarball = join(ctx.artifactDir, 'package.tgz');
@@ -118,7 +152,7 @@ export function stage(ctx, { repository, runId }) {
     `^${base}`,
   );
   const candidate = {
-    format: 1,
+    format: 2,
     repository,
     runId,
     name: pkg.name,
@@ -135,7 +169,7 @@ export function stage(ctx, { repository, runId }) {
 
 export function verify(ctx) {
   const candidate = json(join(ctx.artifactDir, 'release.json'));
-  assert.equal(candidate.format, 1);
+  assert.equal(candidate.format, 2, 'Recovery requires an artifact from a merged release commit');
   assert.equal(candidate.name, 'iracing-data-client');
   assert.match(candidate.version, /^\d+\.\d+\.\d+$/, 'Only stable releases are supported');
   assert.equal(candidate.tag, `${candidate.name}@${candidate.version}`);
@@ -212,9 +246,9 @@ export async function recover(ctx, repository, runId, githubHeaders, fetcher = f
   assert.equal(candidate.repository, repository);
   assert.equal(candidate.runId, runId);
   assert.equal(
-    candidate.base,
+    candidate.commit,
     source.head_sha,
-    'Candidate must originate from the release run checkout',
+    'Candidate must be the merged commit checked out by the release run',
   );
   restore(ctx, candidate);
 }
@@ -222,6 +256,11 @@ export async function recover(ctx, repository, runId, githubHeaders, fetcher = f
 export function checkRemote(ctx, candidate) {
   git(ctx, 'fetch', 'origin', 'main');
   const main = git(ctx, 'rev-parse', 'FETCH_HEAD');
+  try {
+    git(ctx, 'merge-base', '--is-ancestor', candidate.commit, main);
+  } catch {
+    throw new Error('Release commit must be merged into main before publishing');
+  }
   const tags = git(
     ctx,
     'ls-remote',
@@ -237,70 +276,48 @@ export function checkRemote(ctx, candidate) {
       candidate.commit,
       'Remote release tag conflicts with candidate',
     );
-  if (main === candidate.base) return true;
-  assert.ok(
-    remoteTag,
-    'main advanced before release commit/tag were pushed; reconcile the saved candidate manually',
-  );
-  git(ctx, 'merge-base', '--is-ancestor', candidate.commit, main);
-  return false;
+  return !remoteTag;
 }
 
-// GitHub's built-in Actions app cannot bypass a personal-repository ruleset.
-// Run the normal CI workflow against the exact version commit before publishing.
-export async function validateCandidateCi(ctx, { repository, wait = delay, attempts = 80 }) {
+// Wait for ordinary CI on the merged commit. Dispatching CI on a temporary
+// branch cannot replace the protected-branch merge process.
+export async function validateReleaseCi(ctx, { repository, wait = delay, attempts = 80 }) {
   clean(ctx);
   const candidate = verify(ctx);
   assert.equal(candidate.repository, repository);
   assert.equal(git(ctx, 'rev-parse', 'HEAD'), candidate.commit);
   checkRemote(ctx, candidate);
-  const branch = `release-candidate/${candidate.version}`;
-  git(ctx, 'push', 'origin', `${candidate.commit}:refs/heads/${branch}`);
-  const endpoint = `repos/${repository}/actions/workflows/ci.yml/runs?branch=${encodeURIComponent(branch)}&event=workflow_dispatch&per_page=100`;
+  const endpoint = `repos/${repository}/actions/workflows/ci.yml/runs?head_sha=${candidate.commit}&event=push&per_page=100`;
   const runs = () => JSON.parse(ctx.run('gh', ['api', endpoint])).workflow_runs;
-  const previous = new Set(runs().map((run) => run.id));
-  ctx.run('gh', ['workflow', 'run', 'ci.yml', '--repo', repository, '--ref', branch]);
   for (let attempt = 0; attempt < attempts; attempt++) {
     const run = runs().find(
       (item) =>
-        !previous.has(item.id) &&
-        item.head_sha === candidate.commit &&
-        item.head_branch === branch &&
-        item.event === 'workflow_dispatch',
+        item.head_sha === candidate.commit && item.head_branch === 'main' && item.event === 'push',
     );
     if (run?.status === 'completed') {
-      assert.equal(run.conclusion, 'success', `Candidate CI failed: ${run.html_url}`);
+      assert.equal(run.conclusion, 'success', `Merged release CI failed: ${run.html_url}`);
       const { jobs } = JSON.parse(
         ctx.run('gh', ['api', `repos/${repository}/actions/runs/${run.id}/jobs?per_page=100`]),
       );
       for (const name of ['validate (22.x)', 'validate (24.x)', 'docs']) {
         assert.ok(
-          jobs.some((job) => job.name === name && job.conclusion === 'success'),
-          `Candidate CI must pass ${name}`,
+          jobs.some(
+            (job) =>
+              job.name === name &&
+              job.head_sha === candidate.commit &&
+              job.conclusion === 'success',
+          ),
+          `Merged release CI must pass ${name}`,
         );
       }
-      console.log(`Required candidate CI passed: ${run.html_url}`);
+      console.log(`Merged release CI passed: ${run.html_url}`);
       return;
     }
     await wait(15_000);
   }
   throw new Error(
-    'Timed out waiting for candidate CI; nothing was published. Retry recovery with the original run ID.',
+    'Timed out waiting for merged release CI; nothing was published. Retry recovery with the original run ID.',
   );
-}
-
-function removeCandidateBranch(ctx, candidate) {
-  const ref = `refs/heads/release-candidate/${candidate.version}`;
-  const remote = git(ctx, 'ls-remote', 'origin', ref);
-  if (!remote) return;
-  assert.equal(
-    remote.split(/\s/)[0],
-    candidate.commit,
-    'Candidate branch changed; leave it for manual cleanup',
-  );
-  // The lease protects any work added since the check; it only deletes our
-  // temporary candidate branch and never permits rewriting main or release tags.
-  git(ctx, 'push', `--force-with-lease=${ref}:${candidate.commit}`, 'origin', `:${ref}`);
 }
 
 export async function publish(ctx, { repository, packageLookup, releaseLookup }) {
@@ -308,7 +325,7 @@ export async function publish(ctx, { repository, packageLookup, releaseLookup })
   const candidate = verify(ctx);
   assert.equal(candidate.repository, repository);
   assert.equal(git(ctx, 'rev-parse', 'HEAD'), candidate.commit);
-  const needsPush = checkRemote(ctx, candidate);
+  const needsTag = checkRemote(ctx, candidate);
   const published = await packageLookup(candidate);
   const release = await releaseLookup(candidate);
   if (release) {
@@ -326,7 +343,11 @@ export async function publish(ctx, { repository, packageLookup, releaseLookup })
       'Published npm version differs from saved tarball; refusing to reuse version',
     );
     console.log(`${candidate.tag} already published with matching integrity`);
-  } else {
+  }
+  // Main already contains the release commit. Accept the tag before publishing
+  // so a rejected Git push cannot leave npm ahead of the repository.
+  if (needsTag) git(ctx, 'push', 'origin', `refs/tags/${candidate.tag}`);
+  if (!published) {
     ctx.run('npm', [
       'publish',
       join(ctx.artifactDir, 'package.tgz'),
@@ -337,10 +358,6 @@ export async function publish(ctx, { repository, packageLookup, releaseLookup })
       'public',
     ]);
   }
-  // If main races this push, --atomic rejects both refs. The saved candidate is
-  // retained for reconciliation; never force-push or publish a replacement.
-  if (needsPush)
-    git(ctx, 'push', '--atomic', 'origin', 'HEAD:refs/heads/main', `refs/tags/${candidate.tag}`);
   if (!release)
     ctx.run('gh', [
       'release',
@@ -353,7 +370,6 @@ export async function publish(ctx, { repository, packageLookup, releaseLookup })
       candidate.tag,
       '--generate-notes',
     ]);
-  removeCandidateBranch(ctx, candidate);
 }
 
 function active(value) {
@@ -370,6 +386,25 @@ async function main() {
     Authorization: `Bearer ${process.env.GH_TOKEN}`,
   };
   switch (operation) {
+    case 'mode': {
+      const current = json(join(ctx.cwd, 'package.json')).version;
+      const before = process.env.BEFORE_SHA;
+      const previous =
+        before && !/^0+$/.test(before)
+          ? JSON.parse(git(ctx, 'show', `${before}:package.json`)).version
+          : current;
+      const mode = releaseMode({
+        previous,
+        current,
+        hasChangesets: pending(ctx.cwd),
+        recovery: process.env.RECOVERY_RUN_ID,
+        publishExisting: process.env.PUBLISH_EXISTING === 'true',
+      });
+      if (process.env.GITHUB_ENV) appendFileSync(process.env.GITHUB_ENV, `RELEASE_MODE=${mode}\n`);
+      active(mode !== 'prepare');
+      console.log(`Release mode: ${mode}`);
+      break;
+    }
     case 'pending': {
       const value = pending(ctx.cwd);
       if (process.env.GITHUB_OUTPUT)
@@ -382,9 +417,23 @@ async function main() {
       break;
     case 'stage':
       if (process.env.GITHUB_SHA)
-        assert.equal(git(ctx, 'rev-parse', 'HEAD^'), process.env.GITHUB_SHA);
+        assert.equal(
+          git(ctx, 'rev-parse', process.env.RELEASE_MODE === 'prepare' ? 'HEAD^' : 'HEAD'),
+          process.env.GITHUB_SHA,
+        );
       stage(ctx, { repository, runId: process.env.GITHUB_RUN_ID });
       break;
+    case 'prepare-pr': {
+      assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
+      const url = prepareReleasePullRequest(ctx, repository);
+      console.log(`Open and merge the release PR after CI passes: ${url}`);
+      if (process.env.GITHUB_STEP_SUMMARY)
+        appendFileSync(
+          process.env.GITHUB_STEP_SUMMARY,
+          `[Open the release pull request](${url}). Merge it after CI passes to publish to npm.\n`,
+        );
+      break;
+    }
     case 'recover':
       await recover(ctx, repository, process.env.RECOVERY_RUN_ID, githubHeaders);
       active(true);
@@ -392,7 +441,7 @@ async function main() {
     case 'validate-ci':
       assert.equal(process.env.GITHUB_ACTIONS, 'true');
       assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
-      await validateCandidateCi(ctx, { repository });
+      await validateReleaseCi(ctx, { repository });
       break;
     case 'publish':
       assert.equal(
@@ -413,7 +462,9 @@ async function main() {
       });
       break;
     default:
-      throw new Error('Use pending, prepare, stage, recover, validate-ci, or publish');
+      throw new Error(
+        'Use mode, pending, prepare, prepare-pr, stage, recover, validate-ci, or publish',
+      );
   }
 }
 

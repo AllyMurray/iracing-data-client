@@ -19,16 +19,41 @@ import {
   lookup,
   pending,
   prepare,
+  prepareReleasePullRequest,
   publish,
+  releaseMode,
   recover,
   restore,
   stage,
   verify,
-  validateCandidateCi,
+  validateReleaseCi,
 } from '../scripts/release.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const repository = 'AllyMurray/iracing-data-client';
+
+await test('release modes separate preparation, merged versions and recovery', () => {
+  const input = { previous: '0.5.5', current: '0.5.5', hasChangesets: false };
+  assert.equal(releaseMode(input), 'prepare');
+  assert.equal(releaseMode({ ...input, hasChangesets: true }), 'prepare');
+  assert.equal(releaseMode({ ...input, current: '0.5.6' }), 'publish');
+  assert.equal(releaseMode({ ...input, current: '0.6.0' }), 'publish');
+  assert.equal(releaseMode({ ...input, publishExisting: true }), 'publish');
+  assert.equal(releaseMode({ ...input, recovery: '123' }), 'recover');
+  assert.throws(() => releaseMode({ ...input, current: '0.5.4' }), /must increase/);
+  assert.throws(
+    () => releaseMode({ ...input, current: '0.5.6', hasChangesets: true }),
+    /consume all pending/,
+  );
+  assert.throws(
+    () => releaseMode({ ...input, publishExisting: true, hasChangesets: true }),
+    /Consume pending/,
+  );
+  assert.throws(
+    () => releaseMode({ ...input, recovery: '123', publishExisting: true }),
+    /Choose recovery/,
+  );
+});
 
 // Real Changesets, Bun packing, Git bundles, tags and bare remotes; only npm
 // publication and GitHub release creation are replaced. No registry writes or
@@ -140,11 +165,11 @@ await test('release preparation and recovery', async (t) => {
   );
 
   let index = 0;
-  function scenario() {
+  function scenario({ merged = true } = {}) {
     const remote = join(temporary, `remote-${index}.git`);
     const checkout = join(temporary, `checkout-${index++}`);
     seedGit('init', '--bare', '--initial-branch=main', remote);
-    seedGit('push', remote, `${candidate.base}:refs/heads/main`);
+    seedGit('push', remote, `${merged ? candidate.commit : candidate.base}:refs/heads/main`);
     seedGit('clone', remote, checkout);
     const state = {
       published: null,
@@ -171,8 +196,11 @@ await test('release preparation and recovery', async (t) => {
         if (exe === 'npm' && state.afterPublish) state.afterPublish();
         return '';
       }
-      if (exe === 'git' && args[0] === 'push' && state.failPush)
-        throw new Error('Simulated push failure');
+      if (exe === 'git' && args[0] === 'push') {
+        state.mutations.push([exe, ...args]);
+        assert.ok(!args.some((arg) => arg.includes(':main') || arg.includes(':refs/heads/main')));
+        if (state.failPush) throw new Error('Simulated push failure');
+      }
       return command(cwd, exe, args);
     });
     restore(ctx, candidate);
@@ -184,28 +212,31 @@ await test('release preparation and recovery', async (t) => {
     return { ctx, state, options, remote };
   }
 
-  await t.test('success publishes once and atomically pushes the commit and tag', async () => {
+  await t.test('success accepts the tag before publishing and leaves main unchanged', async () => {
     const { ctx, state, options } = scenario();
     await publish(ctx, options);
     assert.equal(checkRemote(ctx, candidate), false);
     assert.deepEqual(
       state.mutations.map(([exe]) => exe),
-      ['npm', 'gh'],
+      ['git', 'npm', 'gh'],
     );
+    assert.deepEqual(state.mutations[0], ['git', 'push', 'origin', `refs/tags/${candidate.tag}`]);
+    assert.equal(ctx.run('git', ['rev-parse', 'origin/main']), candidate.commit);
     await publish(ctx, options);
-    assert.equal(state.mutations.length, 2, 'Complete release is idempotent');
+    assert.equal(state.mutations.length, 3, 'Complete release is idempotent');
   });
 
-  await t.test('failure after npm publication resumes without republishing', async () => {
+  await t.test('a rejected tag push prevents npm publication and can be retried', async () => {
     const { ctx, state, options } = scenario();
     state.failPush = true;
     await assert.rejects(publish(ctx, options), /Simulated push failure/);
+    assert.equal(state.published, null);
     assert.equal(checkRemote(ctx, candidate), true);
     state.failPush = false;
     await publish(ctx, options);
     assert.deepEqual(
       state.mutations.map(([exe]) => exe),
-      ['npm', 'gh'],
+      ['git', 'git', 'npm', 'gh'],
     );
   });
 
@@ -216,7 +247,7 @@ await test('release preparation and recovery', async (t) => {
     ctx.run('git', ['config', 'user.name', 'Release test']);
     ctx.run('git', ['config', 'user.email', 'release-test@example.invalid']);
     ctx.run('git', ['commit', '--allow-empty', '-m', 'later main work']);
-    ctx.run('git', ['push', 'origin', 'HEAD:main']);
+    command(ctx.cwd, 'git', ['push', 'origin', 'HEAD:main']);
     ctx.run('git', ['checkout', '--detach', candidate.commit]);
     state.failRelease = false;
     await publish(ctx, options);
@@ -258,7 +289,14 @@ await test('release preparation and recovery', async (t) => {
     assert.equal(state.mutations.length, 0);
   });
 
-  await t.test('main moving before publication stops rather than overwrites it', async () => {
+  await t.test('an unmerged release commit cannot publish or create remote tags', async () => {
+    const { ctx, state, options } = scenario({ merged: false });
+    await assert.rejects(publish(ctx, options), /must be merged into main/);
+    assert.equal(state.mutations.length, 0);
+    assert.equal(ctx.run('git', ['ls-remote', 'origin', `refs/tags/${candidate.tag}`]), '');
+  });
+
+  await t.test('main can advance after the release merge without being overwritten', async () => {
     const { ctx, state, options, remote } = scenario();
     const other = join(temporary, 'concurrent-main');
     command(seed, 'git', ['clone', remote, other]);
@@ -266,8 +304,10 @@ await test('release preparation and recovery', async (t) => {
     command(other, 'git', ['config', 'user.email', 'release-test@example.invalid']);
     command(other, 'git', ['commit', '--allow-empty', '-m', 'concurrent main work']);
     command(other, 'git', ['push', 'origin', 'main']);
-    await assert.rejects(publish(ctx, options), /main advanced/);
-    assert.equal(state.mutations.length, 0);
+    const main = command(other, 'git', ['rev-parse', 'HEAD']);
+    await publish(ctx, options);
+    assert.ok(ctx.run('git', ['ls-remote', 'origin', 'refs/heads/main']).startsWith(main));
+    assert.ok(state.published);
   });
 
   await t.test('conflicting remote tag is rejected before publication', async () => {
@@ -283,13 +323,13 @@ await test('release preparation and recovery', async (t) => {
       throw new Error('connection lost after upload');
     };
     await assert.rejects(publish(ctx, options), /connection lost after upload/);
-    assert.equal(checkRemote(ctx, candidate), true);
+    assert.equal(checkRemote(ctx, candidate), false);
     state.afterPublish = undefined;
     await publish(ctx, options);
     assert.equal(state.mutations.filter(([exe]) => exe === 'npm').length, 1);
   });
 
-  await t.test('a real concurrent push rejects both release refs atomically', async () => {
+  await t.test('a concurrent main push during publication is preserved', async () => {
     const { ctx, state, options, remote } = scenario();
     state.afterPublish = () => {
       const other = join(temporary, 'racing-main');
@@ -299,10 +339,15 @@ await test('release preparation and recovery', async (t) => {
       command(other, 'git', ['commit', '--allow-empty', '-m', 'main raced publication']);
       command(other, 'git', ['push', 'origin', 'main']);
     };
-    await assert.rejects(publish(ctx, options), /Command failed/);
-    assert.equal(ctx.run('git', ['ls-remote', 'origin', `refs/tags/${candidate.tag}`]), '');
+    await publish(ctx, options);
+    assert.ok(
+      ctx
+        .run('git', ['ls-remote', 'origin', `refs/tags/${candidate.tag}`])
+        .startsWith(candidate.commit),
+    );
     assert.ok(state.published);
-    assert.equal(state.release, null);
+    assert.ok(state.release);
+    assert.notEqual(checkRemote(ctx, candidate), true);
   });
 
   await t.test('recovery accepts only the original completed main release run', async () => {
@@ -330,7 +375,7 @@ await test('release preparation and recovery', async (t) => {
     const source = {
       path: '.github/workflows/release.yml',
       head_branch: 'main',
-      head_sha: candidate.base,
+      head_sha: candidate.commit,
       event: 'push',
       status: 'completed',
       repository: { full_name: repository },
@@ -350,95 +395,131 @@ await test('release preparation and recovery', async (t) => {
     }
     assert.equal(downloads, 0);
     await assert.rejects(
-      recover(recoveryCtx, repository, '123', {}, fetchRun({ head_sha: candidate.commit })),
-      /Candidate must originate/,
+      recover(recoveryCtx, repository, '123', {}, fetchRun({ head_sha: candidate.base })),
+      /Candidate must be the merged commit/,
     );
     await recover(recoveryCtx, repository, '123', {}, fetchRun());
     assert.equal(ctx.run('git', ['rev-parse', 'HEAD']), candidate.commit);
   });
 
-  await t.test('candidate CI must validate the exact commit and all required jobs', async () => {
-    const { ctx, state, options } = scenario();
-    let polls = 0;
-    const branch = `release-candidate/${candidate.version}`;
-    const oldRun = {
-      id: 1,
-      head_sha: candidate.commit,
-      head_branch: branch,
-      event: 'workflow_dispatch',
-      status: 'completed',
-      conclusion: 'success',
-    };
-    const ci = context(ctx.cwd, artifactDir, (cwd, exe, args) => {
-      if (exe !== 'gh') return command(cwd, exe, args);
-      if (args[0] === 'workflow') {
-        assert.deepEqual(args, [
-          'workflow',
-          'run',
-          'ci.yml',
-          '--repo',
-          repository,
-          '--ref',
-          branch,
-        ]);
-        return '';
-      }
-      if (args[1].includes('/jobs?'))
-        return JSON.stringify({
-          jobs: ['validate (22.x)', 'validate (24.x)', 'docs'].map((name) => ({
-            name,
-            conclusion: 'success',
-          })),
-        });
-      polls++;
-      return JSON.stringify({
-        workflow_runs:
-          polls === 1 ? [oldRun] : [{ ...oldRun, id: 2, html_url: 'https://example.invalid/ci/2' }],
-      });
-    });
-    await validateCandidateCi(ci, { repository, wait: async () => {}, attempts: 2 });
-    assert.equal(polls, 2, 'Do not accept an older CI run as the new dispatch');
+  await t.test('release preparation pushes only a branch and provides a repeatable PR link', () => {
+    const { ctx, state } = scenario({ merged: false });
+    const url = prepareReleasePullRequest(ctx, repository);
+    assert.match(url, /compare\/main\.\.\.release\/changesets-/);
+    assert.equal(prepareReleasePullRequest(ctx, repository), url);
+    assert.equal(state.published, null);
+    assert.equal(state.mutations.length, 1, 'An unchanged retry reuses the existing branch');
     assert.ok(
-      ctx.run('git', ['ls-remote', 'origin', `refs/heads/${branch}`]).startsWith(candidate.commit),
+      ctx.run('git', ['ls-remote', 'origin', 'refs/heads/main']).startsWith(candidate.base),
     );
-    await publish(ctx, options);
-    assert.equal(ctx.run('git', ['ls-remote', 'origin', `refs/heads/${branch}`]), '');
-    assert.equal(state.mutations.filter(([exe]) => exe === 'npm').length, 1);
+    assert.equal(ctx.run('git', ['ls-remote', 'origin', `refs/tags/${candidate.tag}`]), '');
   });
 
-  await t.test('failed, incomplete, or wrong-commit candidate CI stops finalization', async () => {
-    const { ctx, state } = scenario();
-    for (const mode of ['failure', 'missing-job', 'wrong-commit']) {
+  await t.test('a squash-merged release is packed and tagged at its actual main commit', () => {
+    const { ctx, remote } = scenario({ merged: false });
+    prepareReleasePullRequest(ctx, repository);
+    const merged = join(temporary, 'squash-merge');
+    command(seed, 'git', ['clone', remote, merged]);
+    command(merged, 'git', ['config', 'user.name', 'Release test']);
+    command(merged, 'git', ['config', 'user.email', 'release-test@example.invalid']);
+    command(merged, 'git', ['merge', '--squash', `origin/release/changesets-${candidate.base}`]);
+    command(merged, 'git', ['commit', '-m', 'Merge release PR']);
+    command(merged, 'git', ['push', 'origin', 'main']);
+    symlinkSync(join(root, 'node_modules'), join(merged, 'node_modules'), 'dir');
+    cpSync(join(root, 'lib'), join(merged, 'lib'), { recursive: true });
+    const mergedCtx = context(merged, join(temporary, 'merged-candidate'));
+    const saved = stage(mergedCtx, { repository, runId: '789' });
+    assert.notEqual(saved.commit, candidate.commit);
+    assert.equal(checkRemote(mergedCtx, saved), true);
+    assert.equal(saved.commit, command(merged, 'git', ['rev-parse', 'HEAD']));
+  });
+
+  await t.test(
+    'ordinary main CI must validate the exact merged commit and all required jobs',
+    async () => {
+      const { ctx, state, options } = scenario();
       let polls = 0;
+      const run = {
+        id: 1,
+        head_sha: candidate.commit,
+        head_branch: 'main',
+        event: 'push',
+        status: 'completed',
+        conclusion: 'success',
+      };
       const ci = context(ctx.cwd, artifactDir, (cwd, exe, args) => {
         if (exe !== 'gh') return command(cwd, exe, args);
-        if (args[0] === 'workflow') return '';
+        assert.equal(args[0], 'api', 'Publishing must not dispatch a replacement for main CI');
         if (args[1].includes('/jobs?'))
-          return JSON.stringify({ jobs: [{ name: 'docs', conclusion: 'success' }] });
+          return JSON.stringify({
+            jobs: ['validate (22.x)', 'validate (24.x)', 'docs'].map((name) => ({
+              name,
+              head_sha: candidate.commit,
+              conclusion: 'success',
+            })),
+          });
+        polls++;
         return JSON.stringify({
           workflow_runs:
-            polls++ === 0
-              ? []
-              : [
-                  {
-                    id: 3,
-                    head_sha: mode === 'wrong-commit' ? candidate.base : candidate.commit,
-                    head_branch: `release-candidate/${candidate.version}`,
-                    event: 'workflow_dispatch',
-                    status: 'completed',
-                    conclusion: mode === 'failure' ? 'failure' : 'success',
-                    html_url: 'https://example.invalid/ci/3',
-                  },
-                ],
+            polls === 1
+              ? [{ ...run, status: 'in_progress' }]
+              : [{ ...run, html_url: 'https://example.invalid/ci/2' }],
         });
       });
-      await assert.rejects(
-        validateCandidateCi(ci, { repository, wait: async () => {}, attempts: 1 }),
-        /Candidate CI failed|must pass|Timed out/,
-      );
-    }
-    assert.equal(state.mutations.length, 0);
-  });
+      await validateReleaseCi(ci, { repository, wait: async () => {}, attempts: 2 });
+      assert.equal(polls, 2, 'Wait until CI for the merged commit completes');
+      assert.equal(state.mutations.length, 0);
+      await publish(ctx, options);
+      assert.equal(state.mutations.filter(([exe]) => exe === 'npm').length, 1);
+    },
+  );
+
+  await t.test(
+    'failed, incomplete, wrong-commit or manually dispatched CI cannot authorize publishing',
+    async () => {
+      const { ctx, state } = scenario();
+      for (const mode of [
+        'failure',
+        'missing-job',
+        'wrong-commit',
+        'wrong-job-commit',
+        'dispatch',
+        'wrong-branch',
+      ]) {
+        const ci = context(ctx.cwd, artifactDir, (cwd, exe, args) => {
+          if (exe !== 'gh') return command(cwd, exe, args);
+          if (args[1].includes('/jobs?'))
+            return JSON.stringify({
+              jobs: ['validate (22.x)', 'validate (24.x)', 'docs']
+                .filter((name) => mode !== 'missing-job' || name === 'docs')
+                .map((name) => ({
+                  name,
+                  head_sha: mode === 'wrong-job-commit' ? candidate.base : candidate.commit,
+                  conclusion: 'success',
+                })),
+            });
+          return JSON.stringify({
+            workflow_runs: [
+              {
+                id: 3,
+                head_sha: mode === 'wrong-commit' ? candidate.base : candidate.commit,
+                head_branch: mode === 'wrong-branch' ? 'feature' : 'main',
+                event: mode === 'dispatch' ? 'workflow_dispatch' : 'push',
+                status: 'completed',
+                conclusion: mode === 'failure' ? 'failure' : 'success',
+                html_url: 'https://example.invalid/ci/3',
+              },
+            ],
+          });
+        });
+        await assert.rejects(
+          validateReleaseCi(ci, { repository, wait: async () => {}, attempts: 1 }),
+          /Merged release CI failed|must pass|Timed out/,
+        );
+      }
+      assert.equal(state.mutations.length, 0);
+    },
+  );
 
   await t.test('tampered recovery tarball is rejected', () => {
     const copy = join(temporary, 'tampered');
@@ -446,6 +527,16 @@ await test('release preparation and recovery', async (t) => {
     writeFileSync(join(copy, 'package.tgz'), 'not the original archive');
     assert.throws(() => verify(context(seed, copy)), /integrity mismatch/);
   });
+
+  await t.test(
+    'legacy artifacts from the publish-before-merge workflow require manual reconciliation',
+    () => {
+      const copy = join(temporary, 'legacy');
+      cpSync(artifactDir, copy, { recursive: true });
+      writeFileSync(join(copy, 'release.json'), JSON.stringify({ ...candidate, format: 1 }));
+      assert.throws(() => verify(context(seed, copy)), /artifact from a merged release commit/);
+    },
+  );
 });
 
 await test('only HTTP 404 means a package or release is absent', async () => {
