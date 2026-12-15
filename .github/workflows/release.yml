@@ -6,9 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       recovery_run_id:
-        description: Original release run ID whose saved candidate should be resumed
+        description: Release run ID whose exact saved tarball should be resumed
         required: false
         type: string
+      publish_existing:
+        description: Publish the current merged version without preparing a release PR
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: release-main
@@ -30,7 +35,7 @@ jobs:
       docs_ref: ${{ steps.docs.outputs.ref }}
     permissions:
       contents: write
-      actions: write
+      actions: read
       id-token: write
     env:
       CI: 'true'
@@ -58,12 +63,18 @@ jobs:
       - name: Set up pinned Bun
         run: npm install --global "bun@$(cat "$GITHUB_WORKSPACE/.bun-version")"
 
+      - name: Decide release mode
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          PUBLISH_EXISTING: ${{ inputs.publish_existing }}
+        run: node scripts/release.mjs mode
+
       - name: Restore saved release candidate
-        if: env.RECOVERY_RUN_ID != ''
+        if: env.RELEASE_MODE == 'recover'
         run: node scripts/release.mjs recover
 
       - name: Audit restored release candidate
-        if: env.RECOVERY_RUN_ID != ''
+        if: env.RELEASE_MODE == 'recover'
         run: |
           bun audit
           bun audit --cwd docs-site
@@ -71,12 +82,12 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Prepare runtime Changeset, version packages and create local tag
-        if: env.RECOVERY_RUN_ID == ''
+      - name: Prepare version changes for a release pull request
+        if: env.RELEASE_MODE == 'prepare'
         run: node scripts/release.mjs prepare
 
       - name: Audit versioned release candidate
-        if: env.RELEASE_ACTIVE == 'true' && env.RECOVERY_RUN_ID == ''
+        if: env.RELEASE_ACTIVE == 'true' && env.RELEASE_MODE != 'recover'
         run: bun audit
 
       - name: Build versioned package
@@ -96,7 +107,7 @@ jobs:
         run: bun run test
 
       - name: Pack release and save exact commit
-        if: env.RELEASE_ACTIVE == 'true' && env.RECOVERY_RUN_ID == ''
+        if: env.RELEASE_ACTIVE == 'true' && env.RELEASE_MODE != 'recover'
         run: node scripts/release.mjs stage
 
       - name: Test the exact release tarball
@@ -122,7 +133,7 @@ jobs:
       # This must succeed before npm publishing. Recovery downloads the original
       # artifact; it never overwrites it or repacks the version being recovered.
       - name: Save recovery artifact
-        if: env.RELEASE_ACTIVE == 'true' && env.RECOVERY_RUN_ID == ''
+        if: env.RELEASE_ACTIVE == 'true' && env.RELEASE_MODE == 'publish'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: release-candidate
@@ -133,16 +144,20 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      - name: Validate saved candidate in required CI
-        if: env.RELEASE_ACTIVE == 'true'
+      - name: Prepare release pull request branch and link
+        if: env.RELEASE_ACTIVE == 'true' && env.RELEASE_MODE == 'prepare'
+        run: node scripts/release.mjs prepare-pr
+
+      - name: Wait for CI on the merged release commit
+        if: env.RELEASE_ACTIVE == 'true' && env.RELEASE_MODE != 'prepare'
         run: node scripts/release.mjs validate-ci
 
       - name: Update npm for trusted publishing
-        if: env.RELEASE_ACTIVE == 'true'
+        if: env.RELEASE_ACTIVE == 'true' && env.RELEASE_MODE != 'prepare'
         run: npm install -g npm@latest
 
       - name: Publish and finalize release
-        if: env.RELEASE_ACTIVE == 'true'
+        if: env.RELEASE_ACTIVE == 'true' && env.RELEASE_MODE != 'prepare'
         run: node scripts/release.mjs publish
 
       - name: Select documentation deployment
@@ -153,13 +168,15 @@ jobs:
         run: |
           # Recovery may finalize an older release after main has advanced.
           # Deploy current main in that case, rather than roll Pages back.
-          if [ -n "$RECOVERY_RUN_ID" ]; then
+          if [ "$RELEASE_MODE" = 'recover' ]; then
             git fetch origin main
             echo "ref=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           elif [ "$RELEASE_ACTIVE" = 'true' ] || [ "$EVENT_NAME" = 'workflow_dispatch' ] \
             || [ -z "$BEFORE_SHA" ] || [[ "$BEFORE_SHA" =~ ^0+$ ]] \
             || ! git diff --quiet "$BEFORE_SHA" HEAD -- docs-site/ .github/workflows/deploy-docs.yml; then
-            echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            # Preparation has an unmerged local version commit. Deploy the
+            # triggering main commit, never that release-PR candidate.
+            echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           fi
 
   docs:
