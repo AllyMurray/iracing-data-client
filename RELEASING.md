@@ -21,6 +21,20 @@ exact merged commit. The workflow never pushes a version commit directly to
 Preparing a release does not publish a package or push a release tag. Documentation
 deployments use a commit already on `main`.
 
+## Integration credentials
+
+Release integration tests use the same configuration as the credential keepalive
+workflow: the `IRACING_USERNAME` repository variable and the `IRACING_PASSWORD`
+and `IRACING_KEEPALIVE_CLIENTS` secrets. The first enabled OAuth client in the
+JSON list supplies the client ID and secret. Missing or invalid configuration
+fails the release before publication.
+
+To validate these GitHub-hosted credentials without publishing, manually run the
+`iRacing Credential Keepalive` workflow with `integration_tests` enabled.
+
+For local runs, `bun run test:integration` continues to load dotenvx configuration
+and supports individual `IRACING_CLIENT_ID` and `IRACING_CLIENT_SECRET` values.
+
 ## Recover an interrupted publication
 
 Run the `release` workflow on `main` with `recovery_run_id` set to the original
