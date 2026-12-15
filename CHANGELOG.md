@@ -1,5 +1,15 @@
 # iracing-data-client
 
+## 0.5.6
+
+### Patch Changes
+
+- Update runtime dependencies since iracing-data-client@0.5.5.
+
+  - `@http-client-toolkit/core` (dependencies): `5.0.2` → `5.0.3`.
+  - Refresh locked runtime dependencies, including transitive resolutions.
+- 5b8311f: Update @http-client-toolkit/core to 5.0.3 to support browser request hashing without Node.js crypto.
+
 ## 0.5.5
 
 ### Patch Changes
