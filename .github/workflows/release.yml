@@ -114,21 +114,13 @@ jobs:
         if: env.RELEASE_ACTIVE == 'true'
         run: bun run test:package:artifacts --tarball "$RELEASE_DIR/package.tgz"
 
-      - name: Restore encrypted .env
-        if: env.RELEASE_ACTIVE == 'true'
-        run: printf '%s\n' "$DOTENV_ENV_FILE" > .env
-        env:
-          DOTENV_ENV_FILE: ${{ secrets.DOTENV_ENV_FILE }}
-
       - name: Integration tests
         if: env.RELEASE_ACTIVE == 'true'
-        run: bun run test:integration
+        run: node scripts/run-integration-tests.mjs
         env:
-          DOTENV_PRIVATE_KEY: ${{ secrets.DOTENV_PRIVATE_KEY }}
-
-      - name: Remove restored environment file
-        if: always()
-        run: rm -f .env
+          IRACING_USERNAME: ${{ vars.IRACING_USERNAME }}
+          IRACING_PASSWORD: ${{ secrets.IRACING_PASSWORD }}
+          IRACING_KEEPALIVE_CLIENTS: ${{ secrets.IRACING_KEEPALIVE_CLIENTS }}
 
       # This must succeed before npm publishing. Recovery downloads the original
       # artifact; it never overwrites it or repacks the version being recovered.
