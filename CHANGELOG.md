@@ -1,5 +1,18 @@
 # iracing-data-client
 
+## 0.6.0
+
+### Minor Changes
+
+- 9daf7e8: Pace Data API requests by default using response headers, including signed JSON and CSV downloads. Reserve 10% headroom and wait for capacity by default. Set `rateLimit: { pacer: false, throw: true }` to opt out and keep fail-fast cooldown handling. Add configurable quota grouping and upgrade HTTP Client Toolkit to 5.2.0. Use the store’s optional `acquireWithWindow` result to renew expired capacity without charging twice after a delayed write.
+
+### Patch Changes
+
+- Update runtime dependencies since iracing-data-client@0.5.6.
+  
+  - `@http-client-toolkit/core` (dependencies): `5.0.3` → `5.2.0`.
+  - Refresh locked runtime dependencies, including transitive resolutions.
+
 ## 0.5.6
 
 ### Patch Changes
