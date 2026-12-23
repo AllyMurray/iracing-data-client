@@ -11,11 +11,15 @@ import {
 /** Response pacing is independent of the optional local rate-limit store. */
 export interface IRacingRateLimitOptions extends Omit<
   HttpClientRateLimitOptions,
-  'store' | 'pacer'
+  'store' | 'pacer' | 'throw' | 'resetFormat'
 > {
-  /** Fraction of the advertised total reserved by the built-in pacer. Defaults to 0.1. */
+  /** Reject blocked requests locally instead of waiting. Defaults to false (wait). */
+  throw?: boolean;
+  /** Interpret reset headers as epoch seconds by default, or auto-detect with pacer: false. */
+  resetFormat?: NonNullable<HttpClientRateLimitOptions['resetFormat']>;
+  /** Fraction of the total reserved by the built-in pacer, from 0 up to but excluding 1. Defaults to 0.1. */
   headroom?: number;
-  /** Supply a shared pacer or set false to disable pacing while retaining cooldowns. */
+  /** Defaults to per-client pacing. Supply a pacer with its own headroom or set false to keep only cooldowns and any store. */
   pacer?: ResponsePacer | false;
 }
 

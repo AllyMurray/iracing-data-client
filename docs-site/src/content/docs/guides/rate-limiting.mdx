@@ -1,474 +1,299 @@
 ---
 title: Rate Limiting
-description: Understanding and handling API rate limits effectively
+description: Learn how the iRacing Data Client paces requests, handles HTTP 429, and shares quotas across clients.
 ---
 
-import { Tabs, TabItem, Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-The SDK automatically spreads Data API requests over the remaining quota window. It reserves **10% of the advertised limit** and waits up to 60 seconds per limit check. No store is required. Retrying a failed request remains opt-in.
+**The SDK paces Data API requests automatically.** It reserves 10% of the advertised quota and waits up to 60 seconds per limit check. You can use it without a store. Retrying a failed request is opt-in.
+
+Reuse one client for calls that share a quota. The examples use your [OAuth configuration](/iracing-data-client/getting-started/authentication/) as `auth`.
+
+```typescript wrap
+import { IRacingDataClient } from 'iracing-data-client';
+
+const iracing = new IRacingDataClient({ auth });
+const tracks = await iracing.track.get();
+```
+
+| What do you need? | What to use |
+| --- | --- |
+| Spread requests across the quota window | [Built-in pacing](#how-pacing-works) |
+| Reserve more capacity or reject a blocked call | [Rate limit options](#configuration) |
+| Try again after a failed request | [Automatic retries](#automatic-retries) |
+| Cap requests before the first response | [A local store](#pluggable-rate-limit-store) |
+| Coordinate several clients | [Shared quotas](#group-endpoints-by-quota) |
+| Find out why a call waited or failed | [Lifecycle events](#monitoring-rate-limits) |
 
 ## How pacing works
 
-The SDK reads the [iRacing Data API rate-limit headers](https://forums.iracing.com/discussion/15068/general-availability-of-data-api/p1) before downloading linked JSON or CSV. A failed download still counts against the API quota.
+iRacing can change the quota. The SDK reads the [Data API response headers](https://forums.iracing.com/discussion/15068/general-availability-of-data-api/p1) on each request, including before fetching linked JSON or CSV. A failed download still costs the original API request.
 
-| Header | How the SDK uses it |
+| Header | Meaning |
 | --- | --- |
-| `X-RateLimit-Limit` | Calculates reserved capacity, rounded up to whole requests |
-| `X-RateLimit-Remaining` | Determines how many requests can still be sent |
-| `X-RateLimit-Reset` | Sets the reset time in Unix seconds |
-| `Retry-After` | Sets a server cooldown |
+| `X-RateLimit-Limit` | Total requests allowed in the window |
+| `X-RateLimit-Remaining` | Unused requests in this window |
+| `X-RateLimit-Reset` | Time the window resets, in Unix seconds |
+| `Retry-After` | Server cooldown in seconds or as an HTTP date |
 
-With 100 total, 40 remaining and 30 seconds until reset, the SDK reserves 10 requests and spaces the other 30 roughly one second apart. Before a usable remaining count and reset arrive, concurrent requests can run together. Add a local store if you need a fixed ceiling during that time.
+**Example.** With 100 total, 40 remaining and 30 seconds to reset, the default reserve is 10. With no other requests in flight, the SDK spaces the 30 usable requests roughly one second apart.
 
-```typescript
-import { IRacingDataClient, type AuthConfig } from 'iracing-data-client';
+| Headroom | Reserved | Usable |
+| --- | ---: | ---: |
+| `0` | 0 | 40 |
+| `0.1` (default) | 10 | 30 |
+| `0.15` | 15 | 25 |
+| `0.4` | 40 | 0 |
 
-function createClient(auth: AuthConfig) {
-  return new IRacingDataClient({
-    auth,
-    rateLimit: { headroom: 0.15, maxWaitTime: 30_000 },
-  });
-}
-```
+The SDK rounds the reserve up to whole requests and accounts for requests still in flight. If the total is missing, it uses the remaining count without a reserve. Once usable capacity reaches zero, calls wait for the reset, subject to the wait budget.
 
-- `headroom` accepts a fraction from 0 inclusive to 1 exclusive. Zero keeps pacing active without reserving slots. Without a reported total the pacer uses the remaining count alone.
-- `throw: true` rejects a blocked request immediately. Local rejections and wait timeouts happen before a response and do not have HTTP status 429.
-- `pacer: false` turns off pacing while keeping server cooldowns and any configured store. With pacing disabled, the SDK automatically detects relative and absolute reset times unless you set `resetFormat`. Use `{ pacer: false, throw: true }` for the previous fail-fast behaviour.
-- A custom `pacer` from `@http-client-toolkit/core` can share an allowance across clients in one process. It manages its own headroom. The SDK uses epoch seconds by default and accepts the toolkit's `headers` aliases and `resetFormat` options.
+**Before the first usable response**, concurrent calls can start together. Pacing needs both a remaining count and a future reset. A local store can enforce a ceiling from the first call.
 
-## Group endpoints by quota
+A **server cooldown** pauses requests for the same quota key. The SDK honours `Retry-After`. Without it, a valid reset time can set a cooldown on HTTP 429, HTTP 503 or zero remaining capacity. Cooldowns still apply when pacing and retries are disabled.
 
-The default resource key is the URL origin, so Data API routes share one budget per client. Separate routes only when you know they have independent quotas. For example, if one route has its own allowance, keep the others grouped and omit query parameters from the key.
+## Configuration
 
-```typescript
+Pass `rateLimit` when creating the client. For example, reserve 15% and allow up to 30 seconds for each limit check.
+
+```typescript wrap
 const iracing = new IRacingDataClient({
   auth,
-  resourceKeyResolver(url) {
-    const { origin, pathname } = new URL(url);
-    return pathname === '/data/results/get' ? origin + pathname : origin;
-  },
+  rateLimit: { headroom: 0.15, maxWaitTime: 30_000 },
 });
 ```
 
-This example illustrates configuration. It makes no assumption about the actual quota assigned to that route. The resolver also determines local store keys, cooldowns and pending request counts.
+The exported `IRacingRateLimitOptions` type describes these SDK settings.
 
-## Pluggable Rate Limit Store
+| Option | Default | Behaviour |
+| --- | --- | --- |
+| `headroom` | `0.1` | Built-in reserve fraction from 0 up to, but excluding, 1. Zero keeps pacing active. |
+| `maxWaitTime` | `60_000` | Milliseconds per limit check. A call with several checks or retries can take longer. |
+| `throw` | `false` | Set to `true` to reject a blocked attempt locally instead of waiting. |
+| `pacer` | Per-client memory pacer | Supply a shared pacer or set to `false` to disable pacing. |
+| `resetFormat` | `epoch-seconds` | Defaults to `auto` when pacing is disabled. |
+| `headers` | Standard names | [Additional header names](#header-aliases-and-reset-formats) to try first. |
+| `defaultConfig` | Store default | Fallback window and limit for a configurable store. |
+| `configs` | None | Map of quota keys to store limits. |
 
-<Aside type="tip">
-  Install `@http-client-toolkit/store-memory`, `@http-client-toolkit/store-sqlite`, `@http-client-toolkit/store-dynamodb`, or another compatible toolkit store package separately if you want a ready-made rate limit store.
-</Aside>
+### Migrating from 0.5.x
 
-Instead of building your own rate limiter, you can provide a store that the SDK's underlying `HttpClient` will use to throttle requests automatically:
+Version 0.6.0 enables pacing and waiting by default. If your application handles blocked calls itself, use `rateLimit: { throw: true }` to keep pacing and reject calls that would need to wait.
 
-```typescript
-import { IRacingDataClient } from 'iracing-data-client';
-import { InMemoryRateLimitStore } from '@http-client-toolkit/store-memory';
+To restore the earlier fail-fast behaviour, disable pacing as well. Server cooldowns and any configured store still apply.
 
+```typescript wrap
 const iracing = new IRacingDataClient({
-  auth: { /* ... */ },
-  stores: {
-    rateLimit: new InMemoryRateLimitStore({
-      defaultConfig: { limit: 100, windowMs: 60_000 }
-    })
-  },
-  rateLimit: {
-    throw: false,
-    maxWaitTime: 60_000
-  }
+  auth,
+  rateLimit: { pacer: false, throw: true },
 });
-
-// Requests now wait locally when the configured store is exhausted
-const data = await iracing.member.info();
 ```
 
-The local limit above is illustrative. Both the store and response pacing apply when configured together. Requests sharing a pacer and quota key take turns checking the store until each request starts. They can still have multiple responses in flight. A rejected store check leaves the server budget intact. With `throw: true`, a competing request fails immediately while another request is awaiting admission for the same key.
+## Detecting rate limits
 
-### Store charges across a reset
+An **HTTP 429** means iRacing rejected an attempt. If retries are disabled or the final response is 429, the SDK throws an `IRacingError` with `isRateLimited` set to `true`.
 
-Use version 5.2.0 or later of the toolkit’s memory, SQLite or DynamoDB store for this feature. With pacing enabled, the SDK prefers the optional `acquireWithWindow(resource, priority?)` method. A successful result includes the expiry of the slot actually charged. Return `false` when the store refuses the request. Compute the expiry as part of the write, since a separate status read can describe a different window.
-
-For example, a request starts at 12:00:59 and the store replies at 12:01:01. In a one-minute fixed window, the SDK handles the two possible results differently.
-
-| Store result | SDK action |
-| --- | --- |
-| `{ resetTime: new Date('2026-01-01T12:01:00Z') }` | The charge expired. Request capacity in the new window. |
-| `{ resetTime: new Date('2026-01-01T12:02:00Z') }` | The store charged the new window. Use that slot without charging again. |
-
-Legacy stores that expose only `acquire` or `canProceed` and `record` still work. The SDK reads `getStatus().resetTime` before charging. If a legacy write spans a reset, its result cannot identify which window it charged. To protect the limit the SDK requests fresh capacity, which can cost an extra slot or cause a fail-fast rejection. Implement `acquireWithWindow` to remove that ambiguity.
-
-The SDK checks the OAuth token again before sending. If a server cooldown arrives during a pacing wait, it takes effect immediately, even while the store is saving it. The final pacing check reports waits and rejections through `rateLimit:wait` and `rateLimit:throw` with the original request ID.
-
-The built-in pacer previews capacity before the store charges a request. For custom pacers, implement the toolkit’s optional `checkSlot` method to enable that preview. Without it, waiting mode checks the store first and a pacing timeout can cost a local slot. Fail-fast mode checks an acquire-only pacer first. Because an acquire-only reservation cannot be rescheduled after a slow store check, this combination permits one request per key until the API response arrives. Competing fail-fast requests are rejected before reaching the store. The 1 ms retry hint for this case indicates local contention and does not predict when the request will finish. Implement its `cancel` method to release the reservation if the store refuses it. A store cannot refund a slot if a request is cancelled after admission.
-
-Check the [`http-client-toolkit` repository](https://github.com/AllyMurray/http-client-toolkit) for available store packages, or implement the `RateLimitStore` interface yourself.
-
-## Detecting Rate Limits
-
-The SDK throws an `IRacingError` when the API returns a 429 status:
-
-```typescript
-import { IRacingDataClient, IRacingError } from 'iracing-data-client';
+```typescript wrap
+import { IRacingError } from 'iracing-data-client';
 
 try {
-  const data = await iracing.track.get();
+  await iracing.track.get();
 } catch (error) {
   if (error instanceof IRacingError && error.isRateLimited) {
-    console.log('Rate limit exceeded!');
-    console.log('Status:', error.status); // 429
+    console.warn('iRacing returned HTTP 429');
   }
+  throw error;
 }
 ```
 
-## Retry and Rate Limit Strategies
+A **local rejection** occurs before the attempt reaches iRacing. A full store, a pacing delay or a cooldown can trigger it with `throw: true`. In waiting mode, a check can exceed `maxWaitTime`. These errors have no HTTP 429 status. Use [events](#monitoring-rate-limits) to diagnose the cause and propagate unexpected errors to your caller.
 
-### Strategy 1: Built-In Retry with Backoff
+## Automatic retries
 
-Enable built-in retry for transient failures, including 429 and 5xx responses:
+Waiting for capacity delays an attempt. Retrying sends another attempt after a failure. Enable retries separately with the top-level `retry` option.
 
-```typescript
-import { DEFAULT_RETRY_OPTIONS, IRacingDataClient } from 'iracing-data-client';
+```typescript wrap
+import { DEFAULT_RETRY_OPTIONS } from 'iracing-data-client';
 
 const iracing = new IRacingDataClient({
-  auth: { /* ... */ },
-  retry: DEFAULT_RETRY_OPTIONS
+  auth,
+  retry: DEFAULT_RETRY_OPTIONS,
 });
-
-const data = await iracing.track.get();
 ```
 
-### Strategy 2: Manual Rate Limiter
+The preset allows **three retries** (up to four attempts) for eligible network errors and HTTP 429, 500, 502, 503 and 504. It uses exponential backoff with full jitter, a one-second base delay and a 30-second backoff cap. A longer `Retry-After` takes precedence. Each retry must also pass the rate limit checks.
 
-If you do not provide a `stores.rateLimit` implementation, you can wrap calls with your own concurrency control:
+## Pluggable rate limit store
 
-```typescript
-class RateLimiter {
-  private queue: Array<() => void> = [];
-  private running = 0;
+Add `stores.rateLimit` when your application needs a ceiling of its own. Both the store and server pacing apply. The example limit of 20 requests per minute is an application choice. Substitute a limit appropriate for your workload.
 
-  constructor(
-    private maxConcurrent = 2,
-    private minTime = 100 // ms between requests
-  ) {}
-
-  async execute<T>(fn: () => Promise<T>): Promise<T> {
-    await this.waitForSlot();
-
-    this.running++;
-    const startTime = Date.now();
-
-    try {
-      return await fn();
-    } finally {
-      const elapsed = Date.now() - startTime;
-      if (elapsed < this.minTime) {
-        await new Promise((r) => setTimeout(r, this.minTime - elapsed));
-      }
-
-      this.running--;
-      this.processQueue();
-    }
-  }
-
-  private waitForSlot(): Promise<void> {
-    if (this.running < this.maxConcurrent) {
-      return Promise.resolve();
-    }
-
-    return new Promise((resolve) => {
-      this.queue.push(resolve);
-    });
-  }
-
-  private processQueue() {
-    if (this.queue.length > 0 && this.running < this.maxConcurrent) {
-      const next = this.queue.shift();
-      next?.();
-    }
-  }
-}
-
-// Usage
-const limiter = new RateLimiter(2, 100);
-
-const results = await Promise.all([
-  limiter.execute(() => iracing.car.get()),
-  limiter.execute(() => iracing.track.get()),
-  limiter.execute(() => iracing.series.get()),
-]);
-```
-
-### Strategy 3: Token Bucket
-
-For more explicit request pacing, use a token bucket wrapper:
-
-```typescript
-class TokenBucket {
-  private tokens: number;
-  private lastRefill: number;
-
-  constructor(
-    private capacity = 10,
-    private refillRate = 1, // tokens per second
-    private refillInterval = 1000 // ms
-  ) {
-    this.tokens = capacity;
-    this.lastRefill = Date.now();
-  }
-
-  async acquire(tokens = 1): Promise<void> {
-    await this.refill();
-
-    while (this.tokens < tokens) {
-      await new Promise((r) => setTimeout(r, this.refillInterval));
-      await this.refill();
-    }
-
-    this.tokens -= tokens;
-  }
-
-  private async refill() {
-    const now = Date.now();
-    const elapsed = now - this.lastRefill;
-    const tokensToAdd = Math.floor((elapsed / 1000) * this.refillRate);
-
-    if (tokensToAdd > 0) {
-      this.tokens = Math.min(this.capacity, this.tokens + tokensToAdd);
-      this.lastRefill = now;
-    }
-  }
-
-  getAvailableTokens(): number {
-    return this.tokens;
-  }
-}
-
-// Usage
-const bucket = new TokenBucket(10, 2); // 10 tokens, 2/sec refill
-
-async function makeRequest() {
-  await bucket.acquire(1);
-  return iracing.track.get();
-}
-```
-
-## Batch Processing
-
-Reduce API calls by batching requests:
+Install the store package shown in your chosen example and its required dependencies. Use Toolkit 5.2.0 or later for accurate charging across resets.
 
 <Tabs>
-  <TabItem label="Member Batching">
-    ```typescript
-    // Instead of multiple individual requests
-    const member1 = await iracing.member.get({ custIds: [123456] });
-    const member2 = await iracing.member.get({ custIds: [789012] });
+  <TabItem label="Memory">
+    Use one store in a single process.
 
-    // Use a single batched request (up to 50 IDs)
-    const allMembers = await iracing.member.get({
-      custIds: [123456, 789012, 345678],
+    ```typescript wrap
+    import {
+      InMemoryRateLimitStore,
+    } from '@http-client-toolkit/store-memory';
+
+    const store = new InMemoryRateLimitStore({
+      defaultConfig: { limit: 20, windowMs: 60_000 },
     });
     ```
   </TabItem>
-  <TabItem label="Chunked Processing">
-    ```typescript
-    async function processInChunks<T, R>(
-      items: T[],
-      processor: (item: T) => Promise<R>,
-      chunkSize = 5,
-      delay = 1000
-    ): Promise<R[]> {
-      const results: R[] = [];
+  <TabItem label="SQLite">
+    Persist the local window across restarts using a writable database file.
 
-      for (let i = 0; i < items.length; i += chunkSize) {
-        const chunk = items.slice(i, i + chunkSize);
-        const chunkResults = await Promise.all(chunk.map(processor));
-        results.push(...chunkResults);
+    ```typescript wrap
+    import {
+      SQLiteRateLimitStore,
+    } from '@http-client-toolkit/store-sqlite';
 
-        if (i + chunkSize < items.length) {
-          await new Promise((r) => setTimeout(r, delay));
-        }
-      }
+    const store = new SQLiteRateLimitStore({
+      database: './quota.db',
+      defaultConfig: { limit: 20, windowMs: 60_000 },
+    });
+    ```
+  </TabItem>
+  <TabItem label="DynamoDB">
+    Coordinate a ceiling across instances. [Provision the Toolkit table](https://github.com/AllyMurray/http-client-toolkit/tree/main/packages/store-dynamodb) and configure AWS credentials and region first.
 
-      return results;
-    }
+    ```typescript wrap
+    import {
+      DynamoDBRateLimitStore,
+    } from '@http-client-toolkit/store-dynamodb';
+
+    const store = new DynamoDBRateLimitStore({
+      tableName: 'iracing-quota',
+      defaultConfig: { limit: 20, windowMs: 60_000 },
+    });
     ```
   </TabItem>
 </Tabs>
 
-## Queue Management
+Pass the selected store to the client.
 
-If you need queue semantics in addition to throttling, implement them at the application layer:
-
-```typescript
-class RequestQueue {
-  private queue: Array<{
-    fn: () => Promise<any>;
-    resolve: (value: any) => void;
-    reject: (error: any) => void;
-  }> = [];
-  private processing = false;
-  private requestCount = 0;
-  private windowStart = Date.now();
-
-  constructor(
-    private maxRequests = 100,
-    private windowMs = 60000 // 1 minute
-  ) {}
-
-  async add<T>(fn: () => Promise<T>): Promise<T> {
-    return new Promise((resolve, reject) => {
-      this.queue.push({ fn, resolve, reject });
-      this.process();
-    });
-  }
-
-  private async process() {
-    if (this.processing) return;
-    this.processing = true;
-
-    while (this.queue.length > 0) {
-      if (this.shouldWait()) {
-        await this.waitForReset();
-      }
-
-      const item = this.queue.shift();
-      if (!item) break;
-
-      try {
-        const result = await item.fn();
-        item.resolve(result);
-        this.requestCount++;
-      } catch (error) {
-        if (error instanceof IRacingError && error.isRateLimited) {
-          this.queue.unshift(item);
-          await this.waitForReset();
-        } else {
-          item.reject(error);
-        }
-      }
-
-      // Small delay between requests
-      await new Promise((r) => setTimeout(r, 50));
-    }
-
-    this.processing = false;
-  }
-
-  private shouldWait(): boolean {
-    const now = Date.now();
-
-    if (now - this.windowStart > this.windowMs) {
-      this.windowStart = now;
-      this.requestCount = 0;
-      return false;
-    }
-
-    return this.requestCount >= this.maxRequests;
-  }
-
-  private async waitForReset() {
-    const waitTime = this.windowMs - (Date.now() - this.windowStart);
-    console.log(`Rate limit reached. Waiting ${waitTime}ms`);
-    await new Promise((r) => setTimeout(r, waitTime));
-    this.windowStart = Date.now();
-    this.requestCount = 0;
-  }
-}
-
-// Usage
-const queue = new RequestQueue(100, 60000);
-
-const data = await queue.add(() => iracing.track.get());
+```typescript wrap
+const iracing = new IRacingDataClient({
+  auth,
+  stores: { rateLimit: store },
+});
 ```
 
-## Monitoring Rate Limits
+## Group endpoints by quota
 
-Track and log rate limit usage:
+By default, Data API routes on the same URL origin share a budget within one client. Keep this grouping unless you know that a route has an independent quota. Adding query parameters to a key can split a single allowance across many budgets.
 
-```typescript
-class RateLimitMonitor {
-  private attempts = 0;
-  private rateLimitHits = 0;
-  private successfulRequests = 0;
-  private startTime = Date.now();
+For example, **if** the results route had a separate allowance, you could isolate it with the top-level `resourceKeyResolver`. The resolver also determines store keys and cooldowns. Prefer it over the deprecated `rateLimit.resourceExtractor`.
 
-  async execute<T>(fn: () => Promise<T>): Promise<T> {
-    this.attempts++;
-
-    try {
-      const result = await fn();
-      this.successfulRequests++;
-      return result;
-    } catch (error) {
-      if (error instanceof IRacingError && error.isRateLimited) {
-        this.rateLimitHits++;
-        console.warn(`Rate limit hit! Total: ${this.rateLimitHits}`);
-      }
-      throw error;
-    }
-  }
-
-  getStats() {
-    const elapsed = (Date.now() - this.startTime) / 1000;
-    const requestsPerSecond = this.successfulRequests / elapsed;
-
-    return {
-      attempts: this.attempts,
-      successful: this.successfulRequests,
-      rateLimitHits: this.rateLimitHits,
-      failureRate: `${((this.rateLimitHits / this.attempts) * 100).toFixed(2)}%`,
-      requestsPerSecond: requestsPerSecond.toFixed(2),
-      uptime: `${elapsed.toFixed(0)}s`,
-    };
-  }
-}
-
-// Usage
-const monitor = new RateLimitMonitor();
-
-const data = await monitor.execute(() => iracing.track.get());
-
-// Check stats periodically
-setInterval(() => {
-  console.log('Rate Limit Stats:', monitor.getStats());
-}, 30000);
+```typescript wrap
+const iracing = new IRacingDataClient({
+  auth,
+  resourceKeyResolver(url) {
+    const { origin, pathname } = new URL(url);
+    return pathname === '/data/results/get'
+      ? origin + pathname
+      : origin;
+  },
+});
 ```
 
-## Rate Limit Guidelines
+### Sharing a quota across clients
 
-<Aside type="caution">
-  While exact rate limits aren't publicly documented, these guidelines will help avoid issues:
+In one process, pass the same pacer instance and use consistent keys across clients sharing a quota. Install `@http-client-toolkit/core` to import the pacer directly. Set headroom on the shared pacer itself.
 
-  - Keep requests under 2-3 per second sustained
-  - Add 50-100ms delays between requests
-  - Use exponential backoff when rate limited
-  - Cache responses whenever possible
-  - Batch requests where supported
-</Aside>
+```typescript wrap
+import { InMemoryResponsePacer } from '@http-client-toolkit/core';
 
-## Best Practices
+const pacer = new InMemoryResponsePacer({ headroom: 0.1 });
+const options = { auth, rateLimit: { pacer } };
+const first = new IRacingDataClient(options);
+const second = new IRacingDataClient(options);
+```
 
-<CardGrid>
-  <Card title="Cache Aggressively">
-    Use caching to reduce unnecessary API calls
-  </Card>
-  <Card title="Batch Requests">
-    Combine multiple requests when the API supports it
-  </Card>
-  <Card title="Add Delays">
-    Include small delays between requests to avoid bursts
-  </Card>
-  <Card title="Handle Gracefully">
-    Implement proper retry logic with backoff
-  </Card>
-  <Card title="Don't Hammer">
-    Avoid rapid successive requests to the same endpoint
-  </Card>
-  <Card title="Don't Ignore Limits">
-    Respect rate limit errors and wait before retrying
-  </Card>
-</CardGrid>
+Across processes, use a shared store with the same keys to enforce a common ceiling. Each process still has its own in-memory response pacer.
 
-## Next Steps
+## Monitoring rate limits
 
-- Review [Caching Guide](/iracing-data-client/guides/caching/) to reduce API calls
-- See [Error Handling](/iracing-data-client/guides/error-handling/) for handling rate limit errors
+Use `observability.onEvent` to see delays and retries even when the call eventually succeeds. Correlate events by request ID within each client.
+
+```typescript wrap
+const iracing = new IRacingDataClient({
+  auth,
+  observability: {
+    onEvent(event) {
+      switch (event.type) {
+        case 'rateLimit:wait':
+        case 'rateLimit:throw':
+          console.log(event.requestId, event.type,
+            event.source, event.paced, event.waitMs);
+          break;
+        case 'serverCooldown:set':
+        case 'retry:scheduled':
+        case 'retry:exhausted':
+          console.log(event.requestId, event.type, event.status);
+          break;
+      }
+    },
+  },
+});
+```
+
+| Event | What to check |
+| --- | --- |
+| `rateLimit:wait` | Planned wait in milliseconds. A true `paced` flag indicates the pacer is spacing requests. |
+| `rateLimit:throw` | Local rejection or timeout. Inspect the source and error. |
+| `serverCooldown:set` | Response status and cooldown duration. |
+| `retry:scheduled` | Next retry delay and attempt number. |
+| `retry:exhausted` | Retry budget exhausted. Inspect the final error. |
+
+## Batch processing
+
+Combine IDs where supported to spend fewer requests. For example, fetch several members in one call.
+
+```typescript wrap
+const members = await iracing.member.get({
+  custIds: [123456, 789012, 345678],
+});
+```
+
+Use [caching](/iracing-data-client/guides/caching/) for repeat reads. See [error handling](/iracing-data-client/guides/error-handling/) for other failure modes.
+
+## Advanced configuration
+
+### Header aliases and reset formats
+
+The standard iRacing headers work without configuration. If a proxy renames them, supply case-insensitive aliases. Custom names are checked first and built-in names remain fallbacks.
+
+```typescript wrap
+const iracing = new IRacingDataClient({
+  auth,
+  rateLimit: {
+    headers: {
+      limit: ['X-Quota-Limit'],
+      remaining: ['X-Quota-Remaining'],
+      reset: ['X-Quota-Reset'],
+      retryAfter: ['X-Quota-Retry'],
+    },
+    resetFormat: 'epoch-seconds',
+  },
+});
+```
+
+| `resetFormat` | Meaning of the individual reset header |
+| --- | --- |
+| `epoch-seconds` | Unix timestamp in seconds, as used by iRacing |
+| `epoch-milliseconds` | Unix timestamp in milliseconds |
+| `delay-seconds` | Seconds from now |
+| `auto` | Values of at least one billion represent Unix seconds. Smaller values represent a delay in seconds. |
+
+For a combined `RateLimit` header, `r` is the remaining count and `t` is always a delay in seconds. Use `headers.combined` to add aliases for this format.
+
+### Store charges across a reset
+
+If you implement a [custom Toolkit store](https://github.com/AllyMurray/http-client-toolkit/tree/main/packages/core), implement `acquireWithWindow(resource, priority?)` to return `false` on refusal or `{ resetTime: Date }` for the slot charged. Determine the expiry as part of the write.
+
+For example, if a write finishes just after a reset, a grant expiring in the previous window needs fresh capacity. A grant charged to the new window can be reused. Legacy stores using `acquire` or `canProceed` and `record` still work, but a delayed write across a reset can cost an extra slot or trigger a local rejection.
+
+For a custom pacer, implement `checkSlot` so the SDK can preview capacity before charging the store. Without it, a pacing timeout can consume a local slot. In fail-fast mode an acquire-only pacer with a store allows one request per key until the API responds. Implement `cancel` to release a reservation if the store refuses it.
