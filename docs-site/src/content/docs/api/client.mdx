@@ -27,7 +27,8 @@ interface IRacingClientOptions {
   validateSemanticParams?: boolean;
   stores?: HttpClientStores;
   retry?: RetryOptions | false;
-  rateLimit?: Omit<HttpClientRateLimitOptions, 'store'>;
+  rateLimit?: IRacingRateLimitOptions;
+  resourceKeyResolver?: (url: string) => string;
   observability?: HttpClientObservabilityOptions;
 }
 ```
@@ -129,9 +130,11 @@ interface IRacingClientOptions {
     ```
   </TabItem>
   <TabItem label="rateLimit">
-    **Type:** `Omit<HttpClientRateLimitOptions, 'store'>` (optional)
+    **Type:** `IRacingRateLimitOptions` (optional)
 
-    Configures rate-limit behavior for the underlying HTTP client. Pair this with `stores.rateLimit` when you want local throttling to wait instead of throw.
+    The SDK paces requests using the API response headers, reserves 10% of the total and waits up to 60 seconds per limit check. Use `throw: true` to fail fast or `pacer: false` to disable proactive pacing. A supplied toolkit pacer manages its own headroom. The optional `stores.rateLimit` adds a local ceiling.
+
+    The top-level `resourceKeyResolver` groups requests for pacing, stores, cooldowns and pending counts. It defaults to the URL origin. See the [rate limiting guide](/iracing-data-client/guides/rate-limiting/) before separating endpoint budgets.
 
     ```typescript
     const iracing = new IRacingDataClient({
@@ -140,6 +143,7 @@ interface IRacingClientOptions {
         rateLimit: myRateLimitStore,
       },
       rateLimit: {
+        headroom: 0.1,
         throw: false,
         maxWaitTime: 60_000,
       },

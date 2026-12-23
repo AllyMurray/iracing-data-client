@@ -4,7 +4,6 @@ export function generateClientBase(): string {
 import {
   HttpClient,
   type HttpClientObservabilityOptions,
-  type HttpClientRateLimitOptions,
   type HttpClientStores,
   type HttpErrorContext,
   type RetryOptions,
@@ -20,6 +19,7 @@ import {
   DEFAULT_ACCESS_TOKEN_LIFETIME_SECONDS,
   DATA_API_BASE_URL,
 } from './auth';
+import { dataRateLimitOptions, quotaHeaderNames, type IRacingRateLimitOptions } from './rate-limit';
 
 /**
  * Recommended retry settings for transient iRacing API failures.
@@ -75,12 +75,11 @@ export interface IRacingClientOptions {
    */
   retry?: RetryOptions | false;
 
-  /**
-   * Optional rate-limit behaviour for the underlying HTTP client.
-   * Use this to wait instead of throw when a rate limit store or server cooldown
-   * indicates that a request should pause.
-   */
-  rateLimit?: Omit<HttpClientRateLimitOptions, 'store'>;
+  /** Pace Data API requests with 10% headroom and wait for capacity by default. */
+  rateLimit?: IRacingRateLimitOptions;
+
+  /** Group requests by shared quota. Defaults to the URL origin. */
+  resourceKeyResolver?: (url: string) => string;
 
   /**
    * Optional lifecycle event handler for request, cache, dedupe, rate-limit,
@@ -152,6 +151,7 @@ export class IRacingClient {
   private readonly validateParams: boolean;
   private readonly validateSemanticParams: boolean;
   private readonly httpClient: HttpClient;
+  private readonly quotaHeaders: string[];
 
   private validSeasonCarClassPairs: Set<string> | null = null;
   private validTeamSeasonCarClassPairs: Set<string> | null = null;
@@ -189,24 +189,20 @@ export class IRacingClient {
       });
     }
 
+    this.quotaHeaders = quotaHeaderNames(options.rateLimit?.headers);
+
     // Create HttpClient with iRacing-specific hooks
     this.httpClient = new HttpClient({
       name: 'iracing-data-client',
       cache: options.stores?.cache ? { store: options.stores.cache } : undefined,
       dedupe: options.stores?.dedupe,
-      rateLimit:
-        options.stores?.rateLimit || options.rateLimit
-          ? {
-              ...options.rateLimit,
-              store: options.stores?.rateLimit,
-            }
-          : undefined,
+      rateLimit: dataRateLimitOptions(options.rateLimit, options.stores?.rateLimit),
       retry: options.retry ?? false,
       fetchFn: this.createFetchFn(),
       requestInterceptor: this.createRequestInterceptor(),
       responseTransformer: (data) => this.mapResponseFromApi(data),
       errorHandler: (context) => this.classifyHttpError(context),
-      resourceKeyResolver: (url) => new URL(url).origin,
+      resourceKeyResolver: options.resourceKeyResolver,
       observability: options.observability,
     });
   }
@@ -251,7 +247,7 @@ export class IRacingClient {
         mock.headers.forEach((value, key) => headers.set(key, value));
       } else if (typeof mock.headers.get === 'function') {
         // Try common header names
-        for (const name of ['content-type', 'cache-control', 'authorization']) {
+        for (const name of ['content-type', 'cache-control', 'authorization', ...this.quotaHeaders]) {
           const val = mock.headers.get(name);
           if (val) headers.set(name, val);
         }
@@ -291,47 +287,42 @@ export class IRacingClient {
         return response;
       }
 
-      // Follow the S3 pre-signed URL
-      const rawS3Response = await this.userFetchFn(data.link);
-      const s3Response = await this.normalizeResponse(rawS3Response);
-
-      if (!s3Response.ok) {
-        throw new Error(\`Failed to fetch from S3: \${s3Response.statusText}\`);
-      }
-
-      // Calculate max-age from the S3 link's expires field
-      const expiresDate = new Date(data.expires);
-      const maxAge = Math.max(0, Math.floor((expiresDate.getTime() - Date.now()) / 1000));
-
-      // Check if S3 returned CSV
-      const s3ContentType = s3Response.headers.get('content-type') || '';
-      if (s3ContentType.includes('text/csv') || s3ContentType.includes('text/plain')) {
-        const csvText = await s3Response.text();
-        const csvPayload = JSON.stringify({
-          ContentType: 'csv',
-          RawData: csvText,
-          Note: 'This endpoint returns CSV data, not JSON',
-        });
-
-        return new Response(csvPayload, {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json',
-            'Cache-Control': \`max-age=\${maxAge}\`,
-          },
-        });
-      }
-
-      // JSON S3 response — re-wrap with cache headers
-      const s3Body = await s3Response.text();
-      return new Response(s3Body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json',
-          'Cache-Control': \`max-age=\${maxAge}\`,
-        },
+      // Publish the API quota before the toolkit reads the linked body. A failed
+      // or slow S3 download still costs one Data API request.
+      const maxAge = Math.max(0, Math.floor((new Date(data.expires).getTime() - Date.now()) / 1000));
+      const headers = new Headers({
+        'Content-Type': 'application/json',
+        'Cache-Control': 'max-age=' + maxAge,
       });
+      for (const name of this.quotaHeaders) {
+        const value = response.headers.get(name);
+        if (value !== null) headers.set(name, value);
+      }
+      const body = new ReadableStream<Uint8Array>({
+        pull: async (controller) => {
+          const payload = await this.readLinkedPayload(data.link);
+          controller.enqueue(new TextEncoder().encode(payload));
+          controller.close();
+        },
+      }, { highWaterMark: 0 });
+      return new Response(body, { headers });
     };
+  }
+
+  private async readLinkedPayload(link: string): Promise<string> {
+    // The signed URL must not receive Data API authorization headers.
+    const response = await this.normalizeResponse(await this.userFetchFn(link));
+    if (!response.ok) throw new Error('Failed to fetch from S3: ' + response.statusText);
+    const contentType = response.headers.get('content-type') || '';
+    const text = await response.text();
+    if (contentType.includes('text/csv') || contentType.includes('text/plain')) {
+      return JSON.stringify({
+        ContentType: 'csv',
+        RawData: text,
+        Note: 'This endpoint returns CSV data, not JSON',
+      });
+    }
+    return text;
   }
 
   /**

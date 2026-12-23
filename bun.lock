@@ -5,7 +5,7 @@
     "": {
       "name": "iracing-data-client",
       "dependencies": {
-        "@http-client-toolkit/core": "5.0.3",
+        "@http-client-toolkit/core": "5.1.0",
         "zod": "4.6.7",
       },
       "devDependencies": {
@@ -132,7 +132,7 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@http-client-toolkit/core": ["@http-client-toolkit/core@5.0.3", "", { "dependencies": { "@noble/hashes": "2.5.0", "zod": "4.6.7" } }, "sha512-uqsYDZouaRUJyyg4WEVHwDTI0kmEaUECOlhvdWPQog+4+3g3ptgv97XZWp/CIF27vocRTki3S6pG2TxZAN57/g=="],
+    "@http-client-toolkit/core": ["@http-client-toolkit/core@5.1.0", "", { "dependencies": { "@noble/hashes": "2.5.1", "zod": "4.6.7" } }, "sha512-q4DTJ3Tbpjc/F7/iiC/idSGMddAzTpDyGicMUYbVmYzccNLhHiEK/iuDlS+CMNRHm8xIW2+sG60GZEmH2nN52Q=="],
 
     "@manypkg/find-root": ["@manypkg/find-root@3.1.0", "", { "dependencies": { "@manypkg/tools": "^2.1.0" } }, "sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA=="],
 
@@ -140,7 +140,7 @@
 
     "@manypkg/tools": ["@manypkg/tools@2.1.2", "", { "dependencies": { "jju": "^1.4.0", "tinyglobby": "^0.2.13", "yaml": "^2.9.0" } }, "sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ=="],
 
-    "@noble/hashes": ["@noble/hashes@2.5.0", "", {}, "sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA=="],
+    "@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.163.0", "", {}, "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w=="],
 

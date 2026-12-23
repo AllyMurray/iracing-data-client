@@ -6,6 +6,7 @@ import {
   type CarGetResponse,
   type HttpClientEvent,
   type IRacingClientOptions,
+  type IRacingRateLimitOptions,
   type RetryOptions,
 } from 'iracing-data-client';
 
@@ -21,6 +22,8 @@ const auth = {
 const options = {
   auth,
   retry: DEFAULT_RETRY_OPTIONS,
+  rateLimit: { headroom: 0.15, throw: false } satisfies IRacingRateLimitOptions,
+  resourceKeyResolver: (url) => new URL(url).origin,
 } satisfies IRacingClientOptions;
 
 const client = new IRacingDataClient(options);

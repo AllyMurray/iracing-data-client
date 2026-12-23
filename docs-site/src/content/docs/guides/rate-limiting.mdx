@@ -5,11 +5,52 @@ description: Understanding and handling API rate limits effectively
 
 import { Tabs, TabItem, Card, CardGrid, Aside } from '@astrojs/starlight/components';
 
-The iRacing API enforces rate limits to ensure fair usage and system stability. The SDK detects rate limit responses and throws an `IRacingError` with `isRateLimited = true`. By default it does not retry failed requests. You can opt in to automatic retry with backoff using the `retry` option, and you can opt in to local request throttling with a pluggable `stores.rateLimit` implementation.
+The SDK automatically spreads Data API requests over the remaining quota window. It reserves **10% of the advertised limit** and waits up to 60 seconds per limit check. No store is required. Retrying a failed request remains opt-in.
 
-<Aside type="note">
-  Request queue helpers are still planned. The current built-in integrations are `retry` for transient failures and `stores.rateLimit` for local request throttling.
-</Aside>
+## How pacing works
+
+The SDK reads the [iRacing Data API rate-limit headers](https://forums.iracing.com/discussion/15068/general-availability-of-data-api/p1) before downloading linked JSON or CSV. A failed download still counts against the API quota.
+
+| Header | How the SDK uses it |
+| --- | --- |
+| `X-RateLimit-Limit` | Calculates reserved capacity, rounded up to whole requests |
+| `X-RateLimit-Remaining` | Determines how many requests can still be sent |
+| `X-RateLimit-Reset` | Sets the reset time in Unix seconds |
+| `Retry-After` | Sets a server cooldown |
+
+With 100 total, 40 remaining and 30 seconds until reset, the SDK reserves 10 requests and spaces the other 30 roughly one second apart. Before a usable remaining count and reset arrive, concurrent requests can run together. Add a local store if you need a fixed ceiling during that time.
+
+```typescript
+import { IRacingDataClient, type AuthConfig } from 'iracing-data-client';
+
+function createClient(auth: AuthConfig) {
+  return new IRacingDataClient({
+    auth,
+    rateLimit: { headroom: 0.15, maxWaitTime: 30_000 },
+  });
+}
+```
+
+- `headroom` accepts a fraction from 0 inclusive to 1 exclusive. Zero keeps pacing active without reserving slots. Without a reported total the pacer uses the remaining count alone.
+- `throw: true` rejects a blocked request immediately. Local rejections and wait timeouts happen before a response and do not have HTTP status 429.
+- `pacer: false` turns off pacing while keeping server cooldowns and any configured store. Use `{ pacer: false, throw: true }` for the previous fail-fast behaviour.
+- A custom `pacer` from `@http-client-toolkit/core` can share an allowance across clients in one process. It manages its own headroom. The SDK uses epoch seconds by default and accepts the toolkit's `headers` aliases and `resetFormat` options.
+
+## Group endpoints by quota
+
+The default resource key is the URL origin, so Data API routes share one budget per client. Separate routes only when you know they have independent quotas. For example, if one route has its own allowance, keep the others grouped and omit query parameters from the key.
+
+```typescript
+const iracing = new IRacingDataClient({
+  auth,
+  resourceKeyResolver(url) {
+    const { origin, pathname } = new URL(url);
+    return pathname === '/data/results/get' ? origin + pathname : origin;
+  },
+});
+```
+
+This example illustrates configuration. It makes no assumption about the actual quota assigned to that route. The resolver also determines local store keys, cooldowns and pending request counts.
 
 ## Pluggable Rate Limit Store
 
@@ -40,9 +81,7 @@ const iracing = new IRacingDataClient({
 const data = await iracing.member.info();
 ```
 
-The SDK scopes toolkit rate-limit buckets by request URL origin. For normal iRacing Data API calls, the resource key is `https://members-ng.iracing.com`.
-
-The `stores` option is completely optional. When omitted, the SDK behaves exactly as before.
+The local limit above is illustrative. Both the store and response pacing apply when configured together.
 
 Check the [`http-client-toolkit` repository](https://github.com/AllyMurray/http-client-toolkit) for available store packages, or implement the `RateLimitStore` interface yourself.
 
