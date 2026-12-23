@@ -19,6 +19,7 @@ import {
   DEFAULT_ACCESS_TOKEN_LIFETIME_SECONDS,
   DATA_API_BASE_URL,
 } from './auth';
+import { dataCacheStore } from './cache';
 import { dataRateLimitOptions, quotaHeaderNames, type IRacingRateLimitOptions } from './rate-limit';
 
 /**
@@ -205,7 +206,7 @@ export class IRacingClient {
     // Create HttpClient with iRacing-specific hooks
     this.httpClient = new HttpClient({
       name: 'iracing-data-client',
-      cache: options.stores?.cache ? { store: options.stores.cache } : undefined,
+      cache: options.stores?.cache ? { store: dataCacheStore(options.stores.cache) } : undefined,
       dedupe: options.stores?.dedupe,
       rateLimit,
       retry: options.retry ?? false,
@@ -276,14 +277,19 @@ export class IRacingClient {
    * Creates the fetchFn that handles S3 link resolution and CSV responses.
    */
   private createFetchFn(beforeDispatch?: (url: string, signal?: AbortSignal | null) => Promise<void>): (url: string, init?: RequestInit) => Promise<Response> {
+    // Retries get a new init but keep the original GET signal and validators.
+    const originalBearer = new WeakMap<AbortSignal, string>();
     return async (url: string, init?: RequestInit): Promise<Response> => {
       // The toolkit may prepare authorization before a cooldown or store wait.
       // Re-read the token at dispatch, including refreshes by concurrent requests.
       if (beforeDispatch) await beforeDispatch(url, init?.signal);
       const headersAtDispatch = new Headers(init?.headers);
+      const prepared = headersAtDispatch.get('authorization') ?? '';
+      const cachedBearer = init?.signal ? originalBearer.get(init.signal) ?? prepared : prepared;
+      if (init?.signal) originalBearer.set(init.signal, cachedBearer);
       const auth = await this.getAuthHeaders();
       // A 304 for the old bearer must not revalidate a different cache variant.
-      if (headersAtDispatch.get('authorization') !== auth.Authorization) {
+      if (cachedBearer !== auth.Authorization) {
         headersAtDispatch.delete('if-none-match');
         headersAtDispatch.delete('if-modified-since');
       }

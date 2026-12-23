@@ -24,42 +24,51 @@ type Store = NonNullable<HttpClientStores['rateLimit']>;
 // Record the toolkit's absolute deadline synchronously. Its observability event
 // is emitted only after persistence finishes, which may be too late for a send.
 const cooldowns = new WeakMap<Store, Map<string, number>>();
-function guardStore(source: AdaptiveRateLimitStore, pacer: ResponsePacer) {
+function guardStore(source: AdaptiveRateLimitStore, pacer: ResponsePacer, failFast: boolean) {
   const cooldown = cooldowns.get(source) ?? new Map<string, number>();
   cooldowns.set(source, cooldown);
 
-  // A cooldown arriving during local admission makes the toolkit retry the
-  // store. Reuse a successful charge only within this attempt and window.
+  // A server cooldown, token refresh or pacing wait can outlast a local slot.
+  // Reuse a charge only for this attempt and within the same store window.
   const current = (key: string) => admissions.get(pacer)?.get(key);
   const charged = (key: string) => (current(key)?.chargedUntil ?? 0) > Date.now();
-  async function remember(key: string, attempt: ReturnType<typeof admission> | undefined) {
-    if (attempt && (cooldown.get(key) ?? 0) > Date.now()) {
-      attempt.chargedUntil = (await source.getStatus(key)).resetTime.getTime();
-    }
-  }
-  const acquire = source.acquire?.bind(source);
-  const store: AdaptiveRateLimitStore = {
-    acquire:
-      acquire &&
-      (async (key, priority) => {
-        if (charged(key)) return true;
-        const attempt = current(key);
-        const allowed = await acquire(key, priority);
-        if (allowed) await remember(key, attempt);
-        return allowed;
-      }),
-    canProceed: (key, priority) =>
-      charged(key) ? Promise.resolve(true) : source.canProceed(key, priority),
-    async record(key, priority) {
-      if (charged(key)) return;
+  const store = {
+    async acquire(key, priority) {
+      if (charged(key)) return true;
       const attempt = current(key);
-      await source.record(key, priority);
-      await remember(key, attempt);
+      if (!attempt) return false;
+      attempt.inStore = true;
+      try {
+        // Snapshot before charging. A delayed write acknowledgement may arrive
+        // in the next window, whose capacity has not been reserved.
+        for (let read = 0; read < 2; read++) {
+          const until = (await source.getStatus(key)).resetTime.getTime();
+          if (current(key) !== attempt) return false;
+          if (!(until > Date.now())) continue;
+          if (source.acquire) {
+            if (!(await source.acquire(key, priority))) return false;
+          } else {
+            if (!(await source.canProceed(key, priority)) || current(key) !== attempt) return false;
+            if (until <= Date.now()) continue;
+            await source.record(key, priority);
+          }
+          attempt.chargedUntil = until;
+          return true;
+        }
+        throw new Error('Rate limit store returned an expired reset time');
+      } finally {
+        attempt.inStore = false;
+      }
     },
+    canProceed: source.canProceed.bind(source),
+    record: source.record.bind(source),
     getStatus: source.getStatus.bind(source),
     reset: source.reset.bind(source),
     getWaitTime: source.getWaitTime.bind(source),
     async getCooldown(key) {
+      // A contender must reach the fail-fast check without queuing behind
+      // the current store write. The owner already checked the cooldown.
+      if (failFast && current(key)?.inStore) return cooldown.get(key);
       const remote = await source.getCooldown?.(key);
       const local = cooldown.get(key) ?? 0;
       if (local <= Date.now()) {
@@ -76,8 +85,15 @@ function guardStore(source: AdaptiveRateLimitStore, pacer: ResponsePacer) {
       cooldown.set(key, Math.max(cooldown.get(key) ?? 0, until));
       return source.setCooldown?.(key, until) ?? Promise.resolve();
     },
-  };
-  return { store, cooldown };
+  } satisfies AdaptiveRateLimitStore;
+  async function renew(key: string) {
+    if (await store.acquire(key, 'background')) {
+      if (!charged(key)) throw new Error('Rate limit store returned an expired reset time');
+      return 0;
+    }
+    return Math.max(1, await store.getWaitTime(key, 'background'));
+  }
+  return { store, cooldown, charged, renew };
 }
 
 // Correlate final admission with the toolkit's synchronous request:start event.
@@ -86,8 +102,7 @@ function trackRequests(events?: HttpClientObservabilityOptions) {
   const requests = new WeakMap<AbortSignal, HttpClientEventBase>();
   let scheduled: HttpClientEventBase | undefined;
   let starting: AbortSignal | undefined;
-  function run<T>(get: (signal?: AbortSignal) => Promise<T>) {
-    if (!events?.onEvent) return get();
+  function run<T>(get: (signal: AbortSignal) => Promise<T>) {
     const previous = starting;
     starting = new AbortController().signal;
     try {
@@ -118,6 +133,7 @@ function trackRequests(events?: HttpClientObservabilityOptions) {
     paced: boolean,
     waitMs: number,
     error?: Error,
+    source: 'store' | 'serverCooldown' = 'serverCooldown',
   ) {
     const context = signal && requests.get(signal);
     if (!context || !events?.onEvent) return;
@@ -128,7 +144,7 @@ function trackRequests(events?: HttpClientObservabilityOptions) {
       method: context.method,
       resourceKey,
       timestamp: Date.now(),
-      source: 'serverCooldown' as const,
+      source,
       paced,
       waitMs,
     };
@@ -150,14 +166,14 @@ function admission() {
   const promise = new Promise<void>((resolve) => {
     release = resolve;
   });
-  return { promise, release, chargedUntil: 0 };
+  return { promise, release, chargedUntil: 0, inStore: false };
 }
 const admissions = new WeakMap<ResponsePacer, Map<string, ReturnType<typeof admission>>>();
 
 function coordinatePacing(
   pacer: ResponsePacer,
   options: HttpClientRateLimitOptions,
-  cooldown: Map<string, number>,
+  guard: ReturnType<typeof guardStore> | undefined,
   notify: ReturnType<typeof trackRequests>['notify'],
   refreshIfNeeded: () => Promise<unknown> | undefined,
 ) {
@@ -179,7 +195,7 @@ function coordinatePacing(
     async acquire(key) {
       // The toolkit bounds asynchronous acquisition by maxWaitTime and abort.
       while (pending.has(key)) {
-        if (early) return busyDelay;
+        if (options.throw) return busyDelay;
         await pending.get(key)?.promise;
       }
       const delay = pacer.checkSlot?.(key, 'preview');
@@ -233,8 +249,11 @@ function coordinatePacing(
   };
 
   async function dispatch(key: string, signal?: AbortSignal | null) {
+    if (!guard) return;
+    const { cooldown, charged, renew } = guard;
     const maxWait = options.maxWaitTime ?? 60_000;
     const deadline = Date.now() + maxWait;
+    let source: 'store' | 'serverCooldown' = 'serverCooldown';
     let paced = true;
     let waitMs = maxWait;
     const timeout = new AbortController();
@@ -259,12 +278,19 @@ function coordinatePacing(
         stop.throwIfAborted();
         // A response may have changed the budget during local admission.
         const wait = (cooldown.get(key) ?? 0) - Date.now();
-        paced = wait <= 0;
-        if (paced) cooldown.delete(key);
+        source = wait <= 0 && !charged(key) ? 'store' : 'serverCooldown';
+        paced = wait <= 0 && source !== 'store';
+        if (wait <= 0) cooldown.delete(key);
         // The fail-fast acquire-only path already owns a reservation.
         if (early && paced) return;
         const slot =
-          wait > 0 ? wait : pacer.checkSlot ? pacer.checkSlot(key, 'reserve') : pacer.acquire(key);
+          source === 'store'
+            ? await Promise.race([renew(key), cancelled])
+            : wait > 0
+              ? wait
+              : pacer.checkSlot
+                ? pacer.checkSlot(key, 'reserve')
+                : pacer.acquire(key);
         let delay: number;
         if (typeof slot === 'number') delay = slot;
         else {
@@ -281,8 +307,9 @@ function coordinatePacing(
           }
         }
         if (delay === 0) {
-          // A remote reservation may resolve after another response set a cooldown.
-          if ((cooldown.get(key) ?? 0) <= Date.now()) return;
+          // Recheck both limits after asynchronous store or pacer admission.
+          if (source === 'store') continue;
+          if ((cooldown.get(key) ?? 0) <= Date.now() && charged(key)) return;
           await Promise.race([cancel(key), cancelled]);
           continue;
         }
@@ -293,7 +320,7 @@ function coordinatePacing(
           throw new Error(
             `Rate limit exceeded for resource '${key}'. Wait ${delay}ms before retrying.`,
           );
-        notify(signal, key, paced, waitMs);
+        notify(signal, key, paced, waitMs, undefined, source);
         let sleep: ReturnType<typeof setTimeout> | undefined;
         try {
           await Promise.race([
@@ -308,7 +335,7 @@ function coordinatePacing(
       }
     } catch (error) {
       if (!signal?.aborted && error instanceof Error && (timeout.signal.aborted || options.throw))
-        notify(signal, key, paced, waitMs, error);
+        notify(signal, key, paced, waitMs, error, source);
       failed.set(key, (failed.get(key) ?? 0) + 1);
       throw error;
     } finally {
@@ -336,18 +363,11 @@ export function dataRateLimitOptions(
     throw: settings.throw ?? false,
     resetFormat: settings.resetFormat ?? (pacer === false ? 'auto' : 'epoch-seconds'),
   };
-  const guard = store && active ? guardStore(store, active) : undefined;
+  const guard = store && active ? guardStore(store, active, !!rateLimit.throw) : undefined;
   if (guard) rateLimit.store = guard.store;
   const tracker = trackRequests(guard ? events : undefined);
   const coordination =
-    active &&
-    coordinatePacing(
-      active,
-      rateLimit,
-      guard?.cooldown ?? new Map(),
-      tracker.notify,
-      refreshIfNeeded,
-    );
+    active && coordinatePacing(active, rateLimit, guard, tracker.notify, refreshIfNeeded);
   rateLimit.pacer = coordination?.adapter;
   const key = resolver ?? settings.resourceExtractor ?? ((url: string) => new URL(url).origin);
   return {

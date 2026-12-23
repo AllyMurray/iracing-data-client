@@ -37,10 +37,14 @@ const cars2 = await iracing.car.get();
 When caching is enabled:
 
 1. **S3 Link Resolution** — The SDK follows presigned S3 URLs returned by the iRacing API
-2. **TTL Derivation** — S3-link responses get `Cache-Control: max-age` from the API `expires` field; direct responses use normal HTTP cache headers, or the toolkit fallback TTL when no cache headers are present
+2. **TTL Derivation** — S3-link responses use the absolute expiry from the API `expires` field. Direct responses use normal HTTP cache headers, or the toolkit fallback TTL when no cache headers are present
 3. **Cache Entry** — The toolkit stores the parsed, transformed SDK result together with cache metadata
 4. **Cache Key** — Generated from the full request URL including query parameters
 5. **Transparent** — Cached results are returned automatically; no code changes needed per-call
+
+### Authorization and stale responses
+
+When a response includes `Vary: Authorization`, a fresh cache entry can serve matching requests. The SDK disables `stale-if-error` for these entries because the bearer can change during a quota wait, after the toolkit selects a fallback. If revalidation fails, the caller receives the error. Other cache variants retain their normal `stale-if-error` behaviour.
 
 ### Cache Key Generation
 

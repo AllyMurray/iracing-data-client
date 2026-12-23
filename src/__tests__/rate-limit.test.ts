@@ -1,6 +1,11 @@
 import { InMemoryResponsePacer, type HttpClientStores } from '@http-client-toolkit/core';
 import { describe, expect, it, mock, spyOn } from 'bun:test';
-import { IRacingClient, IRacingError, type IRacingClientOptions } from '../client';
+import {
+  DEFAULT_RETRY_OPTIONS,
+  IRacingClient,
+  IRacingError,
+  type IRacingClientOptions,
+} from '../client';
 import type { FetchLike } from '../auth/types';
 
 const auth = {
@@ -391,6 +396,192 @@ describe('delayed quota admission', () => {
     }
   });
 
+  it('rejects a built-in fail-fast contender while the store is still deciding', async () => {
+    const entered = gate();
+    const resume = gate();
+    const acquire = mock(async () => {
+      entered.open();
+      await resume.promise;
+      return true;
+    });
+    const client = new IRacingClient({
+      auth,
+      rateLimit: { throw: true, maxWaitTime: 200 },
+      stores: {
+        rateLimit: {
+          ...localStore(acquire),
+          async getCooldown() {
+            if (acquire.mock.calls.length) await resume.promise;
+            return undefined;
+          },
+        },
+      },
+      fetchFn: async () => Response.json({}),
+    });
+    const a = client.get(first);
+    await entered.promise;
+    try {
+      await expect(client.get(second)).rejects.toThrow('Rate limit exceeded');
+      expect(acquire).toHaveBeenCalledTimes(1);
+    } finally {
+      resume.open();
+      await a;
+    }
+  });
+
+  it('refreshes a stale status snapshot before charging a fail-fast store', async () => {
+    const clock = spyOn(Date, 'now').mockReturnValue(now);
+    const acquire = mock(async () => true)
+      .mockResolvedValueOnce(true)
+      .mockResolvedValueOnce(false);
+    try {
+      const client = new IRacingClient({
+        auth,
+        rateLimit: { throw: true },
+        fetchFn: async () => Response.json({ ok: true }),
+        stores: {
+          rateLimit: {
+            ...localStore(acquire),
+            async getStatus() {
+              const resetTime = new Date(Date.now() + 1000);
+              clock.mockReturnValue(now + 1000);
+              return { limit: 1, remaining: 1, resetTime };
+            },
+          },
+        },
+      });
+      expect(await client.get(first)).toEqual({ ok: true });
+      expect(acquire).toHaveBeenCalledTimes(1);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  for (const resumedAt of [999, 1000]) {
+    for (const atomic of [true, false]) {
+      it(
+        'renews local capacity when admission resumes at +' + resumedAt + 'ms, atomic=' + atomic,
+        async () => {
+          const clock = spyOn(Date, 'now').mockReturnValue(now);
+          const sent = gate();
+          const admitting = gate();
+          const resume = gate();
+          const charges: number[] = [];
+          const sends: number[] = [];
+          const windowEnd = () => (Date.now() < now + 1000 ? now + 1000 : now + 2000);
+          const available = () => charges.filter((end) => end === windowEnd()).length < 2;
+          async function record() {
+            charges.push(windowEnd());
+            if (charges.length === 2) {
+              admitting.open();
+              await resume.promise;
+            }
+          }
+          const client = new IRacingClient({
+            auth,
+            stores: {
+              rateLimit: {
+                ...localStore(async () => true),
+                acquire: atomic
+                  ? async () => {
+                      if (!available()) return false;
+                      await record();
+                      return true;
+                    }
+                  : undefined,
+                canProceed: async () => available(),
+                record,
+                getStatus: async () => ({
+                  limit: 2,
+                  remaining: Number(available()),
+                  resetTime: new Date(windowEnd()),
+                }),
+                getWaitTime: async () => 100,
+              },
+            },
+            rateLimit: { maxWaitTime: 20 },
+            observability: {
+              onEvent(event) {
+                if (event.type === 'rateLimit:wait')
+                  clock.mockReturnValue(Date.now() + event.waitMs);
+              },
+            },
+            fetchFn: async () => {
+              sends.push(Date.now());
+              if (sends.length > 1) return Response.json({});
+              sent.open();
+              await admitting.promise;
+              return Response.json(
+                {},
+                { headers: { ...quota(10), 'X-RateLimit-Reset': String(now / 1000 + 1) } },
+              );
+            },
+          });
+          try {
+            const a = client.get(first);
+            await sent.promise;
+            const b = client.get(second);
+            await a;
+            clock.mockReturnValue(now + resumedAt);
+            resume.open();
+            await b;
+            await client.get(first);
+            await expect(client.get(second)).rejects.toThrow('maxWaitTime');
+            expect(sends).toEqual([now, now + 1000, now + 1000]);
+            expect(charges).toEqual([now + 1000, now + 1000, now + 2000, now + 2000]);
+          } finally {
+            resume.open();
+            clock.mockRestore();
+          }
+        },
+      );
+    }
+  }
+  for (const vary of ['Accept, AUTHORIZATION', 'Accept']) {
+    it('respects stale-if-error across token refresh with Vary ' + vary, async () => {
+      const clock = spyOn(Date, 'now').mockReturnValue(now);
+      const sent: Array<string | null> = [];
+      try {
+        const client = new IRacingClient({
+          auth: {
+            ...auth,
+            tokens: { ...auth.tokens, refreshToken: 'refresh', expiresAt: now / 1000 + 45 },
+          },
+          stores: {
+            cache: testCache([]),
+            rateLimit: localStore(async () => {
+              if (sent.length) clock.mockReturnValue(now + 50000);
+              return true;
+            }),
+          },
+          fetchFn: async (url, init) => {
+            if (url === 'https://oauth.iracing.com/oauth2/token')
+              return Response.json({
+                access_token: 'fresh',
+                token_type: 'Bearer',
+                expires_in: 600,
+              });
+            sent.push(new Headers(init?.headers).get('Authorization'));
+            if (sent.length > 1) return Response.json({}, { status: 503 });
+            return Response.json(
+              { version: 1 },
+              { headers: { Vary: vary, 'Cache-Control': 'max-age=1, stale-if-error=600' } },
+            );
+          },
+        });
+        await client.get(first);
+        expect(await client.get(first)).toEqual({ version: 1 });
+        clock.mockReturnValue(now + 2000);
+        const response = client.get(first);
+        if (vary === 'Accept') await expect(response).resolves.toEqual({ version: 1 });
+        else await expect(response).rejects.toMatchObject({ status: 503 });
+        expect(sent).toEqual(['Bearer access', 'Bearer fresh']);
+      } finally {
+        clock.mockRestore();
+      }
+    });
+  }
+
   it('permits concurrent fetches before quota headers arrive even in fail-fast mode', async () => {
     const started = gate();
     const release = gate();
@@ -619,7 +810,7 @@ describe('delayed quota admission', () => {
             rateLimit: {
               ...localStore(acquire),
               async getStatus() {
-                return { limit: 10, remaining: 8, resetTime: new Date(now + resetMs) };
+                return { limit: 10, remaining: 8, resetTime: new Date(Date.now() + resetMs) };
               },
             },
           },
@@ -815,6 +1006,51 @@ describe('delayed quota admission', () => {
       await finished.promise;
       expect(ids).toHaveLength(3);
       expect(new Set(ids).size).toBe(1);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('drops the original cache validators when a retry refreshes the bearer', async () => {
+    const clock = spyOn(Date, 'now').mockReturnValue(now);
+    const sent: Headers[] = [];
+    try {
+      const client = new IRacingClient({
+        auth: {
+          ...auth,
+          tokens: { ...auth.tokens, refreshToken: 'refresh', expiresAt: now / 1000 + 45 },
+        },
+        stores: { cache: testCache([]) },
+        retry: { ...DEFAULT_RETRY_OPTIONS, maxRetries: 1, baseDelay: 1, jitter: 'none' },
+        fetchFn: async (url, init) => {
+          if (url === 'https://oauth.iracing.com/oauth2/token')
+            return Response.json({ access_token: 'fresh', token_type: 'Bearer', expires_in: 600 });
+          const headers = new Headers(init?.headers);
+          sent.push(headers);
+          if (sent.length === 2) {
+            clock.mockReturnValue(now + 50000);
+            return Response.json({}, { status: 503 });
+          }
+          if (headers.has('if-none-match') || headers.has('if-modified-since'))
+            return new Response(null, { status: 304 });
+          return Response.json(
+            { version: sent.length },
+            {
+              headers: {
+                Vary: 'Authorization',
+                'Cache-Control': 'max-age=1, stale-if-error=600',
+                'Last-Modified': new Date(now - 10000).toUTCString(),
+                ETag: '"old"',
+              },
+            },
+          );
+        },
+      });
+      expect(await client.get(first)).toEqual({ version: 1 });
+      clock.mockReturnValue(now + 2000);
+      expect(await client.get(first)).toEqual({ version: 3 });
+      expect(sent[1].get('if-none-match')).toBe('"old"');
+      expect(sent[2].get('authorization')).toBe('Bearer fresh');
     } finally {
       clock.mockRestore();
     }

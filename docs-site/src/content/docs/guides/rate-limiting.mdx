@@ -81,7 +81,11 @@ const iracing = new IRacingDataClient({
 const data = await iracing.member.info();
 ```
 
-The local limit above is illustrative. Both the store and response pacing apply when configured together. Requests sharing a pacer and quota key take turns checking the store until each request starts. They can still have multiple responses in flight. A rejected store check leaves the server budget intact. If a cooldown starts while the store is granting capacity, the SDK uses the store’s reported reset time to reuse that charge within the same window. After a reset it requests fresh capacity.
+The local limit above is illustrative. Both the store and response pacing apply when configured together. Requests sharing a pacer and quota key take turns checking the store until each request starts. They can still have multiple responses in flight. A rejected store check leaves the server budget intact. With `throw: true`, a competing request fails immediately while another request is awaiting admission for the same key.
+
+With pacing enabled, the SDK calls `getStatus` before each store charge to read the local window’s `resetTime`. If store admission, a pacing wait, a cooldown or an OAuth refresh crosses that boundary, the SDK requests fresh capacity before sending. A custom store should return a valid future reset time for the active window.
+
+A store’s `acquire` result only says whether the request was admitted. If the write itself spans a reset, the SDK cannot tell which window was charged. It requests capacity again to protect the new window’s limit. This can cost an extra slot or cause a fail-fast rejection if the store already counted the write in the new window.
 
 The SDK checks the OAuth token again before sending. If a server cooldown arrives during a pacing wait, it takes effect immediately, even while the store is saving it. The final pacing check reports waits and rejections through `rateLimit:wait` and `rateLimit:throw` with the original request ID.
 
