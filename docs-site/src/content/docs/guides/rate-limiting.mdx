@@ -83,7 +83,7 @@ const data = await iracing.member.info();
 
 The local limit above is illustrative. Both the store and response pacing apply when configured together. Requests sharing a pacer and quota key take turns checking the store until each request starts. They can still have multiple responses in flight. A rejected store check leaves the server budget intact. The SDK checks the OAuth token again before sending.
 
-The built-in pacer previews capacity before the store charges a request. For custom pacers, implement the toolkit’s optional `checkSlot` method to enable that preview. Without it, the store grants capacity first, so a subsequent pacing refusal can still cost a local slot. A store cannot refund a slot if a request is cancelled after admission.
+The built-in pacer previews capacity before the store charges a request. For custom pacers, implement the toolkit’s optional `checkSlot` method to enable that preview. Without it, waiting mode checks the store first and a pacing timeout can cost a local slot. Fail-fast mode checks an acquire-only pacer first. Implement its `cancel` method to release the reservation if the store refuses it. A store cannot refund a slot if a request is cancelled after admission.
 
 Check the [`http-client-toolkit` repository](https://github.com/AllyMurray/http-client-toolkit) for available store packages, or implement the `RateLimitStore` interface yourself.
 

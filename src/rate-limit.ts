@@ -1,5 +1,6 @@
 import {
   InMemoryResponsePacer,
+  type HttpClientObservabilityOptions,
   type HttpClientRateLimitOptions,
   type HttpClientStores,
   type ResponsePacer,
@@ -18,6 +19,7 @@ export interface IRacingRateLimitOptions extends Omit<
 
 // A store can block between preview and dispatch. Serialize just that interval
 // across SDK clients sharing a pacer, never the response or linked download.
+const cooldowns = new WeakMap<NonNullable<HttpClientStores['rateLimit']>, Map<string, number>>();
 const admissions = new WeakMap<ResponsePacer, Map<string, Promise<void>>>();
 
 function coordinatePacing(
@@ -25,6 +27,9 @@ function coordinatePacing(
   options: HttpClientRateLimitOptions,
   refreshIfNeeded: () => Promise<unknown> | undefined,
 ) {
+  const early = options.throw && !pacer.checkSlot;
+  const cooldown = (options.store && cooldowns.get(options.store)) ?? new Map<string, number>();
+  if (options.store) cooldowns.set(options.store, cooldown);
   const pending = admissions.get(pacer) ?? new Map<string, Promise<void>>();
   admissions.set(pacer, pending);
   const releases = new Map<string, () => void>();
@@ -47,7 +52,9 @@ function coordinatePacing(
         await refresh;
         while (pending.has(key)) await pending.get(key);
       }
-      if (!options.store) return pacer.acquire(key);
+      // An acquire-only pacer cannot preview. In fail-fast mode it must
+      // decide before an irreversible store charge, as in the toolkit.
+      if (!options.store || early) return pacer.acquire(key);
       const remaining = pacer.checkSlot?.(key, 'preview');
       if (remaining) return remaining;
       pending.set(key, new Promise<void>((resolve) => releases.set(key, resolve)));
@@ -64,7 +71,7 @@ function coordinatePacing(
       return pacer.complete(key, budget);
     },
     cancel(key) {
-      if (options.store) return release(key);
+      if (options.store && !early) return release(key);
       return pacer.cancel ? pacer.cancel(key) : pacer.complete(key);
     },
   };
@@ -92,7 +99,10 @@ function coordinatePacing(
         if (refresh) await Promise.race([refresh, cancelled]);
         stop.throwIfAborted();
         // A response may have changed the budget during local admission.
-        const slot = pacer.checkSlot ? pacer.checkSlot(key, 'reserve') : pacer.acquire(key);
+        const wait = (cooldown.get(key) ?? 0) - Date.now();
+        if (wait <= 0) cooldown.delete(key);
+        const slot =
+          wait > 0 ? wait : pacer.checkSlot ? pacer.checkSlot(key, 'reserve') : pacer.acquire(key);
         let delay: number;
         if (typeof slot === 'number') delay = slot;
         else {
@@ -108,7 +118,12 @@ function coordinatePacing(
             throw error;
           }
         }
-        if (delay === 0) return;
+        if (delay === 0) {
+          // A remote reservation may resolve after another response set a cooldown.
+          if ((cooldown.get(key) ?? 0) <= Date.now()) return;
+          await (pacer.cancel ? pacer.cancel(key) : pacer.complete(key));
+          continue;
+        }
         if (!Number.isFinite(delay) || delay < 0)
           throw new RangeError('Invalid response pacer delay');
         if (options.throw)
@@ -137,7 +152,7 @@ function coordinatePacing(
     }
   }
 
-  return { adapter, dispatch };
+  return { adapter, dispatch: early ? undefined : dispatch, cooldown };
 }
 
 export function dataRateLimitOptions(
@@ -145,6 +160,7 @@ export function dataRateLimitOptions(
   options: IRacingRateLimitOptions = {},
   store?: HttpClientStores['rateLimit'],
   resolver?: (url: string) => string,
+  events?: HttpClientObservabilityOptions,
 ) {
   const { headroom = 0.1, pacer, ...settings } = options;
   const active = pacer === false ? undefined : (pacer ?? new InMemoryResponsePacer({ headroom }));
@@ -157,12 +173,28 @@ export function dataRateLimitOptions(
   const coordination = active && coordinatePacing(active, rateLimit, refreshIfNeeded);
   rateLimit.pacer = coordination?.adapter;
   const key = resolver ?? settings.resourceExtractor ?? ((url: string) => new URL(url).origin);
+  const dispatch = coordination?.dispatch;
+  if (!coordination || !store || !dispatch) return { rateLimit, observability: events };
+  // Reuse the toolkit's parsed cooldown, including aliases and reset formats.
+  const observability: HttpClientObservabilityOptions = {
+    ...events,
+    onEvent(event) {
+      if (event.type === 'serverCooldown:set') {
+        const { cooldown } = coordination;
+        const now = Date.now();
+        for (const [id, until] of cooldown) if (until <= now) cooldown.delete(id);
+        cooldown.set(
+          event.resourceKey,
+          Math.max(cooldown.get(event.resourceKey) ?? 0, now + event.waitMs),
+        );
+      }
+      return events?.onEvent?.(event);
+    },
+  };
   return {
     rateLimit,
-    beforeDispatch:
-      coordination && store
-        ? (url: string, signal?: AbortSignal | null) => coordination.dispatch(key(url), signal)
-        : undefined,
+    observability,
+    beforeDispatch: (url: string, signal?: AbortSignal | null) => dispatch(key(url), signal),
   };
 }
 

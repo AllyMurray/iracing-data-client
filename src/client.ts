@@ -189,11 +189,12 @@ export class IRacingClient {
 
     this.quotaHeaders = quotaHeaderNames(options.rateLimit?.headers);
 
-    const { rateLimit, beforeDispatch } = dataRateLimitOptions(
+    const { rateLimit, beforeDispatch, observability } = dataRateLimitOptions(
       () => (this.tokenManager.isTokenValid() ? undefined : this.tokenManager.getAccessToken()),
       options.rateLimit,
       options.stores?.rateLimit,
       options.resourceKeyResolver,
+      options.observability,
     );
 
     // Create HttpClient with iRacing-specific hooks
@@ -208,7 +209,7 @@ export class IRacingClient {
       responseTransformer: (data) => this.mapResponseFromApi(data),
       errorHandler: (context) => this.classifyHttpError(context),
       resourceKeyResolver: options.resourceKeyResolver,
-      observability: options.observability,
+      observability,
     });
   }
 

@@ -474,6 +474,51 @@ describe('delayed quota admission', () => {
       }
     });
   }
+  it('honours a new cooldown during final pacing after store admission', async () => {
+    const started = gate();
+    const waiting = gate();
+    const release = gate();
+    const acquire = mock(() => 0)
+      .mockReturnValueOnce(0)
+      .mockImplementationOnce(() => {
+        waiting.open();
+        return 10;
+      });
+    const fetchFn = mock(async () => {
+      started.open();
+      await release.promise;
+      return Response.json({}, { status: 429, headers: { 'Retry-After': '30' } });
+    });
+    const client = new IRacingClient({
+      auth,
+      fetchFn,
+      stores: { rateLimit: localStore(async () => true) },
+      rateLimit: { pacer: { acquire, complete() {} }, maxWaitTime: 60 },
+    });
+    const a = client.get(first);
+    await started.promise;
+    const b = client.get(second);
+    await waiting.promise;
+    release.open();
+    await expect(a).rejects.toMatchObject({ status: 429 });
+    await expect(b).rejects.toThrow('maxWaitTime');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('checks a fail-fast acquire-only pacer before charging the store', async () => {
+    const acquire = mock(() => 500).mockReturnValueOnce(0);
+    const charge = mock(async () => true);
+    const client = new IRacingClient({
+      auth,
+      fetchFn: async () => Response.json({}),
+      stores: { rateLimit: localStore(charge) },
+      rateLimit: { pacer: { acquire, complete() {} }, throw: true },
+    });
+    await client.get(first);
+    await expect(client.get(second)).rejects.toThrow('Rate limit exceeded');
+    expect(charge).toHaveBeenCalledTimes(1);
+  });
+
   it('releases the queue and cancels a custom slot granted after timeout', async () => {
     const late = gate();
     const cancel = mock(() => {});
