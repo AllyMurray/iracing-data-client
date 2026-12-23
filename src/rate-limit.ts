@@ -5,6 +5,7 @@ import {
   type HttpClientEventBase,
   type HttpClientRateLimitOptions,
   type HttpClientStores,
+  type RequestPriority,
   type ResponsePacer,
 } from '@http-client-toolkit/core';
 
@@ -19,12 +20,23 @@ export interface IRacingRateLimitOptions extends Omit<
   pacer?: ResponsePacer | false;
 }
 
-type Store = NonNullable<HttpClientStores['rateLimit']>;
+// Keep compatibility with toolkit 5.1 and custom stores that only expose acquire.
+export interface IRacingClientStores extends HttpClientStores {
+  rateLimit?: AdaptiveRateLimitStore & {
+    /** Return the actual charge's exclusive expiry, or false without charging. */
+    acquireWithWindow?(
+      resource: string,
+      priority?: RequestPriority,
+    ): Promise<{ resetTime: Date } | false>;
+  };
+}
+
+type Store = NonNullable<IRacingClientStores['rateLimit']>;
 
 // Record the toolkit's absolute deadline synchronously. Its observability event
 // is emitted only after persistence finishes, which may be too late for a send.
 const cooldowns = new WeakMap<Store, Map<string, number>>();
-function guardStore(source: AdaptiveRateLimitStore, pacer: ResponsePacer, failFast: boolean) {
+function guardStore(source: Store, pacer: ResponsePacer, failFast: boolean) {
   const cooldown = cooldowns.get(source) ?? new Map<string, number>();
   cooldowns.set(source, cooldown);
 
@@ -39,8 +51,17 @@ function guardStore(source: AdaptiveRateLimitStore, pacer: ResponsePacer, failFa
       if (!attempt) return false;
       attempt.inStore = true;
       try {
-        // Snapshot before charging. A delayed write acknowledgement may arrive
-        // in the next window, whose capacity has not been reserved.
+        if (source.acquireWithWindow) {
+          const grant = await source.acquireWithWindow(key, priority);
+          if (!grant) return false;
+          const until = grant.resetTime.getTime();
+          if (!Number.isFinite(until))
+            throw new Error('Rate limit store returned an invalid reset time');
+          attempt.chargedUntil = until;
+          return true;
+        }
+        // Legacy stores only return a boolean. Snapshot before charging so a
+        // delayed acknowledgement cannot silently extend the previous window.
         for (let read = 0; read < 2; read++) {
           const until = (await source.getStatus(key)).resetTime.getTime();
           if (current(key) !== attempt) return false;
@@ -173,7 +194,6 @@ const admissions = new WeakMap<ResponsePacer, Map<string, ReturnType<typeof admi
 function coordinatePacing(
   pacer: ResponsePacer,
   options: HttpClientRateLimitOptions,
-  guard: ReturnType<typeof guardStore> | undefined,
   notify: ReturnType<typeof trackRequests>['notify'],
   refreshIfNeeded: () => Promise<unknown> | undefined,
 ) {
@@ -248,8 +268,13 @@ function coordinatePacing(
     },
   };
 
-  async function dispatch(key: string, signal?: AbortSignal | null) {
-    if (!guard) return;
+  async function dispatch(
+    guard: ReturnType<typeof guardStore>,
+    key: string,
+    prepare: () => Promise<void>,
+    send: () => Promise<Response>,
+    signal?: AbortSignal | null,
+  ) {
     const { cooldown, charged, renew } = guard;
     const maxWait = options.maxWaitTime ?? 60_000;
     const deadline = Date.now() + maxWait;
@@ -273,8 +298,7 @@ function coordinatePacing(
     try {
       for (;;) {
         stop.throwIfAborted();
-        const refresh = refreshIfNeeded();
-        if (refresh) await Promise.race([refresh, cancelled]);
+        await Promise.race([prepare(), cancelled]);
         stop.throwIfAborted();
         // A response may have changed the budget during local admission.
         const wait = (cooldown.get(key) ?? 0) - Date.now();
@@ -282,7 +306,7 @@ function coordinatePacing(
         paced = wait <= 0 && source !== 'store';
         if (wait <= 0) cooldown.delete(key);
         // The fail-fast acquire-only path already owns a reservation.
-        if (early && paced) return;
+        if (early && paced) return send();
         const slot =
           source === 'store'
             ? await Promise.race([renew(key), cancelled])
@@ -309,7 +333,19 @@ function coordinatePacing(
         if (delay === 0) {
           // Recheck both limits after asynchronous store or pacer admission.
           if (source === 'store') continue;
-          if ((cooldown.get(key) ?? 0) <= Date.now() && charged(key)) return;
+          // An async pacer can outlive a token. Refresh before the last check,
+          // then enter transport synchronously with the verified local grant.
+          if (typeof slot !== 'number') {
+            try {
+              await Promise.race([prepare(), cancelled]);
+            } catch (error) {
+              void Promise.resolve()
+                .then(() => cancel(key))
+                .catch(() => {});
+              throw error;
+            }
+          }
+          if ((cooldown.get(key) ?? 0) <= Date.now() && charged(key)) return send();
           await Promise.race([cancel(key), cancelled]);
           continue;
         }
@@ -351,7 +387,7 @@ function coordinatePacing(
 export function dataRateLimitOptions(
   refreshIfNeeded: () => Promise<unknown> | undefined,
   options: IRacingRateLimitOptions = {},
-  store?: HttpClientStores['rateLimit'],
+  store?: Store,
   resolver?: (url: string) => string,
   events?: HttpClientObservabilityOptions,
 ) {
@@ -367,7 +403,7 @@ export function dataRateLimitOptions(
   if (guard) rateLimit.store = guard.store;
   const tracker = trackRequests(guard ? events : undefined);
   const coordination =
-    active && coordinatePacing(active, rateLimit, guard, tracker.notify, refreshIfNeeded);
+    active && coordinatePacing(active, rateLimit, tracker.notify, refreshIfNeeded);
   rateLimit.pacer = coordination?.adapter;
   const key = resolver ?? settings.resourceExtractor ?? ((url: string) => new URL(url).origin);
   return {
@@ -375,10 +411,17 @@ export function dataRateLimitOptions(
     run: tracker.run,
     captureBackground: tracker.captureBackground,
     observability: guard && events?.onEvent ? tracker.observability : events,
-    beforeDispatch:
-      coordination && guard
-        ? (url: string, signal?: AbortSignal | null) => coordination.dispatch(key(url), signal)
-        : undefined,
+    dispatch: async (
+      url: string,
+      prepare: () => Promise<void>,
+      send: () => Promise<Response>,
+      signal?: AbortSignal | null,
+    ) => {
+      if (coordination && guard)
+        return coordination.dispatch(guard, key(url), prepare, send, signal);
+      await prepare();
+      return send();
+    },
   };
 }
 

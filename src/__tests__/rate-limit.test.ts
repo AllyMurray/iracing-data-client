@@ -429,6 +429,86 @@ describe('delayed quota admission', () => {
     }
   });
 
+  it('enters transport synchronously after the final window check', async () => {
+    const clock = spyOn(Date, 'now').mockReturnValue(now);
+    const sends: number[] = [];
+    try {
+      const client = new IRacingClient({
+        auth,
+        stores: {
+          rateLimit: {
+            ...localStore(async () => true),
+            async acquireWithWindow() {
+              return { resetTime: new Date(now + 1) };
+            },
+          },
+        },
+        rateLimit: {
+          pacer: {
+            acquire: () => 0,
+            complete() {},
+            checkSlot(_, phase) {
+              if (phase === 'reserve') queueMicrotask(() => clock.mockReturnValue(now + 1));
+              return 0;
+            },
+          },
+        },
+        fetchFn: async () => {
+          sends.push(Date.now());
+          return Response.json({});
+        },
+      });
+      await client.get(first);
+      expect(sends).toEqual([now]);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  for (const writeAfterReset of [true, false]) {
+    it(
+      'uses the window charged by a delayed store, write after reset=' + writeAfterReset,
+      async () => {
+        const clock = spyOn(Date, 'now').mockReturnValue(now);
+        const charges = new Set<number>();
+        const legacy = mock(async () => true);
+        const acquireWithWindow = mock(async () => {
+          if (writeAfterReset) clock.mockReturnValue(now + 1000);
+          const end = Date.now() + 1000;
+          if (charges.has(end)) return false;
+          charges.add(end);
+          clock.mockReturnValue(now + 1000);
+          return { resetTime: new Date(end) };
+        });
+        const fetchFn = mock(async () => Response.json({ ok: true }));
+        try {
+          const client = new IRacingClient({
+            auth,
+            fetchFn,
+            rateLimit: { throw: true },
+            stores: {
+              rateLimit: {
+                ...localStore(legacy),
+                acquireWithWindow,
+                async getStatus() {
+                  throw new Error('Unexpected snapshot');
+                },
+              },
+            },
+          });
+          await expect(client.get(first)).resolves.toEqual({ ok: true });
+          expect(acquireWithWindow).toHaveBeenCalledTimes(writeAfterReset ? 1 : 2);
+          expect(charges.has(now + 2000)).toBe(true);
+          await expect(client.get(second)).rejects.toThrow('Rate limit exceeded');
+          expect(legacy).not.toHaveBeenCalled();
+          expect(fetchFn).toHaveBeenCalledTimes(1);
+        } finally {
+          clock.mockRestore();
+        }
+      },
+    );
+  }
+
   it('refreshes a stale status snapshot before charging a fail-fast store', async () => {
     const clock = spyOn(Date, 'now').mockReturnValue(now);
     const acquire = mock(async () => true)

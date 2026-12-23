@@ -4,7 +4,6 @@ export function generateClientBase(): string {
 import {
   HttpClient,
   type HttpClientObservabilityOptions,
-  type HttpClientStores,
   type HttpErrorContext,
   type RetryOptions,
 } from '@http-client-toolkit/core';
@@ -20,7 +19,7 @@ import {
   DATA_API_BASE_URL,
 } from './auth';
 import { dataCacheStore } from './cache';
-import { dataRateLimitOptions, quotaHeaderNames, type IRacingRateLimitOptions } from './rate-limit';
+import { dataRateLimitOptions, quotaHeaderNames, type IRacingClientStores, type IRacingRateLimitOptions } from './rate-limit';
 
 /**
  * Recommended retry settings for transient iRacing API failures.
@@ -66,7 +65,7 @@ export interface IRacingClientOptions {
    * Optional stores for caching, deduplication, and rate limiting.
    * When omitted, HttpClient operates without stores (same as current behaviour).
    */
-  stores?: HttpClientStores;
+  stores?: IRacingClientStores;
 
   /**
    * Optional retry configuration for transient failures.
@@ -193,7 +192,7 @@ export class IRacingClient {
 
     this.quotaHeaders = quotaHeaderNames(options.rateLimit?.headers);
 
-    const { rateLimit, beforeDispatch, observability, run, captureBackground } = dataRateLimitOptions(
+    const { rateLimit, dispatch, observability, run, captureBackground } = dataRateLimitOptions(
         () => this.tokenManager.isTokenValid() ? undefined : this.tokenManager.getAccessToken(),
         options.rateLimit,
         options.stores?.rateLimit,
@@ -210,7 +209,7 @@ export class IRacingClient {
       dedupe: options.stores?.dedupe,
       rateLimit,
       retry: options.retry ?? false,
-      fetchFn: this.createFetchFn(beforeDispatch),
+      fetchFn: this.createFetchFn(dispatch),
       requestInterceptor: this.createRequestInterceptor(captureBackground),
       responseTransformer: (data) => this.mapResponseFromApi(data),
       errorHandler: (context) => this.classifyHttpError(context),
@@ -276,28 +275,29 @@ export class IRacingClient {
   /**
    * Creates the fetchFn that handles S3 link resolution and CSV responses.
    */
-  private createFetchFn(beforeDispatch?: (url: string, signal?: AbortSignal | null) => Promise<void>): (url: string, init?: RequestInit) => Promise<Response> {
+  private createFetchFn(dispatch: ReturnType<typeof dataRateLimitOptions>['dispatch']): (url: string, init?: RequestInit) => Promise<Response> {
     // Retries get a new init but keep the original GET signal and validators.
     const originalBearer = new WeakMap<AbortSignal, string>();
     return async (url: string, init?: RequestInit): Promise<Response> => {
       // The toolkit may prepare authorization before a cooldown or store wait.
       // Re-read the token at dispatch, including refreshes by concurrent requests.
-      if (beforeDispatch) await beforeDispatch(url, init?.signal);
       const headersAtDispatch = new Headers(init?.headers);
       const prepared = headersAtDispatch.get('authorization') ?? '';
       const cachedBearer = init?.signal ? originalBearer.get(init.signal) ?? prepared : prepared;
       if (init?.signal) originalBearer.set(init.signal, cachedBearer);
-      const auth = await this.getAuthHeaders();
-      // A 304 for the old bearer must not revalidate a different cache variant.
-      if (cachedBearer !== auth.Authorization) {
-        headersAtDispatch.delete('if-none-match');
-        headersAtDispatch.delete('if-modified-since');
-      }
-      headersAtDispatch.delete('authorization');
-      // The toolkit captures Vary values from this same per-attempt init.
       const request = init ?? {};
-      request.headers = { ...Object.fromEntries(headersAtDispatch), ...auth };
-      const rawResponse = await this.userFetchFn(url, request);
+      const prepare = async () => {
+        const auth = await this.getAuthHeaders();
+        // A 304 for the old bearer must not revalidate a different cache variant.
+        if (cachedBearer !== auth.Authorization) {
+          headersAtDispatch.delete('if-none-match');
+          headersAtDispatch.delete('if-modified-since');
+        }
+        headersAtDispatch.delete('authorization');
+        // The toolkit captures Vary values from this same per-attempt init.
+        request.headers = { ...Object.fromEntries(headersAtDispatch), ...auth };
+      };
+      const rawResponse = await dispatch(url, prepare, async () => this.userFetchFn(url, request), init?.signal);
       const response = await this.normalizeResponse(rawResponse);
 
       if (!response.ok) {

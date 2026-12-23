@@ -83,9 +83,18 @@ const data = await iracing.member.info();
 
 The local limit above is illustrative. Both the store and response pacing apply when configured together. Requests sharing a pacer and quota key take turns checking the store until each request starts. They can still have multiple responses in flight. A rejected store check leaves the server budget intact. With `throw: true`, a competing request fails immediately while another request is awaiting admission for the same key.
 
-With pacing enabled, the SDK calls `getStatus` before each store charge to read the local window’s `resetTime`. If store admission, a pacing wait, a cooldown or an OAuth refresh crosses that boundary, the SDK requests fresh capacity before sending. A custom store should return a valid future reset time for the active window.
+### Store charges across a reset
 
-A store’s `acquire` result only says whether the request was admitted. If the write itself spans a reset, the SDK cannot tell which window was charged. It requests capacity again to protect the new window’s limit. This can cost an extra slot or cause a fail-fast rejection if the store already counted the write in the new window.
+With pacing enabled, the SDK prefers the optional `acquireWithWindow(resource, priority?)` method. A successful result includes the expiry of the slot actually charged. Return `false` when the store refuses the request. Compute the expiry as part of the write, since a separate status read can describe a different window.
+
+For example, a request starts at 12:00:59 and the store replies at 12:01:01. In a one-minute fixed window, the SDK handles the two possible results differently.
+
+| Store result | SDK action |
+| --- | --- |
+| `{ resetTime: new Date('2026-01-01T12:01:00Z') }` | The charge expired. Request capacity in the new window. |
+| `{ resetTime: new Date('2026-01-01T12:02:00Z') }` | The store charged the new window. Use that slot without charging again. |
+
+Legacy stores that expose only `acquire` or `canProceed` and `record` still work. The SDK reads `getStatus().resetTime` before charging. If a legacy write spans a reset, its result cannot identify which window it charged. To protect the limit the SDK requests fresh capacity, which can cost an extra slot or cause a fail-fast rejection. Implement `acquireWithWindow` to remove that ambiguity.
 
 The SDK checks the OAuth token again before sending. If a server cooldown arrives during a pacing wait, it takes effect immediately, even while the store is saving it. The final pacing check reports waits and rejections through `rateLimit:wait` and `rateLimit:throw` with the original request ID.
 
