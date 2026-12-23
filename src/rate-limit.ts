@@ -1,6 +1,8 @@
 import {
   InMemoryResponsePacer,
+  type AdaptiveRateLimitStore,
   type HttpClientObservabilityOptions,
+  type HttpClientEventBase,
   type HttpClientRateLimitOptions,
   type HttpClientStores,
   type ResponsePacer,
@@ -17,67 +19,224 @@ export interface IRacingRateLimitOptions extends Omit<
   pacer?: ResponsePacer | false;
 }
 
-// A store can block between preview and dispatch. Serialize just that interval
-// across SDK clients sharing a pacer, never the response or linked download.
-const cooldowns = new WeakMap<NonNullable<HttpClientStores['rateLimit']>, Map<string, number>>();
-const admissions = new WeakMap<ResponsePacer, Map<string, Promise<void>>>();
+type Store = NonNullable<HttpClientStores['rateLimit']>;
+
+// Record the toolkit's absolute deadline synchronously. Its observability event
+// is emitted only after persistence finishes, which may be too late for a send.
+const cooldowns = new WeakMap<Store, Map<string, number>>();
+function guardStore(source: AdaptiveRateLimitStore, pacer: ResponsePacer) {
+  const cooldown = cooldowns.get(source) ?? new Map<string, number>();
+  cooldowns.set(source, cooldown);
+
+  // A cooldown arriving during local admission makes the toolkit retry the
+  // store. Reuse a successful charge only within this attempt and window.
+  const current = (key: string) => admissions.get(pacer)?.get(key);
+  const charged = (key: string) => (current(key)?.chargedUntil ?? 0) > Date.now();
+  async function remember(key: string, attempt: ReturnType<typeof admission> | undefined) {
+    if (attempt && (cooldown.get(key) ?? 0) > Date.now()) {
+      attempt.chargedUntil = (await source.getStatus(key)).resetTime.getTime();
+    }
+  }
+  const acquire = source.acquire?.bind(source);
+  const store: AdaptiveRateLimitStore = {
+    acquire:
+      acquire &&
+      (async (key, priority) => {
+        if (charged(key)) return true;
+        const attempt = current(key);
+        const allowed = await acquire(key, priority);
+        if (allowed) await remember(key, attempt);
+        return allowed;
+      }),
+    canProceed: (key, priority) =>
+      charged(key) ? Promise.resolve(true) : source.canProceed(key, priority),
+    async record(key, priority) {
+      if (charged(key)) return;
+      const attempt = current(key);
+      await source.record(key, priority);
+      await remember(key, attempt);
+    },
+    getStatus: source.getStatus.bind(source),
+    reset: source.reset.bind(source),
+    getWaitTime: source.getWaitTime.bind(source),
+    async getCooldown(key) {
+      const remote = await source.getCooldown?.(key);
+      const local = cooldown.get(key) ?? 0;
+      if (local <= Date.now()) {
+        cooldown.delete(key);
+        return remote;
+      }
+      return Math.max(remote ?? 0, local);
+    },
+    clearCooldown: source.clearCooldown?.bind(source),
+    setResourceConfig: source.setResourceConfig?.bind(source),
+    setCooldown(key, until) {
+      const now = Date.now();
+      for (const [id, deadline] of cooldown) if (deadline <= now) cooldown.delete(id);
+      cooldown.set(key, Math.max(cooldown.get(key) ?? 0, until));
+      return source.setCooldown?.(key, until) ?? Promise.resolve();
+    },
+  };
+  return { store, cooldown };
+}
+
+// Correlate final admission with the toolkit's synchronous request:start event.
+// Each GET has its own signal, even for concurrent requests to the same URL.
+function trackRequests(events?: HttpClientObservabilityOptions) {
+  const requests = new WeakMap<AbortSignal, HttpClientEventBase>();
+  let scheduled: HttpClientEventBase | undefined;
+  let starting: AbortSignal | undefined;
+  function run<T>(get: (signal?: AbortSignal) => Promise<T>) {
+    if (!events?.onEvent) return get();
+    const previous = starting;
+    starting = new AbortController().signal;
+    try {
+      return get(starting);
+    } finally {
+      starting = previous;
+    }
+  }
+  const observability: HttpClientObservabilityOptions = {
+    ...events,
+    onEvent(event) {
+      if (event.type === 'request:start' && starting) requests.set(starting, event);
+      scheduled =
+        event.type === 'cache:revalidate' && event.phase === 'scheduled' ? event : undefined;
+      return events?.onEvent?.(event);
+    },
+  };
+  // The toolkit invokes the interceptor synchronously after scheduling a
+  // background revalidation. Without a prepared request it has no GET signal.
+  function captureBackground(url: string, init: RequestInit) {
+    if (init.signal || scheduled?.url !== url) return;
+    init.signal = new AbortController().signal;
+    requests.set(init.signal, scheduled);
+  }
+  function notify(
+    signal: AbortSignal | null | undefined,
+    resourceKey: string,
+    paced: boolean,
+    waitMs: number,
+    error?: Error,
+  ) {
+    const context = signal && requests.get(signal);
+    if (!context || !events?.onEvent) return;
+    const base = {
+      clientName: context.clientName,
+      requestId: context.requestId,
+      url: context.url,
+      method: context.method,
+      resourceKey,
+      timestamp: Date.now(),
+      source: 'serverCooldown' as const,
+      paced,
+      waitMs,
+    };
+    try {
+      const result = events.onEvent(
+        error ? { ...base, type: 'rateLimit:throw', error } : { ...base, type: 'rateLimit:wait' },
+      );
+      if (result) void result.catch(() => {});
+    } catch {
+      // Observers cannot change request outcomes.
+    }
+  }
+  return { run, observability, notify, captureBackground };
+}
+
+// A store can block between preview and dispatch. Coordinate clients by quota key.
+function admission() {
+  let release!: () => void;
+  const promise = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  return { promise, release, chargedUntil: 0 };
+}
+const admissions = new WeakMap<ResponsePacer, Map<string, ReturnType<typeof admission>>>();
 
 function coordinatePacing(
   pacer: ResponsePacer,
   options: HttpClientRateLimitOptions,
+  cooldown: Map<string, number>,
+  notify: ReturnType<typeof trackRequests>['notify'],
   refreshIfNeeded: () => Promise<unknown> | undefined,
 ) {
+  // A positive delay tells the toolkit to reject fail-fast contenders. There
+  // is no server deadline for a busy local admission, so use the minimum tick.
+  const busyDelay = 1;
   const early = options.throw && !pacer.checkSlot;
-  const cooldown = (options.store && cooldowns.get(options.store)) ?? new Map<string, number>();
-  if (options.store) cooldowns.set(options.store, cooldown);
-  const pending = admissions.get(pacer) ?? new Map<string, Promise<void>>();
+  const pending = admissions.get(pacer) ?? new Map<string, ReturnType<typeof admission>>();
   admissions.set(pacer, pending);
-  const releases = new Map<string, () => void>();
   const failed = new Map<string, number>();
 
   function release(key: string) {
-    releases.get(key)?.();
-    releases.delete(key);
+    pending.get(key)?.release();
     pending.delete(key);
   }
 
+  const cancel = (key: string) => (pacer.cancel ? pacer.cancel(key) : pacer.complete(key));
   const adapter: ResponsePacer = {
     async acquire(key) {
       // The toolkit bounds asynchronous acquisition by maxWaitTime and abort.
-      while (pending.has(key)) await pending.get(key);
+      while (pending.has(key)) {
+        if (early) return busyDelay;
+        await pending.get(key)?.promise;
+      }
       const delay = pacer.checkSlot?.(key, 'preview');
       if (delay) return delay;
       const refresh = refreshIfNeeded();
       if (refresh) {
         await refresh;
-        while (pending.has(key)) await pending.get(key);
+        if (pending.has(key)) return adapter.acquire(key);
       }
       // An acquire-only pacer cannot preview. In fail-fast mode it must
       // decide before an irreversible store charge, as in the toolkit.
-      if (!options.store || early) return pacer.acquire(key);
-      const remaining = pacer.checkSlot?.(key, 'preview');
-      if (remaining) return remaining;
-      pending.set(key, new Promise<void>((resolve) => releases.set(key, resolve)));
+      if (!options.store) return pacer.acquire(key);
+      if (refresh) {
+        const remaining = pacer.checkSlot?.(key, 'preview');
+        if (remaining) return remaining;
+      }
+      if (early) {
+        // Let the toolkit bound an async reservation. A stalled provider must
+        // never own the store queue. Recheck ownership after an async grant.
+        const slot = pacer.acquire(key);
+        const delay = typeof slot === 'number' ? slot : await slot;
+        if (delay !== 0) return delay;
+        if (pending.has(key)) {
+          await cancel(key);
+          return busyDelay;
+        }
+      }
+      pending.set(key, admission());
       return 0;
     },
     complete(key, budget) {
+      // An acquire-only grant cannot be retimed after a slow store. Keep
+      // fail-fast contenders out until the response supplies a fresh budget.
+      if (early && options.store) release(key);
       // The toolkit also completes fetches which failed before transport entry.
       const count = failed.get(key);
       if (!budget && count) {
         if (count === 1) failed.delete(key);
         else failed.set(key, count - 1);
-        return;
+        return early ? cancel(key) : undefined;
       }
       return pacer.complete(key, budget);
     },
     cancel(key) {
-      if (options.store && !early) return release(key);
-      return pacer.cancel ? pacer.cancel(key) : pacer.complete(key);
+      if (options.store) {
+        release(key);
+        if (!early) return;
+      }
+      return cancel(key);
     },
   };
 
   async function dispatch(key: string, signal?: AbortSignal | null) {
     const maxWait = options.maxWaitTime ?? 60_000;
+    const deadline = Date.now() + maxWait;
+    let paced = true;
+    let waitMs = maxWait;
     const timeout = new AbortController();
     const timer = setTimeout(
       () =>
@@ -100,7 +259,10 @@ function coordinatePacing(
         stop.throwIfAborted();
         // A response may have changed the budget during local admission.
         const wait = (cooldown.get(key) ?? 0) - Date.now();
-        if (wait <= 0) cooldown.delete(key);
+        paced = wait <= 0;
+        if (paced) cooldown.delete(key);
+        // The fail-fast acquire-only path already owns a reservation.
+        if (early && paced) return;
         const slot =
           wait > 0 ? wait : pacer.checkSlot ? pacer.checkSlot(key, 'reserve') : pacer.acquire(key);
         let delay: number;
@@ -112,7 +274,7 @@ function coordinatePacing(
             // A remote pacer may grant a slot after cancellation.
             void slot
               .then((value) => {
-                if (value === 0) return pacer.cancel ? pacer.cancel(key) : pacer.complete(key);
+                if (value === 0) return cancel(key);
               })
               .catch(() => undefined);
             throw error;
@@ -121,15 +283,17 @@ function coordinatePacing(
         if (delay === 0) {
           // A remote reservation may resolve after another response set a cooldown.
           if ((cooldown.get(key) ?? 0) <= Date.now()) return;
-          await (pacer.cancel ? pacer.cancel(key) : pacer.complete(key));
+          await Promise.race([cancel(key), cancelled]);
           continue;
         }
         if (!Number.isFinite(delay) || delay < 0)
           throw new RangeError('Invalid response pacer delay');
+        waitMs = options.throw ? delay : Math.min(delay, Math.max(0, deadline - Date.now()));
         if (options.throw)
           throw new Error(
             `Rate limit exceeded for resource '${key}'. Wait ${delay}ms before retrying.`,
           );
+        notify(signal, key, paced, waitMs);
         let sleep: ReturnType<typeof setTimeout> | undefined;
         try {
           await Promise.race([
@@ -143,16 +307,18 @@ function coordinatePacing(
         }
       }
     } catch (error) {
+      if (!signal?.aborted && error instanceof Error && (timeout.signal.aborted || options.throw))
+        notify(signal, key, paced, waitMs, error);
       failed.set(key, (failed.get(key) ?? 0) + 1);
       throw error;
     } finally {
       clearTimeout(timer);
       stop.removeEventListener('abort', rejectWait);
-      release(key);
+      if (!early) release(key);
     }
   }
 
-  return { adapter, dispatch: early ? undefined : dispatch, cooldown };
+  return { adapter, dispatch };
 }
 
 export function dataRateLimitOptions(
@@ -170,31 +336,29 @@ export function dataRateLimitOptions(
     throw: settings.throw ?? false,
     resetFormat: settings.resetFormat ?? (pacer === false ? 'auto' : 'epoch-seconds'),
   };
-  const coordination = active && coordinatePacing(active, rateLimit, refreshIfNeeded);
+  const guard = store && active ? guardStore(store, active) : undefined;
+  if (guard) rateLimit.store = guard.store;
+  const tracker = trackRequests(guard ? events : undefined);
+  const coordination =
+    active &&
+    coordinatePacing(
+      active,
+      rateLimit,
+      guard?.cooldown ?? new Map(),
+      tracker.notify,
+      refreshIfNeeded,
+    );
   rateLimit.pacer = coordination?.adapter;
   const key = resolver ?? settings.resourceExtractor ?? ((url: string) => new URL(url).origin);
-  const dispatch = coordination?.dispatch;
-  if (!coordination || !store || !dispatch) return { rateLimit, observability: events };
-  // Reuse the toolkit's parsed cooldown, including aliases and reset formats.
-  const observability: HttpClientObservabilityOptions = {
-    ...events,
-    onEvent(event) {
-      if (event.type === 'serverCooldown:set') {
-        const { cooldown } = coordination;
-        const now = Date.now();
-        for (const [id, until] of cooldown) if (until <= now) cooldown.delete(id);
-        cooldown.set(
-          event.resourceKey,
-          Math.max(cooldown.get(event.resourceKey) ?? 0, now + event.waitMs),
-        );
-      }
-      return events?.onEvent?.(event);
-    },
-  };
   return {
     rateLimit,
-    observability,
-    beforeDispatch: (url: string, signal?: AbortSignal | null) => dispatch(key(url), signal),
+    run: tracker.run,
+    captureBackground: tracker.captureBackground,
+    observability: guard && events?.onEvent ? tracker.observability : events,
+    beforeDispatch:
+      coordination && guard
+        ? (url: string, signal?: AbortSignal | null) => coordination.dispatch(key(url), signal)
+        : undefined,
   };
 }
 

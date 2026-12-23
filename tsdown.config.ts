@@ -8,6 +8,8 @@ export default defineConfig({
   // The declaration plugin's TS7 backend requires the 7.1 API; our reviewed
   // TS7.0 compiler is CLI-only. Use the installed TS6 API for declarations.
   dts: { generator: 'tsc', sourcemap: false },
+  // Keep API docs in declarations and source maps without duplicating them in JS.
+  outputOptions: { comments: { jsdoc: false, legal: true, annotation: true } },
   sourcemap: true,
   clean: true,
   outDir: 'lib',

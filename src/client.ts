@@ -149,6 +149,7 @@ export class IRacingClient {
   private readonly validateParams: boolean;
   private readonly validateSemanticParams: boolean;
   private readonly httpClient: HttpClient;
+  private readonly runRequest: ReturnType<typeof dataRateLimitOptions>['run'];
   private readonly quotaHeaders: string[];
 
   private validSeasonCarClassPairs: Set<string> | null = null;
@@ -189,13 +190,16 @@ export class IRacingClient {
 
     this.quotaHeaders = quotaHeaderNames(options.rateLimit?.headers);
 
-    const { rateLimit, beforeDispatch, observability } = dataRateLimitOptions(
-      () => (this.tokenManager.isTokenValid() ? undefined : this.tokenManager.getAccessToken()),
-      options.rateLimit,
-      options.stores?.rateLimit,
-      options.resourceKeyResolver,
-      options.observability,
-    );
+    const { rateLimit, beforeDispatch, observability, run, captureBackground } =
+      dataRateLimitOptions(
+        () => (this.tokenManager.isTokenValid() ? undefined : this.tokenManager.getAccessToken()),
+        options.rateLimit,
+        options.stores?.rateLimit,
+        options.resourceKeyResolver,
+        options.observability,
+      );
+
+    this.runRequest = run;
 
     // Create HttpClient with iRacing-specific hooks
     this.httpClient = new HttpClient({
@@ -205,7 +209,7 @@ export class IRacingClient {
       rateLimit,
       retry: options.retry ?? false,
       fetchFn: this.createFetchFn(beforeDispatch),
-      requestInterceptor: this.createRequestInterceptor(),
+      requestInterceptor: this.createRequestInterceptor(captureBackground),
       responseTransformer: (data) => this.mapResponseFromApi(data),
       errorHandler: (context) => this.classifyHttpError(context),
       resourceKeyResolver: options.resourceKeyResolver,
@@ -283,11 +287,17 @@ export class IRacingClient {
       // Re-read the token at dispatch, including refreshes by concurrent requests.
       if (beforeDispatch) await beforeDispatch(url, init?.signal);
       const headersAtDispatch = new Headers(init?.headers);
+      const auth = await this.getAuthHeaders();
+      // A 304 for the old bearer must not revalidate a different cache variant.
+      if (headersAtDispatch.get('authorization') !== auth.Authorization) {
+        headersAtDispatch.delete('if-none-match');
+        headersAtDispatch.delete('if-modified-since');
+      }
       headersAtDispatch.delete('authorization');
-      const rawResponse = await this.userFetchFn(url, {
-        ...init,
-        headers: { ...Object.fromEntries(headersAtDispatch), ...(await this.getAuthHeaders()) },
-      });
+      // The toolkit captures Vary values from this same per-attempt init.
+      const request = init ?? {};
+      request.headers = { ...Object.fromEntries(headersAtDispatch), ...auth };
+      const rawResponse = await this.userFetchFn(url, request);
       const response = await this.normalizeResponse(rawResponse);
 
       if (!response.ok) {
@@ -356,8 +366,11 @@ export class IRacingClient {
   /**
    * Creates the requestInterceptor that injects auth headers.
    */
-  private createRequestInterceptor(): (url: string, init: RequestInit) => Promise<RequestInit> {
-    return async (_url: string, init: RequestInit): Promise<RequestInit> => {
+  private createRequestInterceptor(
+    captureBackground: (url: string, init: RequestInit) => void,
+  ): (url: string, init: RequestInit) => Promise<RequestInit> {
+    return async (url: string, init: RequestInit): Promise<RequestInit> => {
+      captureBackground(url, init);
       await this.ensureAuthenticated();
       const authHeaders = await this.getAuthHeaders();
 
@@ -664,7 +677,7 @@ export class IRacingClient {
     const fullUrl = this.buildUrl(url, apiParams);
 
     // Delegate to HttpClient (handles auth, S3 resolution, caching, case mapping, errors)
-    const data = await this.httpClient.get<T>(fullUrl);
+    const data = await this.runRequest((signal) => this.httpClient.get<T>(fullUrl, { signal }));
 
     // Per-request Zod response validation (not an HttpClient concern)
     if (this.validateParams && options?.schema) {
