@@ -49,7 +49,7 @@ The SDK rounds the reserve up to whole requests and accounts for requests still 
 
 **Before the first usable response**, concurrent calls can start together. Pacing needs both a remaining count and a future reset. A local store can enforce a ceiling from the first call.
 
-A **server cooldown** pauses requests with the same quota key on that client. [Sharing cooldowns across clients](#sharing-a-quota-across-clients) requires a store that supports them. The SDK honours `Retry-After`. Without it, a valid reset time can set a cooldown on HTTP 429, HTTP 503 or zero remaining capacity. Cooldowns still apply when pacing and retries are disabled.
+A **server cooldown** pauses requests with the same quota key on that client. See [sharing a quota across clients](#sharing-a-quota-across-clients) for how to coordinate cooldowns. The SDK honours `Retry-After`. Without it, a valid reset time can set a cooldown on HTTP 429, HTTP 503 or zero remaining capacity. Cooldowns still apply when pacing and retries are disabled.
 
 ## Configuration
 
@@ -120,7 +120,7 @@ const iracing = new IRacingDataClient({
 });
 ```
 
-The preset allows **three retries** (up to four attempts) for eligible network errors and HTTP 429, 500, 502, 503 and 504. It uses exponential backoff with full jitter, a one-second base delay and a 30-second backoff cap. A longer `Retry-After` takes precedence. Each retry must also pass the rate limit checks.
+The preset allows **three retries** (up to four attempts) for eligible network errors and HTTP 429, 500, 502, 503 and 504. It uses exponential backoff with full jitter, a one-second base delay and a 30-second backoff cap. A longer `Retry-After` takes precedence. With pacing enabled, the SDK checks capacity before each retry.
 
 Even with `throw: true`, automatic retries wait for an active server cooldown, subject to the wait budget. Leave retries disabled if you want to handle the first 429 yourself. Backoff, multiple checks and store operations can make the total call duration longer than `maxWaitTime`.
 
@@ -214,9 +214,9 @@ const first = new IRacingDataClient(options);
 const second = new IRacingDataClient(options);
 ```
 
-These clients share response pacing only. If the first receives a 429 with just `Retry-After`, the second can still send a request. To share cooldowns too, reuse one client or pass the same cooldown-capable store as `stores.rateLimit` to both clients with matching keys. The memory store above supports this in one process.
+These clients share response pacing only. If the first receives a 429 with just `Retry-After`, the second can still send a request. To share cooldowns too, reuse one client or, with pacing enabled, pass the same `stores.rateLimit` instance to both clients with matching keys. The SDK tracks cooldowns in memory for that store instance, even if the store has no cooldown methods.
 
-Across processes, point the stores at the same backing data and use matching keys to share a ceiling and persisted cooldowns. Each process still has its own in-memory response pacer.
+Across processes, use a store that persists cooldowns, such as the DynamoDB store. Point both clients at the same table and use matching keys. Each process still has its own in-memory response pacer.
 
 ## Monitoring rate limits
 
@@ -303,5 +303,7 @@ For a combined `RateLimit` header, `r` is the remaining count and `t` is always 
 If you implement a [custom Toolkit store](https://github.com/AllyMurray/http-client-toolkit/tree/main/packages/core), implement `acquireWithWindow(resource, priority?)` to return `false` on refusal or `{ resetTime: Date }` for the slot charged. Determine the expiry as part of the write.
 
 For example, if a write finishes just after a reset, a grant expiring in the previous window needs fresh capacity. A grant charged to the new window can be reused. Legacy stores using `acquire` or `canProceed` and `record` still work, but a delayed write across a reset can cost an extra slot or trigger a local rejection.
+
+With `pacer: false`, a legacy store without `acquireWithWindow` charges once for the call. Retries still check server cooldowns but do not reserve additional local slots. Use a store with `acquireWithWindow` to check local capacity on every attempt when pacing is off.
 
 For a custom pacer, implement `checkSlot` so the SDK can preview capacity before charging the store. Without it, a pacing timeout can consume a local slot. In fail-fast mode an acquire-only pacer with a store allows one request per key until the API responds. Implement `cancel` to release a reservation if the store refuses it.
