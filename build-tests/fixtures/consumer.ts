@@ -6,6 +6,8 @@ import {
   type CarGetResponse,
   type HttpClientEvent,
   type IRacingClientOptions,
+  type IRacingClientStores,
+  type IRacingRateLimitOptions,
   type RetryOptions,
 } from 'iracing-data-client';
 
@@ -21,7 +23,15 @@ const auth = {
 const options = {
   auth,
   retry: DEFAULT_RETRY_OPTIONS,
+  rateLimit: { headroom: 0.15, throw: false } satisfies IRacingRateLimitOptions,
+  resourceKeyResolver: (url) => new URL(url).origin,
 } satisfies IRacingClientOptions;
+
+const acquireWithWindow: NonNullable<
+  IRacingClientStores['rateLimit']
+>['acquireWithWindow'] = async (_resource, priority) =>
+  priority === 'user' ? { resetTime: new Date(Date.now() + 1000) } : false;
+accepts<Promise<false | { resetTime: Date }>>(acquireWithWindow('example'));
 
 const client = new IRacingDataClient(options);
 accepts<Promise<CarGetResponse>>(client.car.get());

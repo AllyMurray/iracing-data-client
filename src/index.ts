@@ -32,6 +32,7 @@ export {
   type IRacingErrorOptions,
 };
 
+export type { IRacingRateLimitOptions, IRacingClientStores } from './rate-limit';
 // Re-export http-client-toolkit types
 export type {
   HttpClientEvent,

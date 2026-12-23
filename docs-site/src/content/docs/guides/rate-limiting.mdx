@@ -5,11 +5,52 @@ description: Understanding and handling API rate limits effectively
 
 import { Tabs, TabItem, Card, CardGrid, Aside } from '@astrojs/starlight/components';
 
-The iRacing API enforces rate limits to ensure fair usage and system stability. The SDK detects rate limit responses and throws an `IRacingError` with `isRateLimited = true`. By default it does not retry failed requests. You can opt in to automatic retry with backoff using the `retry` option, and you can opt in to local request throttling with a pluggable `stores.rateLimit` implementation.
+The SDK automatically spreads Data API requests over the remaining quota window. It reserves **10% of the advertised limit** and waits up to 60 seconds per limit check. No store is required. Retrying a failed request remains opt-in.
 
-<Aside type="note">
-  Request queue helpers are still planned. The current built-in integrations are `retry` for transient failures and `stores.rateLimit` for local request throttling.
-</Aside>
+## How pacing works
+
+The SDK reads the [iRacing Data API rate-limit headers](https://forums.iracing.com/discussion/15068/general-availability-of-data-api/p1) before downloading linked JSON or CSV. A failed download still counts against the API quota.
+
+| Header | How the SDK uses it |
+| --- | --- |
+| `X-RateLimit-Limit` | Calculates reserved capacity, rounded up to whole requests |
+| `X-RateLimit-Remaining` | Determines how many requests can still be sent |
+| `X-RateLimit-Reset` | Sets the reset time in Unix seconds |
+| `Retry-After` | Sets a server cooldown |
+
+With 100 total, 40 remaining and 30 seconds until reset, the SDK reserves 10 requests and spaces the other 30 roughly one second apart. Before a usable remaining count and reset arrive, concurrent requests can run together. Add a local store if you need a fixed ceiling during that time.
+
+```typescript
+import { IRacingDataClient, type AuthConfig } from 'iracing-data-client';
+
+function createClient(auth: AuthConfig) {
+  return new IRacingDataClient({
+    auth,
+    rateLimit: { headroom: 0.15, maxWaitTime: 30_000 },
+  });
+}
+```
+
+- `headroom` accepts a fraction from 0 inclusive to 1 exclusive. Zero keeps pacing active without reserving slots. Without a reported total the pacer uses the remaining count alone.
+- `throw: true` rejects a blocked request immediately. Local rejections and wait timeouts happen before a response and do not have HTTP status 429.
+- `pacer: false` turns off pacing while keeping server cooldowns and any configured store. With pacing disabled, the SDK automatically detects relative and absolute reset times unless you set `resetFormat`. Use `{ pacer: false, throw: true }` for the previous fail-fast behaviour.
+- A custom `pacer` from `@http-client-toolkit/core` can share an allowance across clients in one process. It manages its own headroom. The SDK uses epoch seconds by default and accepts the toolkit's `headers` aliases and `resetFormat` options.
+
+## Group endpoints by quota
+
+The default resource key is the URL origin, so Data API routes share one budget per client. Separate routes only when you know they have independent quotas. For example, if one route has its own allowance, keep the others grouped and omit query parameters from the key.
+
+```typescript
+const iracing = new IRacingDataClient({
+  auth,
+  resourceKeyResolver(url) {
+    const { origin, pathname } = new URL(url);
+    return pathname === '/data/results/get' ? origin + pathname : origin;
+  },
+});
+```
+
+This example illustrates configuration. It makes no assumption about the actual quota assigned to that route. The resolver also determines local store keys, cooldowns and pending request counts.
 
 ## Pluggable Rate Limit Store
 
@@ -40,9 +81,24 @@ const iracing = new IRacingDataClient({
 const data = await iracing.member.info();
 ```
 
-The SDK scopes toolkit rate-limit buckets by request URL origin. For normal iRacing Data API calls, the resource key is `https://members-ng.iracing.com`.
+The local limit above is illustrative. Both the store and response pacing apply when configured together. Requests sharing a pacer and quota key take turns checking the store until each request starts. They can still have multiple responses in flight. A rejected store check leaves the server budget intact. With `throw: true`, a competing request fails immediately while another request is awaiting admission for the same key.
 
-The `stores` option is completely optional. When omitted, the SDK behaves exactly as before.
+### Store charges across a reset
+
+Use version 5.2.0 or later of the toolkit’s memory, SQLite or DynamoDB store for this feature. With pacing enabled, the SDK prefers the optional `acquireWithWindow(resource, priority?)` method. A successful result includes the expiry of the slot actually charged. Return `false` when the store refuses the request. Compute the expiry as part of the write, since a separate status read can describe a different window.
+
+For example, a request starts at 12:00:59 and the store replies at 12:01:01. In a one-minute fixed window, the SDK handles the two possible results differently.
+
+| Store result | SDK action |
+| --- | --- |
+| `{ resetTime: new Date('2026-01-01T12:01:00Z') }` | The charge expired. Request capacity in the new window. |
+| `{ resetTime: new Date('2026-01-01T12:02:00Z') }` | The store charged the new window. Use that slot without charging again. |
+
+Legacy stores that expose only `acquire` or `canProceed` and `record` still work. The SDK reads `getStatus().resetTime` before charging. If a legacy write spans a reset, its result cannot identify which window it charged. To protect the limit the SDK requests fresh capacity, which can cost an extra slot or cause a fail-fast rejection. Implement `acquireWithWindow` to remove that ambiguity.
+
+The SDK checks the OAuth token again before sending. If a server cooldown arrives during a pacing wait, it takes effect immediately, even while the store is saving it. The final pacing check reports waits and rejections through `rateLimit:wait` and `rateLimit:throw` with the original request ID.
+
+The built-in pacer previews capacity before the store charges a request. For custom pacers, implement the toolkit’s optional `checkSlot` method to enable that preview. Without it, waiting mode checks the store first and a pacing timeout can cost a local slot. Fail-fast mode checks an acquire-only pacer first. Because an acquire-only reservation cannot be rescheduled after a slow store check, this combination permits one request per key until the API response arrives. Competing fail-fast requests are rejected before reaching the store. The 1 ms retry hint for this case indicates local contention and does not predict when the request will finish. Implement its `cancel` method to release the reservation if the store refuses it. A store cannot refund a slot if a request is cancelled after admission.
 
 Check the [`http-client-toolkit` repository](https://github.com/AllyMurray/http-client-toolkit) for available store packages, or implement the `RateLimitStore` interface yourself.
 

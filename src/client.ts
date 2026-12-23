@@ -2,8 +2,6 @@ import * as z from 'zod/mini';
 import {
   HttpClient,
   type HttpClientObservabilityOptions,
-  type HttpClientRateLimitOptions,
-  type HttpClientStores,
   type HttpErrorContext,
   type RetryOptions,
 } from '@http-client-toolkit/core';
@@ -18,6 +16,13 @@ import {
   DEFAULT_ACCESS_TOKEN_LIFETIME_SECONDS,
   DATA_API_BASE_URL,
 } from './auth';
+import { dataCacheStore } from './cache';
+import {
+  dataRateLimitOptions,
+  quotaHeaderNames,
+  type IRacingClientStores,
+  type IRacingRateLimitOptions,
+} from './rate-limit';
 
 /**
  * Recommended retry settings for transient iRacing API failures.
@@ -63,7 +68,7 @@ export interface IRacingClientOptions {
    * Optional stores for caching, deduplication, and rate limiting.
    * When omitted, HttpClient operates without stores (same as current behaviour).
    */
-  stores?: HttpClientStores;
+  stores?: IRacingClientStores;
 
   /**
    * Optional retry configuration for transient failures.
@@ -73,12 +78,11 @@ export interface IRacingClientOptions {
    */
   retry?: RetryOptions | false;
 
-  /**
-   * Optional rate-limit behaviour for the underlying HTTP client.
-   * Use this to wait instead of throw when a rate limit store or server cooldown
-   * indicates that a request should pause.
-   */
-  rateLimit?: Omit<HttpClientRateLimitOptions, 'store'>;
+  /** Pace Data API requests with 10% headroom and wait for capacity by default. */
+  rateLimit?: IRacingRateLimitOptions;
+
+  /** Group requests by shared quota. Defaults to the URL origin. */
+  resourceKeyResolver?: (url: string) => string;
 
   /**
    * Optional lifecycle event handler for request, cache, dedupe, rate-limit,
@@ -150,6 +154,8 @@ export class IRacingClient {
   private readonly validateParams: boolean;
   private readonly validateSemanticParams: boolean;
   private readonly httpClient: HttpClient;
+  private readonly runRequest: ReturnType<typeof dataRateLimitOptions>['run'];
+  private readonly quotaHeaders: string[];
 
   private validSeasonCarClassPairs: Set<string> | null = null;
   private validTeamSeasonCarClassPairs: Set<string> | null = null;
@@ -187,25 +193,31 @@ export class IRacingClient {
       });
     }
 
+    this.quotaHeaders = quotaHeaderNames(options.rateLimit?.headers);
+
+    const { rateLimit, dispatch, observability, run, captureBackground } = dataRateLimitOptions(
+      () => (this.tokenManager.isTokenValid() ? undefined : this.tokenManager.getAccessToken()),
+      options.rateLimit,
+      options.stores?.rateLimit,
+      options.resourceKeyResolver,
+      options.observability,
+    );
+
+    this.runRequest = run;
+
     // Create HttpClient with iRacing-specific hooks
     this.httpClient = new HttpClient({
       name: 'iracing-data-client',
-      cache: options.stores?.cache ? { store: options.stores.cache } : undefined,
+      cache: options.stores?.cache ? { store: dataCacheStore(options.stores.cache) } : undefined,
       dedupe: options.stores?.dedupe,
-      rateLimit:
-        options.stores?.rateLimit || options.rateLimit
-          ? {
-              ...options.rateLimit,
-              store: options.stores?.rateLimit,
-            }
-          : undefined,
+      rateLimit,
       retry: options.retry ?? false,
-      fetchFn: this.createFetchFn(),
-      requestInterceptor: this.createRequestInterceptor(),
+      fetchFn: this.createFetchFn(dispatch),
+      requestInterceptor: this.createRequestInterceptor(captureBackground),
       responseTransformer: (data) => this.mapResponseFromApi(data),
       errorHandler: (context) => this.classifyHttpError(context),
-      resourceKeyResolver: (url) => new URL(url).origin,
-      observability: options.observability,
+      resourceKeyResolver: options.resourceKeyResolver,
+      observability,
     });
   }
 
@@ -249,7 +261,12 @@ export class IRacingClient {
         mock.headers.forEach((value, key) => headers.set(key, value));
       } else if (typeof mock.headers.get === 'function') {
         // Try common header names
-        for (const name of ['content-type', 'cache-control', 'authorization']) {
+        for (const name of [
+          'content-type',
+          'cache-control',
+          'authorization',
+          ...this.quotaHeaders,
+        ]) {
           const val = mock.headers.get(name);
           if (val) headers.set(name, val);
         }
@@ -266,9 +283,36 @@ export class IRacingClient {
   /**
    * Creates the fetchFn that handles S3 link resolution and CSV responses.
    */
-  private createFetchFn(): (url: string, init?: RequestInit) => Promise<Response> {
+  private createFetchFn(
+    dispatch: ReturnType<typeof dataRateLimitOptions>['dispatch'],
+  ): (url: string, init?: RequestInit) => Promise<Response> {
+    // Retries get a new init but keep the original GET signal and validators.
+    const originalBearer = new WeakMap<AbortSignal, string>();
     return async (url: string, init?: RequestInit): Promise<Response> => {
-      const rawResponse = await this.userFetchFn(url, init);
+      // The toolkit may prepare authorization before a cooldown or store wait.
+      // Re-read the token at dispatch, including refreshes by concurrent requests.
+      const headersAtDispatch = new Headers(init?.headers);
+      const prepared = headersAtDispatch.get('authorization') ?? '';
+      const cachedBearer = init?.signal ? (originalBearer.get(init.signal) ?? prepared) : prepared;
+      if (init?.signal) originalBearer.set(init.signal, cachedBearer);
+      const request = init ?? {};
+      const prepare = async () => {
+        const auth = await this.getAuthHeaders();
+        // A 304 for the old bearer must not revalidate a different cache variant.
+        if (cachedBearer !== auth.Authorization) {
+          headersAtDispatch.delete('if-none-match');
+          headersAtDispatch.delete('if-modified-since');
+        }
+        headersAtDispatch.delete('authorization');
+        // The toolkit captures Vary values from this same per-attempt init.
+        request.headers = { ...Object.fromEntries(headersAtDispatch), ...auth };
+      };
+      const rawResponse = await dispatch(
+        url,
+        prepare,
+        async () => this.userFetchFn(url, request),
+        init?.signal,
+      );
       const response = await this.normalizeResponse(rawResponse);
 
       if (!response.ok) {
@@ -289,54 +333,59 @@ export class IRacingClient {
         return response;
       }
 
-      // Follow the S3 pre-signed URL
-      const rawS3Response = await this.userFetchFn(data.link);
-      const s3Response = await this.normalizeResponse(rawS3Response);
-
-      if (!s3Response.ok) {
-        throw new Error(`Failed to fetch from S3: ${s3Response.statusText}`);
+      // Publish the API quota before the toolkit reads the linked body. A failed
+      // or slow S3 download still costs one Data API request.
+      const expiresAt = new Date(data.expires).getTime();
+      const headers = new Headers({ 'Content-Type': 'application/json' });
+      for (const name of this.quotaHeaders) {
+        const value = response.headers.get(name);
+        if (value !== null) headers.set(name, value);
       }
-
-      // Calculate max-age from the S3 link's expires field
-      const expiresDate = new Date(data.expires);
-      const maxAge = Math.max(0, Math.floor((expiresDate.getTime() - Date.now()) / 1000));
-
-      // Check if S3 returned CSV
-      const s3ContentType = s3Response.headers.get('content-type') || '';
-      if (s3ContentType.includes('text/csv') || s3ContentType.includes('text/plain')) {
-        const csvText = await s3Response.text();
-        const csvPayload = JSON.stringify({
-          ContentType: 'csv',
-          RawData: csvText,
-          Note: 'This endpoint returns CSV data, not JSON',
-        });
-
-        return new Response(csvPayload, {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json',
-            'Cache-Control': `max-age=${maxAge}`,
+      const body = new ReadableStream<Uint8Array>(
+        {
+          pull: async (controller) => {
+            const payload = await this.readLinkedPayload(data.link);
+            controller.enqueue(new TextEncoder().encode(payload));
+            // Expiry is absolute. Download and JSON processing time both reduce freshness.
+            if (expiresAt > Date.now()) {
+              linkedResponse.headers.set('Expires', new Date(expiresAt).toUTCString());
+            } else {
+              linkedResponse.headers.set('Cache-Control', 'no-store');
+            }
+            controller.close();
           },
-        });
-      }
-
-      // JSON S3 response — re-wrap with cache headers
-      const s3Body = await s3Response.text();
-      return new Response(s3Body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json',
-          'Cache-Control': `max-age=${maxAge}`,
         },
-      });
+        { highWaterMark: 0 },
+      );
+      const linkedResponse = new Response(body, { headers });
+      return linkedResponse;
     };
+  }
+
+  private async readLinkedPayload(link: string): Promise<string> {
+    // The signed URL must not receive Data API authorization headers.
+    const response = await this.normalizeResponse(await this.userFetchFn(link));
+    if (!response.ok) throw new Error('Failed to fetch from S3: ' + response.statusText);
+    const contentType = response.headers.get('content-type') || '';
+    const text = await response.text();
+    if (contentType.includes('text/csv') || contentType.includes('text/plain')) {
+      return JSON.stringify({
+        ContentType: 'csv',
+        RawData: text,
+        Note: 'This endpoint returns CSV data, not JSON',
+      });
+    }
+    return text;
   }
 
   /**
    * Creates the requestInterceptor that injects auth headers.
    */
-  private createRequestInterceptor(): (url: string, init: RequestInit) => Promise<RequestInit> {
-    return async (_url: string, init: RequestInit): Promise<RequestInit> => {
+  private createRequestInterceptor(
+    captureBackground: (url: string, init: RequestInit) => void,
+  ): (url: string, init: RequestInit) => Promise<RequestInit> {
+    return async (url: string, init: RequestInit): Promise<RequestInit> => {
+      captureBackground(url, init);
       await this.ensureAuthenticated();
       const authHeaders = await this.getAuthHeaders();
 
@@ -643,7 +692,7 @@ export class IRacingClient {
     const fullUrl = this.buildUrl(url, apiParams);
 
     // Delegate to HttpClient (handles auth, S3 resolution, caching, case mapping, errors)
-    const data = await this.httpClient.get<T>(fullUrl);
+    const data = await this.runRequest((signal) => this.httpClient.get<T>(fullUrl, { signal }));
 
     // Per-request Zod response validation (not an HttpClient concern)
     if (this.validateParams && options?.schema) {

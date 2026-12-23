@@ -69,6 +69,37 @@ async function main() {
     assert.equal(client.getPendingRequestCount(), 0);
     assert.deepEqual(await client.car.get(), []);
     assert.equal(requests, 1, 'The installed client must use the injected fetch');
+
+    const linked = new sdk.IRacingDataClient({
+      auth: {
+        type: 'authorization-code',
+        clientId: 'test',
+        clientSecret: 'test',
+        tokens: { accessToken: 'test' },
+      },
+      rateLimit: { throw: true },
+      fetchFn: async (url, init) => {
+        if (url === 'https://s3.example.com/cars') {
+          assert.equal(init?.headers, undefined);
+          return Response.json([]);
+        }
+        return Response.json(
+          {
+            link: 'https://s3.example.com/cars',
+            expires: new Date(Date.now() + 60_000).toISOString(),
+          },
+          {
+            headers: {
+              'X-RateLimit-Limit': '100',
+              'X-RateLimit-Remaining': '10',
+              'X-RateLimit-Reset': String(Math.floor(Date.now() / 1000) + 60),
+            },
+          },
+        );
+      },
+    });
+    assert.deepEqual(await linked.car.get(), []);
+    await assert.rejects(linked.car.get(), /Rate limit exceeded/);
   }
   console.log('Installed ESM and CommonJS clients passed');
 }

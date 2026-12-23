@@ -9,7 +9,7 @@ A TypeScript client for the iRacing Data API with full type safety and automatic
 - 📝 Full TypeScript support with generated types
 - 🔄 Automatic camelCase conversion for JavaScript conventions
 - 🎯 Runtime parameter validation using Zod schemas
-- ⚡ Opt-in response caching, request deduplication, and rate limiting via pluggable stores
+- ⚡ Automatic request pacing with optional local limits, caching and deduplication
 - 🔁 Opt-in retry preset with exponential backoff for transient failures
 - 📊 Structured observability events and pending request counts
 - 🛡️ Maintenance mode and rate limit detection
@@ -51,6 +51,19 @@ const dataClient = new IRacingDataClient({
 const tracks = await dataClient.track.get();
 const member = await dataClient.member.get({ custIds: [123456] });
 ```
+
+## Rate limiting
+
+The SDK uses iRacing's remaining quota and reset time to pace requests. By default it reserves 10% of the reported limit and waits up to 60 seconds per limit check. This also applies when iRacing returns a signed download link. Retries remain opt-in.
+
+```typescript
+const iracing = new IRacingDataClient({
+  auth,
+  rateLimit: { headroom: 0.15, maxWaitTime: 30_000 },
+});
+```
+
+Use `rateLimit: { pacer: false, throw: true }` to disable proactive pacing and fail fast during cooldowns. See the [rate limiting guide](https://allymurray.github.io/iracing-data-client/guides/rate-limiting/) for custom quota groups and local stores.
 
 ## Services
 

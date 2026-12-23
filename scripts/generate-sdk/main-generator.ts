@@ -23,6 +23,7 @@ export function generateMainDataClient(sections: string[]): string {
     `export { DEFAULT_RETRY_OPTIONS, IRacingClient, IRacingError, type IRacingClientOptions, type IRacingErrorOptions };`,
   );
   lines.push(``);
+  lines.push(`export type { IRacingRateLimitOptions, IRacingClientStores } from './rate-limit';`);
   lines.push(`// Re-export http-client-toolkit types`);
   lines.push(`export type {`);
   lines.push(`  HttpClientEvent,`);
