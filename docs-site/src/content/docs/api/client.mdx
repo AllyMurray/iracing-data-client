@@ -132,7 +132,7 @@ interface IRacingClientOptions {
   <TabItem label="rateLimit">
     **Type:** `IRacingRateLimitOptions` (optional)
 
-    The SDK paces requests using the API response headers, reserves 10% of the total and waits up to 60 seconds per limit check. Use `throw: true` to fail fast or `pacer: false` to disable proactive pacing. A supplied toolkit pacer manages its own headroom. The optional `stores.rateLimit` adds a local ceiling.
+    The SDK paces requests using the API response headers, reserves 10% of the total and waits up to 60 seconds per limit check. Use `throw: true` to fail fast or `pacer: false` to disable proactive pacing and restore automatic reset format detection. An explicit `resetFormat` takes precedence. A supplied toolkit pacer manages its own headroom. The optional `stores.rateLimit` adds a local ceiling.
 
     The top-level `resourceKeyResolver` groups requests for pacing, stores, cooldowns and pending counts. It defaults to the URL origin. See the [rate limiting guide](/iracing-data-client/guides/rate-limiting/) before separating endpoint budgets.
 

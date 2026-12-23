@@ -1,3 +1,4 @@
+import { InMemoryResponsePacer } from '@http-client-toolkit/core';
 import { describe, expect, it, mock, spyOn } from 'bun:test';
 import { IRacingClient, IRacingError, type IRacingClientOptions } from '../client';
 import type { FetchLike } from '../auth/types';
@@ -141,5 +142,401 @@ describe('Data API pacing', () => {
     await client.get(first);
     await expect(client.get(second)).rejects.toThrow('Rate limit exceeded');
     expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('dispatch after quota waits', () => {
+  const now = 1_800_000_000_000;
+
+  it('refreshes the prepared bearer token when the cooldown outlasts it', async () => {
+    const clock = spyOn(Date, 'now').mockReturnValue(now);
+    const sent: Array<string | null> = [];
+    const fetchFn = mock<FetchLike>(async (url, init) => {
+      if (url === 'https://oauth.iracing.com/oauth2/token') {
+        return Response.json({ access_token: 'fresh', token_type: 'Bearer', expires_in: 600 });
+      }
+      sent.push(new Headers(init?.headers).get('Authorization'));
+      return Response.json(
+        {},
+        { headers: { ...quota(0), 'X-RateLimit-Reset': String(now / 1000 + 50) } },
+      );
+    });
+    try {
+      const client = new IRacingClient({
+        auth: {
+          ...auth,
+          tokens: { ...auth.tokens, refreshToken: 'refresh', expiresAt: now / 1000 + 45 },
+        },
+        fetchFn,
+        rateLimit: { maxWaitTime: 5 },
+        observability: {
+          onEvent(event) {
+            if (event.type === 'rateLimit:wait') clock.mockReturnValue(now + 50_000);
+          },
+        },
+      });
+      await client.get(first);
+      await client.get(second);
+      expect(sent).toEqual(['Bearer access', 'Bearer fresh']);
+      expect(fetchFn).toHaveBeenCalledTimes(3);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  for (const failFast of [true, false]) {
+    it(
+      'charges each dispatched request once with a local store and throw=' + failFast,
+      async () => {
+        const clock = spyOn(Date, 'now').mockReturnValue(now);
+        let charged = 0;
+        const fetchFn = mock(async () =>
+          Response.json(
+            {},
+            {
+              headers: {
+                'X-RateLimit-Limit': '10000',
+                'X-RateLimit-Remaining': '4000',
+                'X-RateLimit-Reset': String(now / 1000 + 1),
+              },
+            },
+          ),
+        );
+        try {
+          const client = new IRacingClient({
+            auth,
+            fetchFn,
+            rateLimit: { throw: failFast },
+            stores: {
+              rateLimit: {
+                async acquire() {
+                  if (charged >= 3) return false;
+                  charged++;
+                  return true;
+                },
+                async canProceed() {
+                  return charged < 3;
+                },
+                async record() {
+                  charged++;
+                },
+                async reset() {
+                  charged = 0;
+                },
+                async getWaitTime() {
+                  return 10;
+                },
+                async getStatus() {
+                  return { limit: 3, remaining: 3 - charged, resetTime: new Date(now + 60_000) };
+                },
+              },
+            },
+            observability: {
+              onEvent(event) {
+                if (event.type === 'rateLimit:wait') {
+                  clock.mockReturnValue(Date.now() + event.waitMs);
+                }
+              },
+            },
+          });
+          await client.get(first);
+          clock.mockReturnValue(now + 1);
+          const results = await Promise.allSettled([client.get(first), client.get(second)]);
+          expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(failFast ? 1 : 2);
+          expect(charged).toBe(fetchFn.mock.calls.length);
+          if (failFast) {
+            clock.mockReturnValue(now + 2);
+            await client.get(second);
+          }
+          expect(fetchFn).toHaveBeenCalledTimes(3);
+          expect(charged).toBe(3);
+        } finally {
+          clock.mockRestore();
+        }
+      },
+    );
+  }
+
+  for (const duration of [4000, 6000]) {
+    it(
+      'limits cache lifetime to the signed expiry after a ' + duration + 'ms download',
+      async () => {
+        const clock = spyOn(Date, 'now').mockReturnValue(now);
+        let cached: unknown;
+        const ttls: number[] = [];
+        const fetchFn = mock<FetchLike>(async (url) => {
+          if (url === link) {
+            clock.mockReturnValue(now + duration);
+            return Response.json({ car_id: 1 });
+          }
+          if (Date.now() > now) return Response.json({ car_id: 2 });
+          return Response.json({ link, expires: new Date(now + 5000).toISOString() });
+        });
+        try {
+          const client = new IRacingClient({
+            auth,
+            fetchFn,
+            stores: {
+              cache: {
+                async get() {
+                  return cached;
+                },
+                async set(_key, value, ttl) {
+                  cached = value;
+                  ttls.push(ttl);
+                },
+                async delete() {
+                  cached = undefined;
+                },
+                async clear() {
+                  cached = undefined;
+                },
+                async setWithTags() {
+                  throw new Error('unexpected cache tags');
+                },
+                async invalidateByTag() {
+                  return 0;
+                },
+                async invalidateByTags() {
+                  return 0;
+                },
+              },
+            },
+          });
+          expect(await client.get(first)).toEqual({ carId: 1 });
+          expect(ttls).toEqual(duration === 4000 ? [1] : []);
+          clock.mockReturnValue(now + 6000);
+          expect(await client.get(first)).toEqual({ carId: 2 });
+          expect(fetchFn).toHaveBeenCalledTimes(3);
+        } finally {
+          clock.mockRestore();
+        }
+      },
+    );
+  }
+
+  it('honours relative resets on opt-out unless the caller overrides the format', async () => {
+    for (const resetFormat of [undefined, 'epoch-seconds'] as const) {
+      const fetchFn = mock<FetchLike>()
+        .mockResolvedValueOnce(
+          Response.json({}, { status: 429, headers: { 'RateLimit-Reset': '30' } }),
+        )
+        .mockResolvedValueOnce(Response.json({ ok: true }));
+      const client = new IRacingClient({
+        auth,
+        fetchFn,
+        rateLimit: { pacer: false, throw: true, resetFormat },
+      });
+      await expect(client.get(first)).rejects.toMatchObject({ status: 429 });
+      if (resetFormat) await expect(client.get(second)).resolves.toEqual({ ok: true });
+      else await expect(client.get(second)).rejects.toThrow('Rate limit exceeded');
+      expect(fetchFn).toHaveBeenCalledTimes(resetFormat ? 2 : 1);
+    }
+  });
+});
+
+function localStore(acquire: () => Promise<boolean>) {
+  return {
+    acquire,
+    async canProceed() {
+      return true;
+    },
+    async record() {},
+    async reset() {},
+    async getWaitTime() {
+      return 1;
+    },
+    async getStatus() {
+      return { limit: 10, remaining: 9, resetTime: new Date(Date.now() + 1000) };
+    },
+  };
+}
+
+function gate() {
+  let open!: () => void;
+  const promise = new Promise<void>((resolve) => {
+    open = resolve;
+  });
+  return { promise, open };
+}
+
+describe('delayed quota admission', () => {
+  const now = 1_800_000_000_000;
+  it('keeps the last paced slot when the local store refuses admission', async () => {
+    const clock = spyOn(Date, 'now').mockReturnValue(now);
+    try {
+      const store = localStore(
+        mock(async () => true)
+          .mockResolvedValueOnce(true)
+          .mockResolvedValueOnce(false),
+      );
+      const fetchFn = mock(async () => Response.json({}, { headers: quota(11) }));
+      const client = new IRacingClient({
+        auth,
+        fetchFn,
+        stores: { rateLimit: store },
+        rateLimit: { throw: true },
+      });
+      await client.get(first);
+      clock.mockReturnValue(now + 15000);
+      await expect(client.get(second)).rejects.toThrow('Rate limit exceeded');
+      await client.get(second);
+      expect(fetchFn).toHaveBeenCalledTimes(2);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('permits concurrent fetches before quota headers arrive even in fail-fast mode', async () => {
+    const started = gate();
+    const release = gate();
+    const client = new IRacingClient({
+      auth,
+      stores: { rateLimit: localStore(async () => true) },
+      rateLimit: { throw: true },
+      fetchFn: async (url) => {
+        if (typeof url === 'string' && url.endsWith(first)) {
+          started.open();
+          await release.promise;
+        }
+        return Response.json({ ok: true });
+      },
+    });
+    const a = client.get(first);
+    try {
+      await started.promise;
+      expect(await client.get(second)).toEqual({ ok: true });
+    } finally {
+      release.open();
+      await a;
+    }
+  });
+
+  for (const mode of ['store', 'shared', 'acquire-only']) {
+    it('spaces sends after delayed local admission with ' + mode, async () => {
+      const memory = new InMemoryResponsePacer();
+      const pacer =
+        mode === 'acquire-only'
+          ? { acquire: memory.acquire.bind(memory), complete: memory.complete.bind(memory) }
+          : memory;
+      const clock = spyOn(Date, 'now').mockReturnValue(now);
+      const started = gate();
+      const release = gate();
+      const sends: number[] = [];
+      try {
+        const store = localStore(async () => {
+          if (sends.length === 1) {
+            started.open();
+            await release.promise;
+          }
+          return true;
+        });
+        const options: IRacingClientOptions = {
+          auth,
+          stores: { rateLimit: store },
+          rateLimit: { pacer },
+          fetchFn: async () => {
+            sends.push(Date.now());
+            return Response.json(
+              {},
+              { headers: { ...quota(100), 'X-RateLimit-Reset': String(now / 1000 + 1) } },
+            );
+          },
+          observability: {
+            onEvent(event) {
+              if (event.type === 'rateLimit:wait') {
+                clock.mockReturnValue(Date.now() + event.waitMs);
+              }
+            },
+          },
+        };
+        const client = new IRacingClient(options);
+        const other =
+          mode === 'shared' ? new IRacingClient({ ...options, stores: undefined }) : client;
+        await client.get(first);
+        clock.mockReturnValue(now + 100);
+        const a = client.get(first);
+        await started.promise;
+        clock.mockReturnValue(now + 200);
+        const b = other.get(second);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        release.open();
+        if (mode === 'acquire-only') {
+          await new Promise((resolve) => setTimeout(resolve, 1));
+          clock.mockReturnValue(now + 220);
+        }
+        await Promise.all([a, b]);
+        expect(sends).toHaveLength(3);
+        expect(sends[2] - sends[1]).toBeGreaterThanOrEqual(7);
+      } finally {
+        release.open();
+        clock.mockRestore();
+      }
+    });
+  }
+  it('releases the queue and cancels a custom slot granted after timeout', async () => {
+    const late = gate();
+    const cancel = mock(() => {});
+    const acquire = mock(async () => 0).mockImplementationOnce(async () => {
+      await late.promise;
+      return 0;
+    });
+    const fetchFn = mock(async () => Response.json({}));
+    const client = new IRacingClient({
+      auth,
+      fetchFn,
+      stores: { rateLimit: localStore(async () => true) },
+      rateLimit: { pacer: { acquire, cancel, complete() {} }, maxWaitTime: 20 },
+    });
+    await expect(client.get(first)).rejects.toThrow('maxWaitTime');
+    late.open();
+    await client.get(second);
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('checks pacing again after shared OAuth refresh finishes', async () => {
+    const clock = spyOn(Date, 'now').mockReturnValue(now);
+    const started = gate();
+    const release = gate();
+    const sends: number[] = [];
+    try {
+      const client = new IRacingClient({
+        auth: {
+          ...auth,
+          tokens: { ...auth.tokens, refreshToken: 'refresh', expiresAt: now / 1000 + 45 },
+        },
+        rateLimit: { maxWaitTime: 100 },
+        fetchFn: async (url) => {
+          if (url === 'https://oauth.iracing.com/oauth2/token') {
+            started.open();
+            await release.promise;
+            return Response.json({ access_token: 'fresh', token_type: 'Bearer', expires_in: 600 });
+          }
+          sends.push(Date.now());
+          return Response.json(
+            {},
+            { headers: { ...quota(13), 'X-RateLimit-Reset': String(now / 1000 + 60) } },
+          );
+        },
+        observability: {
+          onEvent(event) {
+            if (event.type === 'rateLimit:wait')
+              setTimeout(() => clock.mockReturnValue(Date.now() + 15000), 0);
+          },
+        },
+      });
+      await client.get(first);
+      const a = client.get(first);
+      await started.promise;
+      clock.mockReturnValue(now + 30000);
+      const b = client.get(second);
+      release.open();
+      await Promise.all([a, b]);
+      expect(sends).toEqual([now, now + 30000, now + 45000]);
+    } finally {
+      release.open();
+      clock.mockRestore();
+    }
   });
 });

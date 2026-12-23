@@ -33,7 +33,7 @@ function createClient(auth: AuthConfig) {
 
 - `headroom` accepts a fraction from 0 inclusive to 1 exclusive. Zero keeps pacing active without reserving slots. Without a reported total the pacer uses the remaining count alone.
 - `throw: true` rejects a blocked request immediately. Local rejections and wait timeouts happen before a response and do not have HTTP status 429.
-- `pacer: false` turns off pacing while keeping server cooldowns and any configured store. Use `{ pacer: false, throw: true }` for the previous fail-fast behaviour.
+- `pacer: false` turns off pacing while keeping server cooldowns and any configured store. With pacing disabled, the SDK automatically detects relative and absolute reset times unless you set `resetFormat`. Use `{ pacer: false, throw: true }` for the previous fail-fast behaviour.
 - A custom `pacer` from `@http-client-toolkit/core` can share an allowance across clients in one process. It manages its own headroom. The SDK uses epoch seconds by default and accepts the toolkit's `headers` aliases and `resetFormat` options.
 
 ## Group endpoints by quota
@@ -81,7 +81,9 @@ const iracing = new IRacingDataClient({
 const data = await iracing.member.info();
 ```
 
-The local limit above is illustrative. Both the store and response pacing apply when configured together.
+The local limit above is illustrative. Both the store and response pacing apply when configured together. Requests sharing a pacer and quota key take turns checking the store until each request starts. They can still have multiple responses in flight. A rejected store check leaves the server budget intact. The SDK checks the OAuth token again before sending.
+
+The built-in pacer previews capacity before the store charges a request. For custom pacers, implement the toolkit’s optional `checkSlot` method to enable that preview. Without it, the store grants capacity first, so a subsequent pacing refusal can still cost a local slot. A store cannot refund a slot if a request is cancelled after admission.
 
 Check the [`http-client-toolkit` repository](https://github.com/AllyMurray/http-client-toolkit) for available store packages, or implement the `RateLimitStore` interface yourself.
 
