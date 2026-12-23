@@ -122,7 +122,7 @@ const iracing = new IRacingDataClient({
 
 The preset allows **three retries** (up to four attempts) for eligible network errors and HTTP 429, 500, 502, 503 and 504. It uses exponential backoff with full jitter, a one-second base delay and a 30-second backoff cap. A longer `Retry-After` takes precedence. With pacing enabled, the SDK checks capacity before each retry.
 
-Even with `throw: true`, automatic retries wait for an active server cooldown, subject to the wait budget. Leave retries disabled if you want to handle the first 429 yourself. Backoff, multiple checks and store operations can make the total call duration longer than `maxWaitTime`.
+Even with `throw: true`, automatic retries can wait for a server cooldown before the next attempt, subject to the wait budget. If a new cooldown arrives during the final store check, the attempt can still fail fast. Leave retries disabled if you want to handle the first 429 yourself. Backoff, multiple checks and store operations can make the total call duration longer than `maxWaitTime`.
 
 ## Pluggable rate limit store
 
