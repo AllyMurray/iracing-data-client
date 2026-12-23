@@ -20,6 +20,7 @@
     "sharp"
   ],
   "overrides": {
+    "css-select": "7.0.0",
     "css-what": "8.1.0",
     "postcss-nested": {
       "postcss-selector-parser": "^7.1.6"
