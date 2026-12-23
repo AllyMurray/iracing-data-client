@@ -5,7 +5,7 @@ description: Learn how the iRacing Data Client paces requests, handles HTTP 429,
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-**The SDK paces Data API requests automatically.** It reserves 10% of the advertised quota and waits up to 60 seconds per limit check. You can use it without a store. Retrying a failed request is opt-in.
+**The SDK paces Data API requests automatically.** It reserves 10% of the advertised quota and allows up to 60 seconds per check to wait for capacity. You can use it without a store. Retrying a failed request is opt-in.
 
 Reuse one client for calls that share a quota. The examples use your [OAuth configuration](/iracing-data-client/getting-started/authentication/) as `auth`.
 
@@ -49,11 +49,11 @@ The SDK rounds the reserve up to whole requests and accounts for requests still 
 
 **Before the first usable response**, concurrent calls can start together. Pacing needs both a remaining count and a future reset. A local store can enforce a ceiling from the first call.
 
-A **server cooldown** pauses requests for the same quota key. The SDK honours `Retry-After`. Without it, a valid reset time can set a cooldown on HTTP 429, HTTP 503 or zero remaining capacity. Cooldowns still apply when pacing and retries are disabled.
+A **server cooldown** pauses requests with the same quota key on that client. [Sharing cooldowns across clients](#sharing-a-quota-across-clients) requires a store that supports them. The SDK honours `Retry-After`. Without it, a valid reset time can set a cooldown on HTTP 429, HTTP 503 or zero remaining capacity. Cooldowns still apply when pacing and retries are disabled.
 
 ## Configuration
 
-Pass `rateLimit` when creating the client. For example, reserve 15% and allow up to 30 seconds for each limit check.
+Pass `rateLimit` when creating the client. For example, reserve 15% and allow up to 30 seconds per check to wait for capacity.
 
 ```typescript wrap
 const iracing = new IRacingDataClient({
@@ -67,8 +67,8 @@ The exported `IRacingRateLimitOptions` type describes these SDK settings.
 | Option | Default | Behaviour |
 | --- | --- | --- |
 | `headroom` | `0.1` | Built-in reserve fraction from 0 up to, but excluding, 1. Zero keeps pacing active. |
-| `maxWaitTime` | `60_000` | Milliseconds per limit check. A call with several checks or retries can take longer. |
-| `throw` | `false` | Set to `true` to reject a blocked attempt locally instead of waiting. |
+| `maxWaitTime` | `60_000` | Milliseconds to wait for capacity per check. With `pacer: false`, store operations can take longer. |
+| `throw` | `false` | Set to `true` to reject a blocked initial attempt. Automatic retries can still wait for server cooldowns. |
 | `pacer` | Per-client memory pacer | Supply a shared pacer or set to `false` to disable pacing. |
 | `resetFormat` | `epoch-seconds` | Defaults to `auto` when pacing is disabled. |
 | `headers` | Standard names | [Additional header names](#header-aliases-and-reset-formats) to try first. |
@@ -77,7 +77,7 @@ The exported `IRacingRateLimitOptions` type describes these SDK settings.
 
 ### Migrating from 0.5.x
 
-Version 0.6.0 enables pacing and waiting by default. If your application handles blocked calls itself, use `rateLimit: { throw: true }` to keep pacing and reject calls that would need to wait.
+Version 0.6.0 enables pacing and waiting by default. If your application handles blocked calls itself, use `rateLimit: { throw: true }` to keep pacing and reject a call if its first attempt would need to wait for capacity.
 
 To restore the earlier fail-fast behaviour, disable pacing as well. Server cooldowns and any configured store still apply.
 
@@ -105,7 +105,7 @@ try {
 }
 ```
 
-A **local rejection** occurs before the attempt reaches iRacing. A full store, a pacing delay or a cooldown can trigger it with `throw: true`. In waiting mode, a check can exceed `maxWaitTime`. These errors have no HTTP 429 status. Use [events](#monitoring-rate-limits) to diagnose the cause and propagate unexpected errors to your caller.
+A **local rejection** occurs before the attempt reaches iRacing. A full store, a pacing delay or a cooldown can trigger it with `throw: true`. In waiting mode, the SDK can reject the attempt when its wait budget runs out. These errors have no HTTP 429 status. Use [events](#monitoring-rate-limits) to diagnose the cause and propagate unexpected errors to your caller.
 
 ## Automatic retries
 
@@ -121,6 +121,8 @@ const iracing = new IRacingDataClient({
 ```
 
 The preset allows **three retries** (up to four attempts) for eligible network errors and HTTP 429, 500, 502, 503 and 504. It uses exponential backoff with full jitter, a one-second base delay and a 30-second backoff cap. A longer `Retry-After` takes precedence. Each retry must also pass the rate limit checks.
+
+Even with `throw: true`, automatic retries wait for an active server cooldown, subject to the wait budget. Leave retries disabled if you want to handle the first 429 yourself. Backoff, multiple checks and store operations can make the total call duration longer than `maxWaitTime`.
 
 ## Pluggable rate limit store
 
@@ -212,7 +214,9 @@ const first = new IRacingDataClient(options);
 const second = new IRacingDataClient(options);
 ```
 
-Across processes, use a shared store with the same keys to enforce a common ceiling. Each process still has its own in-memory response pacer.
+These clients share response pacing only. If the first receives a 429 with just `Retry-After`, the second can still send a request. To share cooldowns too, reuse one client or pass the same cooldown-capable store as `stores.rateLimit` to both clients with matching keys. The memory store above supports this in one process.
+
+Across processes, point the stores at the same backing data and use matching keys to share a ceiling and persisted cooldowns. Each process still has its own in-memory response pacer.
 
 ## Monitoring rate limits
 
@@ -229,6 +233,9 @@ const iracing = new IRacingDataClient({
           console.log(event.requestId, event.type,
             event.source, event.paced, event.waitMs);
           break;
+        case 'request:error':
+          console.error(event.requestId, event.error.message);
+          break;
         case 'serverCooldown:set':
         case 'retry:scheduled':
         case 'retry:exhausted':
@@ -243,7 +250,8 @@ const iracing = new IRacingDataClient({
 | Event | What to check |
 | --- | --- |
 | `rateLimit:wait` | Planned wait in milliseconds. A true `paced` flag indicates the pacer is spacing requests. |
-| `rateLimit:throw` | Local rejection or timeout. Inspect the source and error. |
+| `rateLimit:throw` | Local rejection or timeout reported by a limit check. Inspect the source and error. |
+| `request:error` | A failed request. An asynchronous store check can fail or time out without emitting `rateLimit:throw`. |
 | `serverCooldown:set` | Response status and cooldown duration. |
 | `retry:scheduled` | Next retry delay and attempt number. |
 | `retry:exhausted` | Retry budget exhausted. Inspect the final error. |
