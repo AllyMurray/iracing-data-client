@@ -85,7 +85,7 @@ The local limit above is illustrative. Both the store and response pacing apply 
 
 ### Store charges across a reset
 
-With pacing enabled, the SDK prefers the optional `acquireWithWindow(resource, priority?)` method. A successful result includes the expiry of the slot actually charged. Return `false` when the store refuses the request. Compute the expiry as part of the write, since a separate status read can describe a different window.
+Use version 5.2.0 or later of the toolkit’s memory, SQLite or DynamoDB store for this feature. With pacing enabled, the SDK prefers the optional `acquireWithWindow(resource, priority?)` method. A successful result includes the expiry of the slot actually charged. Return `false` when the store refuses the request. Compute the expiry as part of the write, since a separate status read can describe a different window.
 
 For example, a request starts at 12:00:59 and the store replies at 12:01:01. In a one-minute fixed window, the SDK handles the two possible results differently.
 

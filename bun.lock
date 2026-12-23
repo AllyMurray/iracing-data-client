@@ -5,7 +5,7 @@
     "": {
       "name": "iracing-data-client",
       "dependencies": {
-        "@http-client-toolkit/core": "5.1.0",
+        "@http-client-toolkit/core": "5.2.0",
         "zod": "4.6.7",
       },
       "devDependencies": {
@@ -132,7 +132,7 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@http-client-toolkit/core": ["@http-client-toolkit/core@5.1.0", "", { "dependencies": { "@noble/hashes": "2.5.1", "zod": "4.6.7" } }, "sha512-q4DTJ3Tbpjc/F7/iiC/idSGMddAzTpDyGicMUYbVmYzccNLhHiEK/iuDlS+CMNRHm8xIW2+sG60GZEmH2nN52Q=="],
+    "@http-client-toolkit/core": ["@http-client-toolkit/core@5.2.0", "", { "dependencies": { "@noble/hashes": "2.5.1", "zod": "4.6.7" } }, "sha512-VaRtTL7lZl8xBgYRV3gCGeJ2TFsFiZSVhnOcC8m7J1yEsjWVDuonJ+ZFuQ29p7f58k7w/CqetmSeczjl1Daj1A=="],
 
     "@manypkg/find-root": ["@manypkg/find-root@3.1.0", "", { "dependencies": { "@manypkg/tools": "^2.1.0" } }, "sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA=="],
 

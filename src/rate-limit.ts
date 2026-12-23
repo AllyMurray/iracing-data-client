@@ -5,7 +5,6 @@ import {
   type HttpClientEventBase,
   type HttpClientRateLimitOptions,
   type HttpClientStores,
-  type RequestPriority,
   type ResponsePacer,
 } from '@http-client-toolkit/core';
 
@@ -20,15 +19,9 @@ export interface IRacingRateLimitOptions extends Omit<
   pacer?: ResponsePacer | false;
 }
 
-// Keep compatibility with toolkit 5.1 and custom stores that only expose acquire.
+/** The toolkit store contract supports both atomic window grants and legacy stores. */
 export interface IRacingClientStores extends HttpClientStores {
-  rateLimit?: AdaptiveRateLimitStore & {
-    /** Return the actual charge's exclusive expiry, or false without charging. */
-    acquireWithWindow?(
-      resource: string,
-      priority?: RequestPriority,
-    ): Promise<{ resetTime: Date } | false>;
-  };
+  rateLimit?: AdaptiveRateLimitStore;
 }
 
 type Store = NonNullable<IRacingClientStores['rateLimit']>;
