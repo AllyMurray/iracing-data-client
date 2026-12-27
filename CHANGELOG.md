@@ -1,5 +1,11 @@
 # iracing-data-client
 
+## 0.6.1
+
+### Patch Changes
+
+- 1a56a95: Clarify the SDK's wait and reset defaults in TypeScript completions and document quota pacing, retries and optional stores. Runtime behaviour is unchanged.
+
 ## 0.6.0
 
 ### Minor Changes
