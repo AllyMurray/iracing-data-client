@@ -5,8 +5,8 @@
       "adaptive_ai_enabled": false,
       "admins": [
         {
-          "cust_id": 440849,
-          "display_name": "Daniel Asp2",
+          "cust_id": -1,
+          "display_name": "Driver 1",
           "helmet": {
             "pattern": 35,
             "color1": "000000",
@@ -154,8 +154,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 440849,
-        "display_name": "Daniel Asp2",
+        "cust_id": -1,
+        "display_name": "Driver 1",
         "helmet": {
           "pattern": 35,
           "color1": "000000",
@@ -228,10 +228,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": false,
-      "session_desc": "dataaa",
+      "session_desc": "Sample session description",
       "session_full": true,
       "session_id": 300588144,
-      "session_name": "äsppppp",
+      "session_name": "Sample session",
       "session_type": 4,
       "session_types": [
         {
@@ -293,8 +293,8 @@
       "adaptive_ai_enabled": false,
       "admins": [
         {
-          "cust_id": 273412,
-          "display_name": "Jacob Tofts",
+          "cust_id": -2,
+          "display_name": "Driver 2",
           "helmet": {
             "pattern": 28,
             "color1": "ffffff",
@@ -396,7 +396,7 @@
         "consolation_run_always": false,
         "consolation_scores_champ_points": false,
         "created": "2026-02-11T10:54:35Z",
-        "cust_id": 273412,
+        "cust_id": -2,
         "heat_caution_type": 0,
         "heat_info_id": 214897,
         "heat_info_name": "peccgb",
@@ -428,8 +428,8 @@
         "race_style": 1
       },
       "host": {
-        "cust_id": 273412,
-        "display_name": "Jacob Tofts",
+        "cust_id": -2,
+        "display_name": "Driver 2",
         "helmet": {
           "pattern": 28,
           "color1": "ffffff",
@@ -504,7 +504,7 @@
       "rolling_starts": false,
       "session_full": true,
       "session_id": 300587030,
-      "session_name": "argenti",
+      "session_name": "Sample session",
       "session_type": 5,
       "session_types": [
         {
@@ -562,7 +562,7 @@
           "max_precip_rate_desc": "Light",
           "precip_chance": 100
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/5005152.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=6360&X-Amz-Signature=abf7aea9bfa4c09d3662e727ef4e1e063d08bedc4a4bb4b86e6e5d2de9f00473",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 0,
         "wind_units": 1,
         "wind_value": 3
@@ -573,8 +573,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1016935,
-          "display_name": "Nicolas Labeeuw",
+          "cust_id": -3,
+          "display_name": "Driver 3",
           "helmet": {
             "pattern": 35,
             "color1": "e1d312",
@@ -585,8 +585,8 @@
           }
         },
         {
-          "cust_id": 1316908,
-          "display_name": "Matthias Labeeuw",
+          "cust_id": -4,
+          "display_name": "Driver 4",
           "helmet": {
             "pattern": 61,
             "color1": "3d3d3d",
@@ -597,8 +597,8 @@
           }
         },
         {
-          "cust_id": 667041,
-          "display_name": "Andy Aasheim",
+          "cust_id": -5,
+          "display_name": "Driver 5",
           "helmet": {
             "pattern": 13,
             "color1": "ffffff",
@@ -681,8 +681,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 1316908,
-        "display_name": "Matthias Labeeuw",
+        "cust_id": -4,
+        "display_name": "Driver 4",
         "helmet": {
           "pattern": 61,
           "color1": "3d3d3d",
@@ -757,7 +757,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300584146,
-      "session_name": "MIDSTINT Racing Bathurst Training",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -832,7 +832,7 @@
           "wind_low": 18.8,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/5005133.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=420&X-Amz-Signature=b7f4cfe07f2b57b1059079b8ddd262748fe76ea668e51af334363b4d8e0ded1d",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 0,
         "wind_units": 1,
         "wind_value": 3
@@ -843,8 +843,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 636732,
-          "display_name": "Yue Xi",
+          "cust_id": -6,
+          "display_name": "Driver 6",
           "helmet": {
             "pattern": 1,
             "color1": "ffffff",
@@ -855,8 +855,8 @@
           }
         },
         {
-          "cust_id": 21911,
-          "display_name": "Paul Coleman",
+          "cust_id": -7,
+          "display_name": "Driver 7",
           "helmet": {
             "pattern": 54,
             "color1": "b9f707",
@@ -1160,8 +1160,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 21911,
-        "display_name": "Paul Coleman",
+        "cust_id": -7,
+        "display_name": "Driver 7",
         "helmet": {
           "pattern": 54,
           "color1": "b9f707",
@@ -1240,10 +1240,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": true,
-      "session_desc": "A team racing series featuring the GTP, LMP2, and GT3 cars. A limited schedule will see races held every other weekend, in limited time slots. Longer race events (up to 24 hours) than the non-team version of this series will allow you and your teammates to experience what it's like to go endurance racing. Share the driving responsibilities with your teammates and develop your race strategy - when to pit - take new tires - fuel only - the decisions are you and your teammates to make as you race at some of the most historic road courses around the world. \n \n {br}{br} \n \n Session dates/times: Saturday 7:00/18:00 GMT, Sunday 14:00 GMT",
+      "session_desc": "Sample session description",
       "session_full": false,
       "session_id": 300588671,
-      "session_name": "Global Endurance Tour",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -1306,8 +1306,8 @@
       "adaptive_ai_enabled": false,
       "admins": [
         {
-          "cust_id": 1020639,
-          "display_name": "Jake Frazer",
+          "cust_id": -8,
+          "display_name": "Driver 8",
           "helmet": {
             "pattern": 3,
             "color1": "00ff19",
@@ -1318,8 +1318,8 @@
           }
         },
         {
-          "cust_id": 1126627,
-          "display_name": "Norman Frazer",
+          "cust_id": -9,
+          "display_name": "Driver 9",
           "helmet": {
             "pattern": 36,
             "color1": "000000",
@@ -1330,8 +1330,8 @@
           }
         },
         {
-          "cust_id": 1085587,
-          "display_name": "Andrew McInnes",
+          "cust_id": -10,
+          "display_name": "Driver 10",
           "helmet": {
             "pattern": 45,
             "color1": "000000",
@@ -1342,8 +1342,8 @@
           }
         },
         {
-          "cust_id": 1085892,
-          "display_name": "Tim Mcdonald2",
+          "cust_id": -11,
+          "display_name": "Driver 11",
           "helmet": {
             "pattern": 1,
             "color1": "f6f5f8",
@@ -1633,8 +1633,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 1,
       "host": {
-        "cust_id": 1085892,
-        "display_name": "Tim Mcdonald2",
+        "cust_id": -11,
+        "display_name": "Driver 11",
         "helmet": {
           "pattern": 1,
           "color1": "f6f5f8",
@@ -1707,10 +1707,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": false,
-      "session_desc": "Drive and dive, baby... you've been warned.",
+      "session_desc": "Sample session description",
       "session_full": false,
       "session_id": 300591291,
-      "session_name": "Lifty's Den of Doom",
+      "session_name": "Sample session",
       "session_type": 2,
       "session_types": [
         {
@@ -1774,8 +1774,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 369254,
-          "display_name": "Thomas Nettle-Kampman2",
+          "cust_id": -12,
+          "display_name": "Driver 12",
           "helmet": {
             "pattern": 63,
             "color1": "000000",
@@ -1858,8 +1858,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 1,
       "host": {
-        "cust_id": 369254,
-        "display_name": "Thomas Nettle-Kampman2",
+        "cust_id": -12,
+        "display_name": "Driver 12",
         "helmet": {
           "pattern": 63,
           "color1": "000000",
@@ -1934,7 +1934,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300584535,
-      "session_name": "TKAUTOMOTIVE2",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -1996,8 +1996,8 @@
       "adaptive_ai_enabled": false,
       "admins": [
         {
-          "cust_id": 584025,
-          "display_name": "Ben Simon Turner",
+          "cust_id": -13,
+          "display_name": "Driver 13",
           "helmet": {
             "pattern": 44,
             "color1": "ff1a00",
@@ -2008,8 +2008,8 @@
           }
         },
         {
-          "cust_id": 1356098,
-          "display_name": "Jon Crouch",
+          "cust_id": -14,
+          "display_name": "Driver 14",
           "helmet": {
             "pattern": 30,
             "color1": "bfff00",
@@ -2112,8 +2112,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 1356098,
-        "display_name": "Jon Crouch",
+        "cust_id": -14,
+        "display_name": "Driver 14",
         "helmet": {
           "pattern": 30,
           "color1": "bfff00",
@@ -2188,7 +2188,7 @@
       "rolling_starts": false,
       "session_full": true,
       "session_id": 300590627,
-      "session_name": "TvsH",
+      "session_name": "Sample session",
       "session_type": 3,
       "session_types": [
         {
@@ -2251,8 +2251,8 @@
       "adaptive_ai_enabled": false,
       "admins": [
         {
-          "cust_id": 700712,
-          "display_name": "Takuma Ito",
+          "cust_id": -15,
+          "display_name": "Driver 15",
           "helmet": {
             "pattern": 59,
             "color1": "111111",
@@ -2263,8 +2263,8 @@
           }
         },
         {
-          "cust_id": 19139,
-          "display_name": "Masato Shimizu",
+          "cust_id": -16,
+          "display_name": "Driver 16",
           "helmet": {
             "pattern": 65,
             "color1": "ffffff",
@@ -2275,8 +2275,8 @@
           }
         },
         {
-          "cust_id": 762600,
-          "display_name": "Rai Suzuki",
+          "cust_id": -17,
+          "display_name": "Driver 17",
           "helmet": {
             "pattern": 12,
             "color1": "0044ff",
@@ -2287,8 +2287,8 @@
           }
         },
         {
-          "cust_id": 550396,
-          "display_name": "Shuhei Nakamura",
+          "cust_id": -18,
+          "display_name": "Driver 18",
           "helmet": {
             "pattern": 7,
             "color1": "ffffff",
@@ -2299,8 +2299,8 @@
           }
         },
         {
-          "cust_id": 413453,
-          "display_name": "Yuma Yao",
+          "cust_id": -19,
+          "display_name": "Driver 19",
           "helmet": {
             "pattern": 68,
             "color1": "10e918",
@@ -2311,8 +2311,8 @@
           }
         },
         {
-          "cust_id": 394858,
-          "display_name": "Tomoya Uchida",
+          "cust_id": -20,
+          "display_name": "Driver 20",
           "helmet": {
             "pattern": 18,
             "color1": "5b5b5b",
@@ -2431,8 +2431,8 @@
       "green_white_checkered_limit": 15,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 19139,
-        "display_name": "Masato Shimizu",
+        "cust_id": -16,
+        "display_name": "Driver 16",
         "helmet": {
           "pattern": 65,
           "color1": "ffffff",
@@ -2507,7 +2507,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300591732,
-      "session_name": "デイトナ合宿2026 追い込み最終日",
+      "session_name": "Sample session",
       "session_type": 2,
       "session_types": [
         {
@@ -2571,8 +2571,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 913168,
-          "display_name": "Yusen Zhang",
+          "cust_id": -21,
+          "display_name": "Driver 21",
           "helmet": {
             "pattern": 14,
             "color1": "ffffff",
@@ -2583,8 +2583,8 @@
           }
         },
         {
-          "cust_id": 909826,
-          "display_name": "Lehan Yi",
+          "cust_id": -22,
+          "display_name": "Driver 22",
           "helmet": {
             "pattern": 0,
             "color1": "111111",
@@ -2812,8 +2812,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 909826,
-        "display_name": "Lehan Yi",
+        "cust_id": -22,
+        "display_name": "Driver 22",
         "helmet": {
           "pattern": 0,
           "color1": "111111",
@@ -2874,10 +2874,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": true,
-      "session_desc": "Modeled after real-world GT3 sprint racing, this series features iRacing's GT3 cars battling it out on some of the finest road courses in North America, Europe and Asia. All cars compete in a single class which makes this series extremely competitive. Race lengths are typically shorter than its sister series, the GT Endurance Series.",
+      "session_desc": "Sample session description",
       "session_full": false,
       "session_id": 300585857,
-      "session_name": "WP300",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -2952,7 +2952,7 @@
           "wind_low": 6.3,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/5005146.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=1800&X-Amz-Signature=818684d95689d036242196feabdf81bb51ca719269238f575cc2e8557f01f309",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 7,
         "wind_units": 0,
         "wind_value": 9
@@ -2963,8 +2963,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 913168,
-          "display_name": "Yusen Zhang",
+          "cust_id": -21,
+          "display_name": "Driver 21",
           "helmet": {
             "pattern": 14,
             "color1": "ffffff",
@@ -2975,8 +2975,8 @@
           }
         },
         {
-          "cust_id": 909826,
-          "display_name": "Lehan Yi",
+          "cust_id": -22,
+          "display_name": "Driver 22",
           "helmet": {
             "pattern": 0,
             "color1": "111111",
@@ -3204,8 +3204,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 909826,
-        "display_name": "Lehan Yi",
+        "cust_id": -22,
+        "display_name": "Driver 22",
         "helmet": {
           "pattern": 0,
           "color1": "111111",
@@ -3275,10 +3275,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": true,
-      "session_desc": "Modeled after real-world GT3 sprint racing, this series features iRacing's GT3 cars battling it out on some of the finest road courses in North America, Europe and Asia. All cars compete in a single class which makes this series extremely competitive. Race lengths are typically shorter than its sister series, the GT Endurance Series.",
+      "session_desc": "Sample session description",
       "session_full": false,
       "session_id": 300586152,
-      "session_name": "WP300",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -3353,7 +3353,7 @@
           "wind_low": 6.3,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/5005149.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=2100&X-Amz-Signature=1799c8716fd1a4572865a0dc7b05d3c56ef4f483d48877303a76fd6e67d5027e",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 7,
         "wind_units": 0,
         "wind_value": 9
@@ -3364,8 +3364,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1394071,
-          "display_name": "Josh Hawkings",
+          "cust_id": -23,
+          "display_name": "Driver 23",
           "helmet": {
             "pattern": 65,
             "color1": "00018a",
@@ -3376,8 +3376,8 @@
           }
         },
         {
-          "cust_id": 537772,
-          "display_name": "Triston Montgomerie",
+          "cust_id": -24,
+          "display_name": "Driver 24",
           "helmet": {
             "pattern": 32,
             "color1": "171612",
@@ -3388,8 +3388,8 @@
           }
         },
         {
-          "cust_id": 470094,
-          "display_name": "Chae O'Brien",
+          "cust_id": -25,
+          "display_name": "Driver 25",
           "helmet": {
             "pattern": 28,
             "color1": "f0f0f5",
@@ -3400,8 +3400,8 @@
           }
         },
         {
-          "cust_id": 345887,
-          "display_name": "Murray Todd",
+          "cust_id": -26,
+          "display_name": "Driver 26",
           "helmet": {
             "pattern": 32,
             "color1": "3300ff",
@@ -3412,8 +3412,8 @@
           }
         },
         {
-          "cust_id": 1371160,
-          "display_name": "Adrian Bycroft",
+          "cust_id": -27,
+          "display_name": "Driver 27",
           "helmet": {
             "pattern": 1,
             "color1": "2e358f",
@@ -3424,8 +3424,8 @@
           }
         },
         {
-          "cust_id": 457419,
-          "display_name": "Jack Menzies",
+          "cust_id": -28,
+          "display_name": "Driver 28",
           "helmet": {
             "pattern": 0,
             "color1": "000000",
@@ -3510,8 +3510,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 1394071,
-        "display_name": "Josh Hawkings",
+        "cust_id": -23,
+        "display_name": "Driver 23",
         "helmet": {
           "pattern": 65,
           "color1": "00018a",
@@ -3586,7 +3586,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300590891,
-      "session_name": "brap brap",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -3649,8 +3649,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 767769,
-          "display_name": "Shinichi Ohtsu2",
+          "cust_id": -29,
+          "display_name": "Driver 29",
           "helmet": {
             "pattern": 1,
             "color1": "284a94",
@@ -3661,8 +3661,8 @@
           }
         },
         {
-          "cust_id": 857001,
-          "display_name": "Daiki Endo",
+          "cust_id": -30,
+          "display_name": "Driver 30",
           "helmet": {
             "pattern": 58,
             "color1": "fce405",
@@ -3673,8 +3673,8 @@
           }
         },
         {
-          "cust_id": 517169,
-          "display_name": "Takumi Yamato",
+          "cust_id": -31,
+          "display_name": "Driver 31",
           "helmet": {
             "pattern": 8,
             "color1": "BB0714",
@@ -3685,8 +3685,8 @@
           }
         },
         {
-          "cust_id": 539710,
-          "display_name": "Shinichi Ohtsu",
+          "cust_id": -32,
+          "display_name": "Driver 32",
           "helmet": {
             "pattern": 32,
             "color1": "ff4905",
@@ -3697,8 +3697,8 @@
           }
         },
         {
-          "cust_id": 668845,
-          "display_name": "Takumi S Yamato",
+          "cust_id": -33,
+          "display_name": "Driver 33",
           "helmet": {
             "pattern": 1,
             "color1": "111111",
@@ -3709,8 +3709,8 @@
           }
         },
         {
-          "cust_id": 802571,
-          "display_name": "Yoshinobu Yamanaka",
+          "cust_id": -34,
+          "display_name": "Driver 34",
           "helmet": {
             "pattern": 59,
             "color1": "f2632e",
@@ -3721,8 +3721,8 @@
           }
         },
         {
-          "cust_id": 564290,
-          "display_name": "Hiroyuki Shoda",
+          "cust_id": -35,
+          "display_name": "Driver 35",
           "helmet": {
             "pattern": 58,
             "color1": "ffffff",
@@ -3733,8 +3733,8 @@
           }
         },
         {
-          "cust_id": 590596,
-          "display_name": "Masahiro Ando",
+          "cust_id": -36,
+          "display_name": "Driver 36",
           "helmet": {
             "pattern": 3,
             "color1": "000000",
@@ -3745,8 +3745,8 @@
           }
         },
         {
-          "cust_id": 678503,
-          "display_name": "Monta Kofuji",
+          "cust_id": -37,
+          "display_name": "Driver 37",
           "helmet": {
             "pattern": 19,
             "color1": "ddec64",
@@ -3757,8 +3757,8 @@
           }
         },
         {
-          "cust_id": 538486,
-          "display_name": "Kenji Kuroda",
+          "cust_id": -38,
+          "display_name": "Driver 38",
           "helmet": {
             "pattern": 42,
             "color1": "1551ef",
@@ -3973,8 +3973,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 678503,
-        "display_name": "Monta Kofuji",
+        "cust_id": -37,
+        "display_name": "Driver 37",
         "helmet": {
           "pattern": 19,
           "color1": "ddec64",
@@ -4049,7 +4049,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300591730,
-      "session_name": "NRS練習",
+      "session_name": "Sample session",
       "session_type": 2,
       "session_types": [
         {
@@ -4112,8 +4112,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1361236,
-          "display_name": "Nikita Merkushev3",
+          "cust_id": -39,
+          "display_name": "Driver 39",
           "helmet": {
             "pattern": 1,
             "color1": "ec232d",
@@ -4124,8 +4124,8 @@
           }
         },
         {
-          "cust_id": 1104786,
-          "display_name": "Dmitry Davydov2",
+          "cust_id": -40,
+          "display_name": "Driver 40",
           "helmet": {
             "pattern": 1,
             "color1": "ffffff",
@@ -4136,8 +4136,8 @@
           }
         },
         {
-          "cust_id": 706174,
-          "display_name": "Nikita Merkushev2",
+          "cust_id": -41,
+          "display_name": "Driver 41",
           "helmet": {
             "pattern": 35,
             "color1": "ffffff",
@@ -4148,8 +4148,8 @@
           }
         },
         {
-          "cust_id": 431868,
-          "display_name": "Nikita Merkushev",
+          "cust_id": -42,
+          "display_name": "Driver 42",
           "helmet": {
             "pattern": 67,
             "color1": "ffffff",
@@ -4237,8 +4237,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 3,
       "host": {
-        "cust_id": 706174,
-        "display_name": "Nikita Merkushev2",
+        "cust_id": -41,
+        "display_name": "Driver 41",
         "helmet": {
           "pattern": 35,
           "color1": "ffffff",
@@ -4313,7 +4313,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300591028,
-      "session_name": "simrider-2",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -4377,8 +4377,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 692774,
-          "display_name": "Fumiya Tsuji",
+          "cust_id": -43,
+          "display_name": "Driver 43",
           "helmet": {
             "pattern": 9,
             "color1": "d7d3b1",
@@ -4473,8 +4473,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 692774,
-        "display_name": "Fumiya Tsuji",
+        "cust_id": -43,
+        "display_name": "Driver 43",
         "helmet": {
           "pattern": 9,
           "color1": "d7d3b1",
@@ -4547,10 +4547,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": true,
-      "session_desc": "今日一番速いやつ を決めるオンラインイベント表彰台 \n 部屋が建ち次第、入室で参加OK！ \n 事前エントリー不要、実力不問、レート制限なし",
+      "session_desc": "Sample session description",
       "session_full": false,
       "session_id": 300587472,
-      "session_name": "表彰台iR#36 Laguna Seca 前日合同練習会",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -4614,8 +4614,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 600675,
-          "display_name": "Matvey Emelyanov",
+          "cust_id": -44,
+          "display_name": "Driver 44",
           "helmet": {
             "pattern": 23,
             "color1": "080643",
@@ -4843,8 +4843,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 600675,
-        "display_name": "Matvey Emelyanov",
+        "cust_id": -44,
+        "display_name": "Driver 44",
         "helmet": {
           "pattern": 23,
           "color1": "080643",
@@ -4919,7 +4919,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300587891,
-      "session_name": "Team FATAL ERROR",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -4982,8 +4982,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1126601,
-          "display_name": "Carsten Halupczok",
+          "cust_id": -45,
+          "display_name": "Driver 45",
           "helmet": {
             "pattern": 50,
             "color1": "adff00",
@@ -5096,8 +5096,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 1126601,
-        "display_name": "Carsten Halupczok",
+        "cust_id": -45,
+        "display_name": "Driver 45",
         "helmet": {
           "pattern": 50,
           "color1": "adff00",
@@ -5172,7 +5172,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300588264,
-      "session_name": "OP Simracing Misano",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -5236,8 +5236,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 747329,
-          "display_name": "Motorsport Uk One",
+          "cust_id": -46,
+          "display_name": "Driver 46",
           "helmet": {
             "pattern": 1,
             "color1": "111111",
@@ -5320,8 +5320,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 747329,
-        "display_name": "Motorsport Uk One",
+        "cust_id": -46,
+        "display_name": "Driver 46",
         "helmet": {
           "pattern": 1,
           "color1": "111111",
@@ -5396,7 +5396,7 @@
       "rolling_starts": false,
       "session_full": false,
       "session_id": 300592528,
-      "session_name": "Lunchy",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -5460,8 +5460,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1156764,
-          "display_name": "Xiao Kuang",
+          "cust_id": -47,
+          "display_name": "Driver 47",
           "helmet": {
             "pattern": 0,
             "color1": "ffffff",
@@ -5700,8 +5700,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 1,
       "host": {
-        "cust_id": 1156764,
-        "display_name": "Xiao Kuang",
+        "cust_id": -47,
+        "display_name": "Driver 47",
         "helmet": {
           "pattern": 0,
           "color1": "ffffff",
@@ -5776,7 +5776,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300592677,
-      "session_name": "bcc",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -5840,8 +5840,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 179257,
-          "display_name": "Luiz Felipe Tavares",
+          "cust_id": -48,
+          "display_name": "Driver 48",
           "helmet": {
             "pattern": 24,
             "color1": "FFFFFF",
@@ -5929,8 +5929,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 179257,
-        "display_name": "Luiz Felipe Tavares",
+        "cust_id": -48,
+        "display_name": "Driver 48",
         "helmet": {
           "pattern": 24,
           "color1": "FFFFFF",
@@ -6005,7 +6005,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300592680,
-      "session_name": "GT3 - Tavares Racing Academy",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -6069,8 +6069,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 389646,
-          "display_name": "Andrew Pitcairn",
+          "cust_id": -49,
+          "display_name": "Driver 49",
           "helmet": {
             "pattern": 35,
             "color1": "ffce02",
@@ -6236,8 +6236,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 389646,
-        "display_name": "Andrew Pitcairn",
+        "cust_id": -49,
+        "display_name": "Driver 49",
         "helmet": {
           "pattern": 35,
           "color1": "ffce02",
@@ -6312,7 +6312,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300584657,
-      "session_name": "Ares Bathurst Testing",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -6375,8 +6375,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 425639,
-          "display_name": "Yuki Hirose",
+          "cust_id": -50,
+          "display_name": "Driver 50",
           "helmet": {
             "pattern": 19,
             "color1": "000000",
@@ -6476,8 +6476,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 3,
       "host": {
-        "cust_id": 425639,
-        "display_name": "Yuki Hirose",
+        "cust_id": -50,
+        "display_name": "Driver 50",
         "helmet": {
           "pattern": 19,
           "color1": "000000",
@@ -6550,10 +6550,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": false,
-      "session_desc": "Supercars on Adelaide Pla & AI Race",
+      "session_desc": "Sample session description",
       "session_full": false,
       "session_id": 300591733,
-      "session_name": "V8 SuperCars Adelaide Plactice & Mini Race",
+      "session_name": "Sample session",
       "session_type": 3,
       "session_types": [
         {
@@ -6616,8 +6616,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 153653,
-          "display_name": "Lee Keldoulis",
+          "cust_id": -51,
+          "display_name": "Driver 51",
           "helmet": {
             "pattern": 62,
             "color1": "000000",
@@ -6843,8 +6843,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 153653,
-        "display_name": "Lee Keldoulis",
+        "cust_id": -51,
+        "display_name": "Driver 51",
         "helmet": {
           "pattern": 62,
           "color1": "000000",
@@ -6917,10 +6917,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": true,
-      "session_desc": "@Bathurst gt3",
+      "session_desc": "Sample session description",
       "session_full": false,
       "session_id": 300590404,
-      "session_name": "12 Hr Prac",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -6995,7 +6995,7 @@
           "wind_low": 1.8,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/5005194.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=5640&X-Amz-Signature=c077dfd900a6d5077c48a66c2622b09e83c9e390fd78d9da35edcb767eb3f0b3",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 0,
         "wind_units": 1,
         "wind_value": 3
@@ -7006,8 +7006,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 955582,
-          "display_name": "Moritz Geißer",
+          "cust_id": -52,
+          "display_name": "Driver 52",
           "helmet": {
             "pattern": 52,
             "color1": "16f7e8",
@@ -7262,8 +7262,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 955582,
-        "display_name": "Moritz Geißer",
+        "cust_id": -52,
+        "display_name": "Driver 52",
         "helmet": {
           "pattern": 52,
           "color1": "16f7e8",
@@ -7338,7 +7338,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300591421,
-      "session_name": "SRC NOS Practice BOP no DMG",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -7414,7 +7414,7 @@
           "wind_low": 13.7,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/5005202.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=6480&X-Amz-Signature=e4b7880c3bdf6db2eb43ac99a6bebbcd1f1397f03ac761372b82cb93863f9be9",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 0,
         "wind_units": 1,
         "wind_value": 5
@@ -7425,8 +7425,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 165169,
-          "display_name": "Sota Muto",
+          "cust_id": -53,
+          "display_name": "Driver 53",
           "helmet": {
             "pattern": 56,
             "color1": "00aeef",
@@ -7519,8 +7519,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 1,
       "host": {
-        "cust_id": 165169,
-        "display_name": "Sota Muto",
+        "cust_id": -53,
+        "display_name": "Driver 53",
         "helmet": {
           "pattern": 56,
           "color1": "00aeef",
@@ -7595,7 +7595,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300587171,
-      "session_name": "465 Practice",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -7659,8 +7659,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 799235,
-          "display_name": "Masayuki Okubo",
+          "cust_id": -54,
+          "display_name": "Driver 54",
           "helmet": {
             "pattern": 40,
             "color1": "fc0706",
@@ -7761,8 +7761,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 1,
       "host": {
-        "cust_id": 799235,
-        "display_name": "Masayuki Okubo",
+        "cust_id": -54,
+        "display_name": "Driver 54",
         "helmet": {
           "pattern": 40,
           "color1": "fc0706",
@@ -7837,7 +7837,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300583025,
-      "session_name": "VIRTUÀLE Practice Motegi Ex Day6",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -7901,8 +7901,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 799235,
-          "display_name": "Masayuki Okubo",
+          "cust_id": -54,
+          "display_name": "Driver 54",
           "helmet": {
             "pattern": 40,
             "color1": "fc0706",
@@ -8112,8 +8112,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 1,
       "host": {
-        "cust_id": 799235,
-        "display_name": "Masayuki Okubo",
+        "cust_id": -54,
+        "display_name": "Driver 54",
         "helmet": {
           "pattern": 40,
           "color1": "fc0706",
@@ -8188,7 +8188,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300583024,
-      "session_name": "VIRTUÀLE Practice Batharst Day6",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -8251,8 +8251,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1251778,
-          "display_name": "Go Ito2",
+          "cust_id": -55,
+          "display_name": "Driver 55",
           "helmet": {
             "pattern": 2,
             "color1": "ff0099",
@@ -8263,8 +8263,8 @@
           }
         },
         {
-          "cust_id": 82396,
-          "display_name": "Shohei Sato",
+          "cust_id": -56,
+          "display_name": "Driver 56",
           "helmet": {
             "pattern": 57,
             "color1": "fabcf2",
@@ -8552,8 +8552,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 82396,
-        "display_name": "Shohei Sato",
+        "cust_id": -56,
+        "display_name": "Driver 56",
         "helmet": {
           "pattern": 57,
           "color1": "fabcf2",
@@ -8626,10 +8626,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": true,
-      "session_desc": "iRacing GT3耐久レース専門チーム　Zip Formulaではドライバーを募集しています。 \n \n 初心者からベテランまで在籍しており、耐久レースを走ってみたいけれどチームがない。 \n チームに在籍しているけれどメンバーの都合がつかないときなども広く参戦できる環境を目指しています。 \n \n Discordへ登録をお願いします。 \n https://discord.gg/JqsvqA2qch",
+      "session_desc": "Sample session description",
       "session_full": false,
       "session_id": 300591729,
-      "session_name": "[Zip Formula] Bathurst12 Plactice4 morning",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -8703,7 +8703,7 @@
           "wind_low": 9.8,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/4994630.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=10320&X-Amz-Signature=c0b51c2b5d7245103c11c9907b0ea53020c7bae02dda38fe723dc66360522f8d",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 0,
         "wind_units": 1,
         "wind_value": 3
@@ -8714,8 +8714,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 152497,
-          "display_name": "Santtu Sutinen",
+          "cust_id": -57,
+          "display_name": "Driver 57",
           "helmet": {
             "pattern": 55,
             "color1": "ffffff",
@@ -8943,8 +8943,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 152497,
-        "display_name": "Santtu Sutinen",
+        "cust_id": -57,
+        "display_name": "Driver 57",
         "helmet": {
           "pattern": 55,
           "color1": "ffffff",
@@ -9019,7 +9019,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300589675,
-      "session_name": "SPOD Simrigs 12H Bathurst",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -9082,8 +9082,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1111991,
-          "display_name": "Hiroki Kaneshiro",
+          "cust_id": -58,
+          "display_name": "Driver 58",
           "helmet": {
             "pattern": 32,
             "color1": "000000",
@@ -9094,8 +9094,8 @@
           }
         },
         {
-          "cust_id": 657525,
-          "display_name": "Takuji Sawada",
+          "cust_id": -59,
+          "display_name": "Driver 59",
           "helmet": {
             "pattern": 64,
             "color1": "ffffff",
@@ -9323,8 +9323,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 1,
       "host": {
-        "cust_id": 657525,
-        "display_name": "Takuji Sawada",
+        "cust_id": -59,
+        "display_name": "Driver 59",
         "helmet": {
           "pattern": 64,
           "color1": "ffffff",
@@ -9399,7 +9399,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300591021,
-      "session_name": "GARAGE38 / PRACTICE / CLEAN and ENJOY",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -9474,7 +9474,7 @@
           "wind_low": 21.5,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/5005198.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=13320&X-Amz-Signature=9f857f2259a273430211eae71a1d81d42ef4f4b6b1eb7bf0e4eac839849760c8",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 7,
         "wind_units": 0,
         "wind_value": 9
@@ -9485,8 +9485,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1099958,
-          "display_name": "Ryan Vanepps2",
+          "cust_id": -60,
+          "display_name": "Driver 60",
           "helmet": {
             "pattern": 46,
             "color1": "000000",
@@ -9696,8 +9696,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 1099958,
-        "display_name": "Ryan Vanepps2",
+        "cust_id": -60,
+        "display_name": "Driver 60",
         "helmet": {
           "pattern": 46,
           "color1": "000000",
@@ -9772,7 +9772,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300512552,
-      "session_name": "RYVAN Practice",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -9835,8 +9835,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 768225,
-          "display_name": "Thomas Stewart10",
+          "cust_id": -61,
+          "display_name": "Driver 61",
           "helmet": {
             "pattern": 28,
             "color1": "000000",
@@ -10064,8 +10064,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 768225,
-        "display_name": "Thomas Stewart10",
+        "cust_id": -61,
+        "display_name": "Driver 61",
         "helmet": {
           "pattern": 28,
           "color1": "000000",
@@ -10138,10 +10138,10 @@
       "restrict_results": false,
       "restrict_viewing": false,
       "rolling_starts": true,
-      "session_desc": "12hr Bathurst practice session hosted by Valkra performance",
+      "session_desc": "Sample session description",
       "session_full": true,
       "session_id": 300572003,
-      "session_name": "Valkra performance - 12hr Bathurst practice - morning}day",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -10216,7 +10216,7 @@
           "wind_low": 5.8,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/hosted/5005049.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121755Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=26160&X-Amz-Signature=6cc43e606378ebc07718ad12842ae0f5afb4f5b0efaa9f7eb2417320c9b3826f",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 0,
         "wind_units": 0,
         "wind_value": 2
@@ -10227,8 +10227,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 1099958,
-          "display_name": "Ryan Vanepps2",
+          "cust_id": -60,
+          "display_name": "Driver 60",
           "helmet": {
             "pattern": 46,
             "color1": "000000",
@@ -10438,8 +10438,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 0,
       "host": {
-        "cust_id": 1099958,
-        "display_name": "Ryan Vanepps2",
+        "cust_id": -60,
+        "display_name": "Driver 60",
         "helmet": {
           "pattern": 46,
           "color1": "000000",
@@ -10514,7 +10514,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300516300,
-      "session_name": "RYVAN Practice (2)",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {
@@ -10577,8 +10577,8 @@
       "adaptive_ai_enabled": true,
       "admins": [
         {
-          "cust_id": 656312,
-          "display_name": "Mikey Rogers",
+          "cust_id": -62,
+          "display_name": "Driver 62",
           "helmet": {
             "pattern": 31,
             "color1": "000000",
@@ -10589,8 +10589,8 @@
           }
         },
         {
-          "cust_id": 1015245,
-          "display_name": "Thomas Critchell",
+          "cust_id": -63,
+          "display_name": "Driver 63",
           "helmet": {
             "pattern": 1,
             "color1": "ffffff",
@@ -10601,8 +10601,8 @@
           }
         },
         {
-          "cust_id": 1040267,
-          "display_name": "Alexander Drake",
+          "cust_id": -64,
+          "display_name": "Driver 64",
           "helmet": {
             "pattern": 1,
             "color1": "03bbbd",
@@ -10613,8 +10613,8 @@
           }
         },
         {
-          "cust_id": 772814,
-          "display_name": "JT Sawyer",
+          "cust_id": -65,
+          "display_name": "Driver 65",
           "helmet": {
             "pattern": 28,
             "color1": "7142c3",
@@ -10625,8 +10625,8 @@
           }
         },
         {
-          "cust_id": 941928,
-          "display_name": "Zachary Micoliczyk",
+          "cust_id": -66,
+          "display_name": "Driver 66",
           "helmet": {
             "pattern": 61,
             "color1": "0d28fa",
@@ -10637,8 +10637,8 @@
           }
         },
         {
-          "cust_id": 1050009,
-          "display_name": "Alistair Hamilton",
+          "cust_id": -67,
+          "display_name": "Driver 67",
           "helmet": {
             "pattern": 62,
             "color1": "eb00ff",
@@ -10866,8 +10866,8 @@
       "green_white_checkered_limit": 0,
       "hardcore_level": 1,
       "host": {
-        "cust_id": 656312,
-        "display_name": "Mikey Rogers",
+        "cust_id": -62,
+        "display_name": "Driver 62",
         "helmet": {
           "pattern": 31,
           "color1": "000000",
@@ -10942,7 +10942,7 @@
       "rolling_starts": true,
       "session_full": false,
       "session_id": 300591728,
-      "session_name": "Dark Wing Racing x SimCoach Setups - 12 Hour Bathurst Practice",
+      "session_name": "Sample session",
       "session_type": 1,
       "session_types": [
         {

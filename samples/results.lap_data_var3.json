@@ -33,15 +33,15 @@
     "chunk_size": 500,
     "num_chunks": 1,
     "rows": 14,
-    "base_download_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/lapdata/subsession/64487883/0/823471/",
+    "base_download_url": "https://example.invalid/",
     "chunk_file_names": [
-      "000bd4e03e1d07740aeb20cb89bd51fc351e0fc66bb993aa69c321da612129d1.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T123224Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=e123436602648a2a8a6a8d41e2bb9755725d4703ca1439da5b223b07d5b69d1f"
+      "chunk.json"
     ]
   },
   "last_updated": "2026-02-11T12:32:24.451135184Z",
-  "group_id": 823471,
-  "cust_id": 823471,
-  "name": "Horton Mccormick",
+  "group_id": -1,
+  "cust_id": -1,
+  "name": "Driver 1",
   "car_id": 148,
   "license_level": 10,
   "livery": {

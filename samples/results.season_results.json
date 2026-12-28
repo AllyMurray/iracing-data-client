@@ -46,9 +46,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 258698,
+      "winner_id": -1,
       "winner_license_level": 18,
-      "winner_name": "Valentin Stieau"
+      "winner_name": "Driver 1"
     },
     {
       "session_id": 218864810,
@@ -92,9 +92,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 207610,
+      "winner_id": -2,
       "winner_license_level": 14,
-      "winner_name": "Ilari Laine"
+      "winner_name": "Driver 2"
     },
     {
       "session_id": 218873179,
@@ -138,9 +138,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 850518,
+      "winner_id": -3,
       "winner_license_level": 15,
-      "winner_name": "Jorge Leitão Dias"
+      "winner_name": "Driver 3"
     },
     {
       "session_id": 218872080,
@@ -184,9 +184,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 934589,
+      "winner_id": -4,
       "winner_license_level": 6,
-      "winner_name": "Nicolas Dayal"
+      "winner_name": "Driver 4"
     },
     {
       "session_id": 218879842,
@@ -230,9 +230,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 945199,
+      "winner_id": -5,
       "winner_license_level": 18,
-      "winner_name": "Adam Woods Enright"
+      "winner_name": "Driver 5"
     },
     {
       "session_id": 218885583,
@@ -276,9 +276,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 828476,
+      "winner_id": -6,
       "winner_license_level": 10,
-      "winner_name": "Sam Wainwright2"
+      "winner_name": "Driver 6"
     },
     {
       "session_id": 218889868,
@@ -322,9 +322,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 218888015,
@@ -368,9 +368,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 615151,
+      "winner_id": -8,
       "winner_license_level": 19,
-      "winner_name": "Pete Vasulka"
+      "winner_name": "Driver 8"
     },
     {
       "session_id": 218894055,
@@ -414,9 +414,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 828476,
+      "winner_id": -6,
       "winner_license_level": 10,
-      "winner_name": "Sam Wainwright2"
+      "winner_name": "Driver 6"
     },
     {
       "session_id": 218898260,
@@ -460,9 +460,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 459156,
+      "winner_id": -9,
       "winner_license_level": 19,
-      "winner_name": "Andy Ratel"
+      "winner_name": "Driver 9"
     },
     {
       "session_id": 218902454,
@@ -506,9 +506,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 650868,
+      "winner_id": -10,
       "winner_license_level": 6,
-      "winner_name": "Pedro Zárate"
+      "winner_name": "Driver 10"
     },
     {
       "session_id": 218906620,
@@ -552,9 +552,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 726708,
+      "winner_id": -11,
       "winner_license_level": 14,
-      "winner_name": "Guillaume Deguilhen"
+      "winner_name": "Driver 11"
     },
     {
       "session_id": 218906639,
@@ -598,9 +598,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 218907792,
@@ -644,9 +644,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 344683,
+      "winner_id": -12,
       "winner_license_level": 5,
-      "winner_name": "Roland Lénárt"
+      "winner_name": "Driver 12"
     },
     {
       "session_id": 218915127,
@@ -690,9 +690,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 218923816,
@@ -736,9 +736,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 795962,
+      "winner_id": -13,
       "winner_license_level": 17,
-      "winner_name": "Alex de Mattos"
+      "winner_name": "Driver 13"
     },
     {
       "session_id": 218922720,
@@ -782,9 +782,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 891971,
+      "winner_id": -14,
       "winner_license_level": 18,
-      "winner_name": "Andrew Upton2"
+      "winner_name": "Driver 14"
     },
     {
       "session_id": 218928112,
@@ -828,9 +828,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 455040,
+      "winner_id": -15,
       "winner_license_level": 6,
-      "winner_name": "Vilas Saldanha"
+      "winner_name": "Driver 15"
     },
     {
       "session_id": 218970477,
@@ -874,9 +874,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 504177,
+      "winner_id": -16,
       "winner_license_level": 11,
-      "winner_name": "Steve J Martin"
+      "winner_name": "Driver 16"
     },
     {
       "session_id": 218974580,
@@ -920,9 +920,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 449232,
+      "winner_id": -17,
       "winner_license_level": 14,
-      "winner_name": "Gregorio Della Torre"
+      "winner_name": "Driver 17"
     },
     {
       "session_id": 218974720,
@@ -966,9 +966,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 449232,
+      "winner_id": -17,
       "winner_license_level": 14,
-      "winner_name": "Gregorio Della Torre"
+      "winner_name": "Driver 17"
     },
     {
       "session_id": 218978850,
@@ -1012,9 +1012,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 881122,
+      "winner_id": -18,
       "winner_license_level": 10,
-      "winner_name": "Manuel Fernandez Rodriguez3"
+      "winner_name": "Driver 18"
     },
     {
       "session_id": 218975126,
@@ -1058,9 +1058,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 905969,
+      "winner_id": -19,
       "winner_license_level": 6,
-      "winner_name": "Jack Davis10"
+      "winner_name": "Driver 19"
     },
     {
       "session_id": 218982843,
@@ -1104,9 +1104,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 312101,
+      "winner_id": -20,
       "winner_license_level": 19,
-      "winner_name": "Dani Belijar Garcia"
+      "winner_name": "Driver 20"
     },
     {
       "session_id": 218982982,
@@ -1150,9 +1150,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 448233,
+      "winner_id": -21,
       "winner_license_level": 18,
-      "winner_name": "Florian Copin"
+      "winner_name": "Driver 21"
     },
     {
       "session_id": 218982300,
@@ -1196,9 +1196,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 615151,
+      "winner_id": -8,
       "winner_license_level": 19,
-      "winner_name": "Pete Vasulka"
+      "winner_name": "Driver 8"
     },
     {
       "session_id": 218986969,
@@ -1242,9 +1242,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 504177,
+      "winner_id": -16,
       "winner_license_level": 11,
-      "winner_name": "Steve J Martin"
+      "winner_name": "Driver 16"
     },
     {
       "session_id": 218987141,
@@ -1288,9 +1288,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 504177,
+      "winner_id": -16,
       "winner_license_level": 11,
-      "winner_name": "Steve J Martin"
+      "winner_name": "Driver 16"
     },
     {
       "session_id": 218991294,
@@ -1334,9 +1334,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 859810,
+      "winner_id": -22,
       "winner_license_level": 14,
-      "winner_name": "Sokhouthon Ourn"
+      "winner_name": "Driver 22"
     },
     {
       "session_id": 218988355,
@@ -1380,9 +1380,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 504177,
+      "winner_id": -16,
       "winner_license_level": 11,
-      "winner_name": "Steve J Martin"
+      "winner_name": "Driver 16"
     },
     {
       "session_id": 218995926,
@@ -1426,9 +1426,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 218996085,
@@ -1472,9 +1472,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 218996086,
@@ -1518,9 +1518,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 219000308,
@@ -1564,9 +1564,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 312100,
+      "winner_id": -23,
       "winner_license_level": 20,
-      "winner_name": "Alberto Campos Tirado"
+      "winner_name": "Driver 23"
     },
     {
       "session_id": 219000610,
@@ -1610,9 +1610,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 806788,
+      "winner_id": -24,
       "winner_license_level": 20,
-      "winner_name": "Jordan Lambert2"
+      "winner_name": "Driver 24"
     },
     {
       "session_id": 218997320,
@@ -1656,9 +1656,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 694215,
+      "winner_id": -25,
       "winner_license_level": 19,
-      "winner_name": "Ales Kos"
+      "winner_name": "Driver 25"
     },
     {
       "session_id": 218997321,
@@ -1702,9 +1702,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 459156,
+      "winner_id": -9,
       "winner_license_level": 19,
-      "winner_name": "Andy Ratel"
+      "winner_name": "Driver 9"
     },
     {
       "session_id": 218997321,
@@ -1748,9 +1748,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 484491,
+      "winner_id": -26,
       "winner_license_level": 6,
-      "winner_name": "Micah Stanley2"
+      "winner_name": "Driver 26"
     },
     {
       "session_id": 219004489,
@@ -1794,9 +1794,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 219004822,
@@ -1840,9 +1840,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 219008682,
@@ -1886,9 +1886,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 847504,
+      "winner_id": -27,
       "winner_license_level": 6,
-      "winner_name": "Tori Pushman"
+      "winner_name": "Driver 27"
     },
     {
       "session_id": 219009024,
@@ -1932,9 +1932,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 730349,
+      "winner_id": -28,
       "winner_license_level": 10,
-      "winner_name": "Fredrik Ryjord"
+      "winner_name": "Driver 28"
     },
     {
       "session_id": 219005769,
@@ -1978,9 +1978,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 667770,
+      "winner_id": -7,
       "winner_license_level": 18,
-      "winner_name": "Pedro Daniel Paquete"
+      "winner_name": "Driver 7"
     },
     {
       "session_id": 219012758,
@@ -2024,9 +2024,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 609920,
+      "winner_id": -29,
       "winner_license_level": 19,
-      "winner_name": "Florian Kammeier2"
+      "winner_name": "Driver 29"
     },
     {
       "session_id": 219016982,
@@ -2070,9 +2070,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 505012,
+      "winner_id": -30,
       "winner_license_level": 19,
-      "winner_name": "Ruben Casado"
+      "winner_name": "Driver 30"
     },
     {
       "session_id": 219017444,
@@ -2116,9 +2116,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 858572,
+      "winner_id": -31,
       "winner_license_level": 15,
-      "winner_name": "Isma Segura"
+      "winner_name": "Driver 31"
     },
     {
       "session_id": 219014175,
@@ -2162,9 +2162,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 609920,
+      "winner_id": -29,
       "winner_license_level": 19,
-      "winner_name": "Florian Kammeier2"
+      "winner_name": "Driver 29"
     },
     {
       "session_id": 219051058,
@@ -2208,9 +2208,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 48914,
+      "winner_id": -32,
       "winner_license_level": 20,
-      "winner_name": "Marcel Unger"
+      "winner_name": "Driver 32"
     },
     {
       "session_id": 219055545,
@@ -2254,9 +2254,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 705879,
+      "winner_id": -33,
       "winner_license_level": 10,
-      "winner_name": "Aggy Stolos"
+      "winner_name": "Driver 33"
     },
     {
       "session_id": 219059665,
@@ -2300,9 +2300,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 572524,
+      "winner_id": -34,
       "winner_license_level": 10,
-      "winner_name": "Nicolas Mahier"
+      "winner_name": "Driver 34"
     },
     {
       "session_id": 219063972,
@@ -2346,9 +2346,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 940693,
+      "winner_id": -35,
       "winner_license_level": 11,
-      "winner_name": "Ryan Orford"
+      "winner_name": "Driver 35"
     },
     {
       "session_id": 219085513,
@@ -2392,9 +2392,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 65742,
+      "winner_id": -36,
       "winner_license_level": 20,
-      "winner_name": "Kim Sören Strohmann"
+      "winner_name": "Driver 36"
     },
     {
       "session_id": 219085515,
@@ -2438,9 +2438,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 878077,
+      "winner_id": -37,
       "winner_license_level": 17,
-      "winner_name": "Marc Mazcuñan Martinez"
+      "winner_name": "Driver 37"
     },
     {
       "session_id": 219083983,
@@ -2484,9 +2484,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 615151,
+      "winner_id": -8,
       "winner_license_level": 19,
-      "winner_name": "Pete Vasulka"
+      "winner_name": "Driver 8"
     },
     {
       "session_id": 219089682,
@@ -2530,9 +2530,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 847402,
+      "winner_id": -38,
       "winner_license_level": 13,
-      "winner_name": "Andrea Giagnorio"
+      "winner_name": "Driver 38"
     },
     {
       "session_id": 219094019,
@@ -2576,9 +2576,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 65742,
+      "winner_id": -36,
       "winner_license_level": 20,
-      "winner_name": "Kim Sören Strohmann"
+      "winner_name": "Driver 36"
     },
     {
       "session_id": 219090303,
@@ -2622,9 +2622,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 847402,
+      "winner_id": -38,
       "winner_license_level": 13,
-      "winner_name": "Andrea Giagnorio"
+      "winner_name": "Driver 38"
     },
     {
       "session_id": 219098046,
@@ -2668,9 +2668,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 708561,
+      "winner_id": -39,
       "winner_license_level": 18,
-      "winner_name": "Norbert Fucskó"
+      "winner_name": "Driver 39"
     },
     {
       "session_id": 219098232,
@@ -2714,9 +2714,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 612566,
+      "winner_id": -40,
       "winner_license_level": 14,
-      "winner_name": "David Van Der Hulst2"
+      "winner_name": "Driver 40"
     },
     {
       "session_id": 219102429,
@@ -2760,9 +2760,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 283611,
+      "winner_id": -41,
       "winner_license_level": 17,
-      "winner_name": "Eric Cheradame"
+      "winner_name": "Driver 41"
     },
     {
       "session_id": 219098693,
@@ -2806,9 +2806,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 847402,
+      "winner_id": -38,
       "winner_license_level": 13,
-      "winner_name": "Andrea Giagnorio"
+      "winner_name": "Driver 38"
     },
     {
       "session_id": 219098693,
@@ -2852,9 +2852,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 793002,
+      "winner_id": -42,
       "winner_license_level": 9,
-      "winner_name": "Lorenzo Karrer2"
+      "winner_name": "Driver 42"
     },
     {
       "session_id": 219106472,
@@ -2898,9 +2898,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 345257,
+      "winner_id": -43,
       "winner_license_level": 10,
-      "winner_name": "Javi Milan Bautista"
+      "winner_name": "Driver 43"
     },
     {
       "session_id": 219106640,
@@ -2944,9 +2944,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 345257,
+      "winner_id": -43,
       "winner_license_level": 10,
-      "winner_name": "Javi Milan Bautista"
+      "winner_name": "Driver 43"
     },
     {
       "session_id": 219110844,
@@ -2990,9 +2990,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 26380,
+      "winner_id": -44,
       "winner_license_level": 18,
-      "winner_name": "Alfredo Del Bono"
+      "winner_name": "Driver 44"
     },
     {
       "session_id": 219107133,
@@ -3036,9 +3036,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 281042,
+      "winner_id": -45,
       "winner_license_level": 19,
-      "winner_name": "Gilles Chatelain"
+      "winner_name": "Driver 45"
     },
     {
       "session_id": 219114864,
@@ -3082,9 +3082,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 678051,
+      "winner_id": -46,
       "winner_license_level": 10,
-      "winner_name": "Ismael N Melo"
+      "winner_name": "Driver 46"
     },
     {
       "session_id": 219115529,
@@ -3128,9 +3128,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 609920,
+      "winner_id": -29,
       "winner_license_level": 19,
-      "winner_name": "Florian Kammeier2"
+      "winner_name": "Driver 29"
     },
     {
       "session_id": 219162476,
@@ -3174,9 +3174,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 938506,
+      "winner_id": -47,
       "winner_license_level": 6,
-      "winner_name": "Oleg Baditsa"
+      "winner_name": "Driver 47"
     },
     {
       "session_id": 219170775,
@@ -3220,9 +3220,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 937749,
+      "winner_id": -48,
       "winner_license_level": 7,
-      "winner_name": "Alban Dida"
+      "winner_name": "Driver 48"
     },
     {
       "session_id": 219175057,
@@ -3266,9 +3266,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 725506,
+      "winner_id": -49,
       "winner_license_level": 6,
-      "winner_name": "Dylan Howard4"
+      "winner_name": "Driver 49"
     },
     {
       "session_id": 219196379,
@@ -3312,9 +3312,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 780180,
+      "winner_id": -50,
       "winner_license_level": 13,
-      "winner_name": "Bence Misztl"
+      "winner_name": "Driver 50"
     },
     {
       "session_id": 219204752,
@@ -3358,9 +3358,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 555963,
+      "winner_id": -51,
       "winner_license_level": 14,
-      "winner_name": "Máté Bartuschek"
+      "winner_name": "Driver 51"
     },
     {
       "session_id": 219209113,
@@ -3404,9 +3404,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 26380,
+      "winner_id": -44,
       "winner_license_level": 18,
-      "winner_name": "Alfredo Del Bono"
+      "winner_name": "Driver 44"
     },
     {
       "session_id": 219213304,
@@ -3450,9 +3450,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 934106,
+      "winner_id": -52,
       "winner_license_level": 6,
-      "winner_name": "Simone Edera"
+      "winner_name": "Driver 52"
     },
     {
       "session_id": 219281110,
@@ -3496,9 +3496,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 746129,
+      "winner_id": -53,
       "winner_license_level": 17,
-      "winner_name": "Thomas Herzog"
+      "winner_name": "Driver 53"
     },
     {
       "session_id": 219285557,
@@ -3542,9 +3542,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 389845,
+      "winner_id": -54,
       "winner_license_level": 18,
-      "winner_name": "Richard Gordon"
+      "winner_name": "Driver 54"
     },
     {
       "session_id": 219293004,
@@ -3588,9 +3588,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 836934,
+      "winner_id": -55,
       "winner_license_level": 13,
-      "winner_name": "Levi Göbbels"
+      "winner_name": "Driver 55"
     },
     {
       "session_id": 219295636,
@@ -3634,9 +3634,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 836934,
+      "winner_id": -55,
       "winner_license_level": 13,
-      "winner_name": "Levi Göbbels"
+      "winner_name": "Driver 55"
     },
     {
       "session_id": 219345238,
@@ -3680,9 +3680,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 480179,
+      "winner_id": -56,
       "winner_license_level": 14,
-      "winner_name": "Shoma Shintani"
+      "winner_name": "Driver 56"
     },
     {
       "session_id": 219345513,
@@ -3726,9 +3726,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 600059,
+      "winner_id": -57,
       "winner_license_level": 14,
-      "winner_name": "Bocha Cristini"
+      "winner_name": "Driver 57"
     },
     {
       "session_id": 219353694,
@@ -3772,9 +3772,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 906142,
+      "winner_id": -58,
       "winner_license_level": 19,
-      "winner_name": "David Cruz Milla"
+      "winner_name": "Driver 58"
     },
     {
       "session_id": 219374747,
@@ -3818,9 +3818,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 678601,
+      "winner_id": -59,
       "winner_license_level": 6,
-      "winner_name": "Pedro Mascaro"
+      "winner_name": "Driver 59"
     },
     {
       "session_id": 219383213,
@@ -3864,9 +3864,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 131576,
+      "winner_id": -60,
       "winner_license_level": 19,
-      "winner_name": "William Legrand"
+      "winner_name": "Driver 60"
     },
     {
       "session_id": 219391739,
@@ -3910,9 +3910,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 131576,
+      "winner_id": -60,
       "winner_license_level": 19,
-      "winner_name": "William Legrand"
+      "winner_name": "Driver 60"
     },
     {
       "session_id": 219413106,
@@ -3956,9 +3956,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 692370,
+      "winner_id": -61,
       "winner_license_level": 17,
-      "winner_name": "Stephane Scott"
+      "winner_name": "Driver 61"
     },
     {
       "session_id": 219430005,
@@ -4002,9 +4002,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 600059,
+      "winner_id": -57,
       "winner_license_level": 14,
-      "winner_name": "Bocha Cristini"
+      "winner_name": "Driver 57"
     },
     {
       "session_id": 219476250,
@@ -4048,9 +4048,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 937749,
+      "winner_id": -48,
       "winner_license_level": 7,
-      "winner_name": "Alban Dida"
+      "winner_name": "Driver 48"
     },
     {
       "session_id": 219493218,
@@ -4094,9 +4094,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 872085,
+      "winner_id": -62,
       "winner_license_level": 7,
-      "winner_name": "Michael Pieczynski"
+      "winner_name": "Driver 62"
     },
     {
       "session_id": 219505516,
@@ -4140,9 +4140,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 388483,
+      "winner_id": -63,
       "winner_license_level": 10,
-      "winner_name": "Nico Curu"
+      "winner_name": "Driver 63"
     },
     {
       "session_id": 219505831,
@@ -4186,9 +4186,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 619383,
+      "winner_id": -64,
       "winner_license_level": 11,
-      "winner_name": "Giovanni Morgese"
+      "winner_name": "Driver 64"
     },
     {
       "session_id": 219510178,
@@ -4232,9 +4232,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 580036,
+      "winner_id": -65,
       "winner_license_level": 10,
-      "winner_name": "Hans GM van Aken"
+      "winner_name": "Driver 65"
     },
     {
       "session_id": 219518492,
@@ -4278,9 +4278,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 420967,
+      "winner_id": -66,
       "winner_license_level": 14,
-      "winner_name": "James R Bowman"
+      "winner_name": "Driver 66"
     },
     {
       "session_id": 219520651,
@@ -4324,9 +4324,9 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "winner_id": 823471,
+      "winner_id": -67,
       "winner_license_level": 10,
-      "winner_name": "Horton Mccormick"
+      "winner_name": "Driver 67"
     }
   ]
 }

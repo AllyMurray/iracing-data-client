@@ -121,8 +121,8 @@
       "simsession_subtype": 0,
       "results": [
         {
-          "cust_id": 823471,
-          "display_name": "Horton Mccormick",
+          "cust_id": -1,
+          "display_name": "Driver 1",
           "aggregate_champ_points": 0,
           "ai": false,
           "average_lap": 1130034,

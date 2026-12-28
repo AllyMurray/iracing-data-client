@@ -1,7 +1,7 @@
 {
   "team_id": -322598,
-  "owner_id": 627922,
-  "team_name": "Team Kyle Reid3",
+  "owner_id": -1,
+  "team_name": "Team Driver 1",
   "created": "2023-07-21T19:27:44Z",
   "hidden": false,
   "about": "",
@@ -19,8 +19,8 @@
     "color3": "ff8a00"
   },
   "owner": {
-    "cust_id": 627922,
-    "display_name": "Kyle Reid3",
+    "cust_id": -1,
+    "display_name": "Driver 1",
     "helmet": {
       "pattern": 28,
       "color1": "0143eb",
@@ -44,8 +44,8 @@
   "is_ignored": false,
   "roster": [
     {
-      "cust_id": 627922,
-      "display_name": "Kyle Reid3",
+      "cust_id": -1,
+      "display_name": "Driver 1",
       "helmet": {
         "pattern": 28,
         "color1": "0143eb",
@@ -58,8 +58,8 @@
       "admin": true
     },
     {
-      "cust_id": 926270,
-      "display_name": "Alistair Murray",
+      "cust_id": -2,
+      "display_name": "Driver 2",
       "helmet": {
         "pattern": 12,
         "color1": "0018f0",

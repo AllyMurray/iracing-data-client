@@ -2,8 +2,8 @@
   "type": "member_awards",
   "data": {
     "success": true,
-    "cust_id": 926270,
+    "cust_id": -1,
     "award_count": 169
   },
-  "data_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/short_lived/awards/926270.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T121933Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=60&X-Amz-Signature=0995a6b8a927b5773e23354c5a7e08d463fdeaa7a191f93ce210ef5b0a0a8369"
+  "data_url": "https://example.invalid/"
 }

@@ -2,6 +2,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { requestPasswordLimitedToken } from '../src/auth/flows/password-limited';
+import { writeSample } from './sample-data';
 
 type Pair = { seasonId: number; carClassId: number; source: string };
 
@@ -147,10 +148,9 @@ function summarizePayload(payload: unknown): string {
   if (payload === null || payload === undefined) return 'empty payload';
   if (Array.isArray(payload)) return `array(${payload.length})`;
   if (typeof payload === 'object') {
-    const keys = Object.keys(payload as Record<string, unknown>).slice(0, 12);
-    return `object keys: ${keys.join(', ')}`;
+    return `object with ${Object.keys(payload).length} keys`;
   }
-  return `primitive: ${String(payload)}`;
+  return typeof payload;
 }
 
 async function fetchEndpoint(
@@ -158,7 +158,7 @@ async function fetchEndpoint(
   seasonId: number,
   carClassId: number,
   raceWeekNum?: number,
-): Promise<{ ok: boolean; status: number; body: string; payload?: unknown }> {
+): Promise<{ ok: boolean; status: number; payload?: unknown }> {
   const url = new URL(DOCS_ENDPOINT);
   url.searchParams.set('season_id', String(seasonId));
   url.searchParams.set('car_class_id', String(carClassId));
@@ -170,38 +170,22 @@ async function fetchEndpoint(
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 
-  const rawText = await response.text();
   if (!response.ok) {
-    return { ok: false, status: response.status, body: rawText };
+    return { ok: false, status: response.status };
   }
 
-  let json: any = null;
-  try {
-    json = rawText ? JSON.parse(rawText) : null;
-  } catch {
-    return { ok: true, status: response.status, body: rawText };
-  }
+  const json = await response.json();
 
   if (json && typeof json === 'object' && typeof json.link === 'string') {
     const s3Response = await fetch(json.link);
-    const s3Text = await s3Response.text();
     if (!s3Response.ok) {
-      return {
-        ok: false,
-        status: s3Response.status,
-        body: `S3 fetch failed: ${s3Text}`,
-      };
+      return { ok: false, status: s3Response.status };
     }
 
-    try {
-      const s3Json = JSON.parse(s3Text);
-      return { ok: true, status: response.status, body: rawText, payload: s3Json };
-    } catch {
-      return { ok: true, status: response.status, body: rawText, payload: s3Text };
-    }
+    return { ok: true, status: response.status, payload: await s3Response.json() };
   }
 
-  return { ok: true, status: response.status, body: rawText, payload: json };
+  return { ok: true, status: response.status, payload: json };
 }
 
 async function main(): Promise<void> {
@@ -270,7 +254,6 @@ async function main(): Promise<void> {
         );
         if (!result.ok) {
           console.log(`FAIL  [${result.status}] ${descriptor}`);
-          console.log(`      ${result.body.slice(0, 300).replace(/\s+/g, ' ')}`);
           continue;
         }
 
@@ -281,14 +264,12 @@ async function main(): Promise<void> {
 
         if (saveSample && result.payload !== undefined) {
           fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-          fs.writeFileSync(outputPath, JSON.stringify(result.payload, null, 2), 'utf8');
-          console.log(`      Saved sample to ${outputPath}`);
+          const action = writeSample(outputPath, 'stats.season_team_standings', result.payload);
+          console.log(`      Sample ${action} at ${outputPath}`);
         }
         return;
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
+      } catch {
         console.log(`ERROR ${descriptor}`);
-        console.log(`      ${message}`);
       }
     }
   }
@@ -296,8 +277,7 @@ async function main(): Promise<void> {
   console.log('No successful payload found.');
 }
 
-main().catch((error) => {
-  const message = error instanceof Error ? error.stack || error.message : String(error);
-  console.error(message);
+main().catch(() => {
+  console.error('Could not start the probe. Check your credentials and season/car class pairs.');
   process.exit(1);
 });

@@ -1,7 +1,7 @@
 [
   {
-    "cust_id": 687617,
-    "display_name": "A.D. Johnson",
+    "cust_id": -1,
+    "display_name": "Driver 1",
     "helmet": {
       "pattern": 0,
       "color1": "ffffff",
@@ -13,8 +13,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 120013,
-    "display_name": "A.J. Johnson",
+    "cust_id": -2,
+    "display_name": "Driver 2",
     "helmet": {
       "pattern": 42,
       "color1": "060f8a",
@@ -26,8 +26,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 154951,
-    "display_name": "A.P. Johnson",
+    "cust_id": -3,
+    "display_name": "Driver 3",
     "helmet": {
       "pattern": 5,
       "color1": "111111",
@@ -39,8 +39,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 284931,
-    "display_name": "A.T. Johnson",
+    "cust_id": -4,
+    "display_name": "Driver 4",
     "helmet": {
       "pattern": 1,
       "color1": "ffffff",
@@ -52,8 +52,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1140382,
-    "display_name": "Aadyn Johnson",
+    "cust_id": -5,
+    "display_name": "Driver 5",
     "helmet": {
       "pattern": 1,
       "color1": "f1732e",
@@ -65,8 +65,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 294288,
-    "display_name": "Aaron D Johnson",
+    "cust_id": -6,
+    "display_name": "Driver 6",
     "helmet": {
       "pattern": 7,
       "color1": "B3FF11",
@@ -78,8 +78,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 363130,
-    "display_name": "Aaron D. Johnson",
+    "cust_id": -7,
+    "display_name": "Driver 7",
     "helmet": {
       "pattern": 0,
       "color1": "bcff00",
@@ -91,8 +91,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 71649,
-    "display_name": "Aaron E Johnson",
+    "cust_id": -8,
+    "display_name": "Driver 8",
     "helmet": {
       "pattern": 6,
       "color1": "070808",
@@ -104,8 +104,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 22066,
-    "display_name": "Aaron Johnson",
+    "cust_id": -9,
+    "display_name": "Driver 9",
     "helmet": {
       "pattern": 2,
       "color1": "ffffff",
@@ -117,8 +117,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 460656,
-    "display_name": "Aaron Johnson10",
+    "cust_id": -10,
+    "display_name": "Driver 10",
     "helmet": {
       "pattern": 28,
       "color1": "ffffff",
@@ -130,8 +130,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 464784,
-    "display_name": "Aaron Johnson11",
+    "cust_id": -11,
+    "display_name": "Driver 11",
     "helmet": {
       "pattern": 1,
       "color1": "0ada00",
@@ -143,8 +143,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 465330,
-    "display_name": "Aaron Johnson12",
+    "cust_id": -12,
+    "display_name": "Driver 12",
     "helmet": {
       "pattern": 1,
       "color1": "ed2129",
@@ -156,8 +156,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 507487,
-    "display_name": "Aaron Johnson13",
+    "cust_id": -13,
+    "display_name": "Driver 13",
     "helmet": {
       "pattern": 1,
       "color1": "ffffff",
@@ -169,8 +169,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 522997,
-    "display_name": "Aaron Johnson14",
+    "cust_id": -14,
+    "display_name": "Driver 14",
     "helmet": {
       "pattern": 13,
       "color1": "000000",
@@ -182,8 +182,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 582996,
-    "display_name": "Aaron Johnson15",
+    "cust_id": -15,
+    "display_name": "Driver 15",
     "helmet": {
       "pattern": 35,
       "color1": "ffffff",
@@ -195,8 +195,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 615672,
-    "display_name": "Aaron Johnson16",
+    "cust_id": -16,
+    "display_name": "Driver 16",
     "helmet": {
       "pattern": 8,
       "color1": "111111",
@@ -208,8 +208,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 676661,
-    "display_name": "Aaron Johnson17",
+    "cust_id": -17,
+    "display_name": "Driver 17",
     "helmet": {
       "pattern": 1,
       "color1": "ffffff",
@@ -221,8 +221,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 703653,
-    "display_name": "Aaron Johnson19",
+    "cust_id": -18,
+    "display_name": "Driver 18",
     "helmet": {
       "pattern": 1,
       "color1": "111111",
@@ -234,8 +234,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 755039,
-    "display_name": "Aaron Johnson20",
+    "cust_id": -19,
+    "display_name": "Driver 19",
     "helmet": {
       "pattern": 1,
       "color1": "000aff",
@@ -247,8 +247,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 824535,
-    "display_name": "Aaron Johnson21",
+    "cust_id": -20,
+    "display_name": "Driver 20",
     "helmet": {
       "pattern": 1,
       "color1": "fc0706",
@@ -260,8 +260,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 849700,
-    "display_name": "Aaron Johnson23",
+    "cust_id": -21,
+    "display_name": "Driver 21",
     "helmet": {
       "pattern": 1,
       "color1": "2a3795",
@@ -273,8 +273,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 947817,
-    "display_name": "Aaron Johnson24",
+    "cust_id": -22,
+    "display_name": "Driver 22",
     "helmet": {
       "pattern": 1,
       "color1": "c93dec",
@@ -286,8 +286,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 966940,
-    "display_name": "Aaron Johnson25",
+    "cust_id": -23,
+    "display_name": "Driver 23",
     "helmet": {
       "pattern": 1,
       "color1": "1a4b9b",
@@ -299,8 +299,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 999230,
-    "display_name": "Aaron Johnson26",
+    "cust_id": -24,
+    "display_name": "Driver 24",
     "helmet": {
       "pattern": 1,
       "color1": "135324",
@@ -312,8 +312,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1089948,
-    "display_name": "Aaron Johnson27",
+    "cust_id": -25,
+    "display_name": "Driver 25",
     "helmet": {
       "pattern": 9,
       "color1": "6900ff",
@@ -325,8 +325,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1202024,
-    "display_name": "Aaron Johnson29",
+    "cust_id": -26,
+    "display_name": "Driver 26",
     "helmet": {
       "pattern": 1,
       "color1": "ffffff",
@@ -338,8 +338,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 213016,
-    "display_name": "Aaron Johnson3",
+    "cust_id": -27,
+    "display_name": "Driver 27",
     "helmet": {
       "pattern": 4,
       "color1": "184252",
@@ -351,8 +351,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1206860,
-    "display_name": "Aaron Johnson30",
+    "cust_id": -28,
+    "display_name": "Driver 28",
     "helmet": {
       "pattern": 0,
       "color1": "ffffff",
@@ -364,8 +364,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1255083,
-    "display_name": "Aaron Johnson31",
+    "cust_id": -29,
+    "display_name": "Driver 29",
     "helmet": {
       "pattern": 25,
       "color1": "000000",
@@ -377,8 +377,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1285625,
-    "display_name": "Aaron Johnson32",
+    "cust_id": -30,
+    "display_name": "Driver 30",
     "helmet": {
       "pattern": 1,
       "color1": "d7592a",
@@ -390,8 +390,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1385197,
-    "display_name": "Aaron Johnson33",
+    "cust_id": -31,
+    "display_name": "Driver 31",
     "helmet": {
       "pattern": 1,
       "color1": "ec232d",
@@ -403,8 +403,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1408453,
-    "display_name": "Aaron Johnson34",
+    "cust_id": -32,
+    "display_name": "Driver 32",
     "helmet": {
       "pattern": 1,
       "color1": "ec232d",
@@ -416,8 +416,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1425324,
-    "display_name": "Aaron Johnson35",
+    "cust_id": -33,
+    "display_name": "Driver 33",
     "helmet": {
       "pattern": 1,
       "color1": "000000",
@@ -429,8 +429,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 364055,
-    "display_name": "Aaron Johnson6",
+    "cust_id": -34,
+    "display_name": "Driver 34",
     "helmet": {
       "pattern": 1,
       "color1": "000000",
@@ -442,8 +442,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 391472,
-    "display_name": "Aaron Johnson7",
+    "cust_id": -35,
+    "display_name": "Driver 35",
     "helmet": {
       "pattern": 8,
       "color1": "ffffff",
@@ -455,8 +455,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 417206,
-    "display_name": "Aaron Johnson8",
+    "cust_id": -36,
+    "display_name": "Driver 36",
     "helmet": {
       "pattern": 56,
       "color1": "ffffff",
@@ -468,8 +468,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 425068,
-    "display_name": "Aaron Johnson9",
+    "cust_id": -37,
+    "display_name": "Driver 37",
     "helmet": {
       "pattern": 61,
       "color1": "919191",
@@ -481,8 +481,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1427576,
-    "display_name": "Aaron S Johnson",
+    "cust_id": -38,
+    "display_name": "Driver 38",
     "helmet": {
       "pattern": 36,
       "color1": "000000",
@@ -494,8 +494,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 127813,
-    "display_name": "Aarron Johnson",
+    "cust_id": -39,
+    "display_name": "Driver 39",
     "helmet": {
       "pattern": 1,
       "color1": "1a4b9b",
@@ -507,8 +507,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 929982,
-    "display_name": "Abdul Hakim Johnson",
+    "cust_id": -40,
+    "display_name": "Driver 40",
     "helmet": {
       "pattern": 1,
       "color1": "ffffff",
@@ -520,8 +520,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 869768,
-    "display_name": "Ace Johnson",
+    "cust_id": -41,
+    "display_name": "Driver 41",
     "helmet": {
       "pattern": 0,
       "color1": "ffffff",
@@ -533,8 +533,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1093838,
-    "display_name": "AD Johnson",
+    "cust_id": -42,
+    "display_name": "Driver 42",
     "helmet": {
       "pattern": 35,
       "color1": "111112",
@@ -546,8 +546,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 764859,
-    "display_name": "Adam G Johnson",
+    "cust_id": -43,
+    "display_name": "Driver 43",
     "helmet": {
       "pattern": 66,
       "color1": "1c08fa",
@@ -559,8 +559,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 79695,
-    "display_name": "Adam Johnson",
+    "cust_id": -44,
+    "display_name": "Driver 44",
     "helmet": {
       "pattern": 2,
       "color1": "ed2129",
@@ -572,8 +572,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 503009,
-    "display_name": "Adam Johnson10",
+    "cust_id": -45,
+    "display_name": "Driver 45",
     "helmet": {
       "pattern": 55,
       "color1": "201148",
@@ -585,8 +585,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 575082,
-    "display_name": "Adam Johnson11",
+    "cust_id": -46,
+    "display_name": "Driver 46",
     "helmet": {
       "pattern": 1,
       "color1": "111111",
@@ -598,8 +598,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 586512,
-    "display_name": "Adam Johnson12",
+    "cust_id": -47,
+    "display_name": "Driver 47",
     "helmet": {
       "pattern": 0,
       "color1": "000000",
@@ -611,8 +611,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 774340,
-    "display_name": "Adam Johnson14",
+    "cust_id": -48,
+    "display_name": "Driver 48",
     "helmet": {
       "pattern": 6,
       "color1": "000000",
@@ -624,8 +624,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 868442,
-    "display_name": "Adam Johnson15",
+    "cust_id": -49,
+    "display_name": "Driver 49",
     "helmet": {
       "pattern": 59,
       "color1": "000000",
@@ -637,8 +637,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 881168,
-    "display_name": "Adam Johnson16",
+    "cust_id": -50,
+    "display_name": "Driver 50",
     "helmet": {
       "pattern": 35,
       "color1": "000000",
@@ -650,8 +650,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 927783,
-    "display_name": "Adam Johnson17",
+    "cust_id": -51,
+    "display_name": "Driver 51",
     "helmet": {
       "pattern": 32,
       "color1": "000000",
@@ -663,8 +663,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 934006,
-    "display_name": "Adam Johnson18",
+    "cust_id": -52,
+    "display_name": "Driver 52",
     "helmet": {
       "pattern": 1,
       "color1": "ee3442",
@@ -676,8 +676,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1014819,
-    "display_name": "Adam Johnson19",
+    "cust_id": -53,
+    "display_name": "Driver 53",
     "helmet": {
       "pattern": 8,
       "color1": "000000",
@@ -689,8 +689,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 99359,
-    "display_name": "Adam Johnson2",
+    "cust_id": -54,
+    "display_name": "Driver 54",
     "helmet": {
       "pattern": 5,
       "color1": "00aeef",
@@ -702,8 +702,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1039328,
-    "display_name": "Adam Johnson20",
+    "cust_id": -55,
+    "display_name": "Driver 55",
     "helmet": {
       "pattern": 57,
       "color1": "ffffff",
@@ -715,8 +715,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1063436,
-    "display_name": "Adam Johnson21",
+    "cust_id": -56,
+    "display_name": "Driver 56",
     "helmet": {
       "pattern": 1,
       "color1": "111111",
@@ -728,8 +728,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1110458,
-    "display_name": "Adam Johnson23",
+    "cust_id": -57,
+    "display_name": "Driver 57",
     "helmet": {
       "pattern": 5,
       "color1": "111111",
@@ -741,8 +741,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1255554,
-    "display_name": "Adam Johnson24",
+    "cust_id": -58,
+    "display_name": "Driver 58",
     "helmet": {
       "pattern": 42,
       "color1": "000000",
@@ -754,8 +754,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1279804,
-    "display_name": "Adam Johnson25",
+    "cust_id": -59,
+    "display_name": "Driver 59",
     "helmet": {
       "pattern": 1,
       "color1": "29292f",
@@ -767,8 +767,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 106846,
-    "display_name": "Adam Johnson3",
+    "cust_id": -60,
+    "display_name": "Driver 60",
     "helmet": {
       "pattern": 5,
       "color1": "ffffff",
@@ -780,8 +780,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 113530,
-    "display_name": "Adam Johnson4",
+    "cust_id": -61,
+    "display_name": "Driver 61",
     "helmet": {
       "pattern": 3,
       "color1": "03bbbd",
@@ -793,8 +793,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 203438,
-    "display_name": "Adam Johnson5",
+    "cust_id": -62,
+    "display_name": "Driver 62",
     "helmet": {
       "pattern": 48,
       "color1": "ffcd00",
@@ -806,8 +806,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 220171,
-    "display_name": "Adam Johnson6",
+    "cust_id": -63,
+    "display_name": "Driver 63",
     "helmet": {
       "pattern": 3,
       "color1": "ccff00",
@@ -819,8 +819,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 316077,
-    "display_name": "Adam Johnson7",
+    "cust_id": -64,
+    "display_name": "Driver 64",
     "helmet": {
       "pattern": 13,
       "color1": "EDDC21",
@@ -832,8 +832,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 341717,
-    "display_name": "Adam Johnson8",
+    "cust_id": -65,
+    "display_name": "Driver 65",
     "helmet": {
       "pattern": 1,
       "color1": "0a0a0a",
@@ -845,8 +845,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 346161,
-    "display_name": "Adam Johnson9",
+    "cust_id": -66,
+    "display_name": "Driver 66",
     "helmet": {
       "pattern": 8,
       "color1": "FFFFFF",
@@ -858,8 +858,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1198502,
-    "display_name": "Addison D Johnson",
+    "cust_id": -67,
+    "display_name": "Driver 67",
     "helmet": {
       "pattern": 2,
       "color1": "d4de12",
@@ -871,8 +871,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 409461,
-    "display_name": "Addison Johnson",
+    "cust_id": -68,
+    "display_name": "Driver 68",
     "helmet": {
       "pattern": 6,
       "color1": "000000",
@@ -884,8 +884,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1090427,
-    "display_name": "Adrian Johnson",
+    "cust_id": -69,
+    "display_name": "Driver 69",
     "helmet": {
       "pattern": 1,
       "color1": "135324",
@@ -897,8 +897,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1216800,
-    "display_name": "Adrian Johnson2",
+    "cust_id": -70,
+    "display_name": "Driver 70",
     "helmet": {
       "pattern": 14,
       "color1": "f60b0b",
@@ -910,8 +910,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 258112,
-    "display_name": "Aidan Johnson",
+    "cust_id": -71,
+    "display_name": "Driver 71",
     "helmet": {
       "pattern": 5,
       "color1": "ffffff",
@@ -923,8 +923,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 325974,
-    "display_name": "Aidan Johnson2",
+    "cust_id": -72,
+    "display_name": "Driver 72",
     "helmet": {
       "pattern": 65,
       "color1": "000000",
@@ -936,8 +936,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 452486,
-    "display_name": "Aidan Johnson3",
+    "cust_id": -73,
+    "display_name": "Driver 73",
     "helmet": {
       "pattern": 49,
       "color1": "000000",
@@ -949,8 +949,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 797030,
-    "display_name": "Aidan Johnson4",
+    "cust_id": -74,
+    "display_name": "Driver 74",
     "helmet": {
       "pattern": 1,
       "color1": "03bbbd",
@@ -962,8 +962,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 956506,
-    "display_name": "Aidan Johnson5",
+    "cust_id": -75,
+    "display_name": "Driver 75",
     "helmet": {
       "pattern": 9,
       "color1": "009cff",
@@ -975,8 +975,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1050201,
-    "display_name": "Aidan Johnson6",
+    "cust_id": -76,
+    "display_name": "Driver 76",
     "helmet": {
       "pattern": 1,
       "color1": "ffffff",
@@ -988,8 +988,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1061133,
-    "display_name": "Aidan Johnson7",
+    "cust_id": -77,
+    "display_name": "Driver 77",
     "helmet": {
       "pattern": 17,
       "color1": "2a3795",
@@ -1001,8 +1001,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1273685,
-    "display_name": "Aidan Johnson8",
+    "cust_id": -78,
+    "display_name": "Driver 78",
     "helmet": {
       "pattern": 1,
       "color1": "221E1F",
@@ -1014,8 +1014,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1416967,
-    "display_name": "Aidan Johnson9",
+    "cust_id": -79,
+    "display_name": "Driver 79",
     "helmet": {
       "pattern": 28,
       "color1": "4aff00",
@@ -1027,8 +1027,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 553076,
-    "display_name": "Aiden Johnson",
+    "cust_id": -80,
+    "display_name": "Driver 80",
     "helmet": {
       "pattern": 8,
       "color1": "ff9900",
@@ -1040,8 +1040,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 906781,
-    "display_name": "Aiden Johnson2",
+    "cust_id": -81,
+    "display_name": "Driver 81",
     "helmet": {
       "pattern": 20,
       "color1": "111111",
@@ -1053,8 +1053,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1108936,
-    "display_name": "Aiden Johnson3",
+    "cust_id": -82,
+    "display_name": "Driver 82",
     "helmet": {
       "pattern": 7,
       "color1": "3097b8",
@@ -1066,8 +1066,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 627785,
-    "display_name": "Ainsley Johnson",
+    "cust_id": -83,
+    "display_name": "Driver 83",
     "helmet": {
       "pattern": 1,
       "color1": "fc0706",
@@ -1079,8 +1079,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1250908,
-    "display_name": "Airick Johnson",
+    "cust_id": -84,
+    "display_name": "Driver 84",
     "helmet": {
       "pattern": 35,
       "color1": "000000",
@@ -1092,8 +1092,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 361300,
-    "display_name": "AJ Johnson",
+    "cust_id": -85,
+    "display_name": "Driver 85",
     "helmet": {
       "pattern": 53,
       "color1": "680FA3",
@@ -1105,8 +1105,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 378770,
-    "display_name": "Akli Johnson",
+    "cust_id": -86,
+    "display_name": "Driver 86",
     "helmet": {
       "pattern": 1,
       "color1": "fc0706",
@@ -1118,8 +1118,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 575184,
-    "display_name": "Alan Johnson3",
+    "cust_id": -87,
+    "display_name": "Driver 87",
     "helmet": {
       "pattern": 12,
       "color1": "0b0b0b",
@@ -1131,8 +1131,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1129481,
-    "display_name": "Alan Johnson4",
+    "cust_id": -88,
+    "display_name": "Driver 88",
     "helmet": {
       "pattern": 56,
       "color1": "ffffff",
@@ -1144,8 +1144,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1161199,
-    "display_name": "Alan Johnson5",
+    "cust_id": -89,
+    "display_name": "Driver 89",
     "helmet": {
       "pattern": 1,
       "color1": "ffffff",
@@ -1157,8 +1157,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 419950,
-    "display_name": "Alan K Johnson",
+    "cust_id": -90,
+    "display_name": "Driver 90",
     "helmet": {
       "pattern": 5,
       "color1": "21fd37",
@@ -1170,8 +1170,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1048556,
-    "display_name": "Albert Johnson2",
+    "cust_id": -91,
+    "display_name": "Driver 91",
     "helmet": {
       "pattern": 1,
       "color1": "fc0706",
@@ -1183,8 +1183,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1168317,
-    "display_name": "Albie Johnson",
+    "cust_id": -92,
+    "display_name": "Driver 92",
     "helmet": {
       "pattern": 30,
       "color1": "000000",
@@ -1196,8 +1196,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 738699,
-    "display_name": "Alden Johnson",
+    "cust_id": -93,
+    "display_name": "Driver 93",
     "helmet": {
       "pattern": 39,
       "color1": "ffffff",
@@ -1209,8 +1209,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 787528,
-    "display_name": "Alec Johnson",
+    "cust_id": -94,
+    "display_name": "Driver 94",
     "helmet": {
       "pattern": 39,
       "color1": "ffffff",
@@ -1222,8 +1222,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 1218604,
-    "display_name": "Alec Johnson2",
+    "cust_id": -95,
+    "display_name": "Driver 95",
     "helmet": {
       "pattern": 3,
       "color1": "231f20",
@@ -1235,8 +1235,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 302540,
-    "display_name": "Aleksei johnson",
+    "cust_id": -96,
+    "display_name": "Driver 96",
     "helmet": {
       "pattern": 57,
       "color1": "5e2da5",
@@ -1248,8 +1248,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 723556,
-    "display_name": "Aleksei Johnson2",
+    "cust_id": -97,
+    "display_name": "Driver 97",
     "helmet": {
       "pattern": 39,
       "color1": "6100ff",
@@ -1261,8 +1261,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 804211,
-    "display_name": "Aleksei Johnson3",
+    "cust_id": -98,
+    "display_name": "Driver 98",
     "helmet": {
       "pattern": 1,
       "color1": "013990",
@@ -1274,8 +1274,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 858379,
-    "display_name": "Alex Fox-Johnson",
+    "cust_id": -99,
+    "display_name": "Driver 99",
     "helmet": {
       "pattern": 9,
       "color1": "039d9d",
@@ -1287,8 +1287,8 @@
     "profile_disabled": false
   },
   {
-    "cust_id": 157823,
-    "display_name": "Alex Johnson",
+    "cust_id": -100,
+    "display_name": "Driver 100",
     "helmet": {
       "pattern": 1,
       "color1": "1ca620",

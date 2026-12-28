@@ -1,11 +1,11 @@
 {
   "team_id": -318499,
-  "owner_id": 599890,
+  "owner_id": -1,
   "team_name": "WTEC Tide",
   "created": "2023-06-15T20:38:18Z",
   "hidden": false,
-  "message": "www.WtecRacing.Co.Uk",
-  "about": "No",
+  "message": "Sample message",
+  "about": "Sample description",
   "url": "www.WtecRacing.Co.Uk",
   "roster_count": 11,
   "recruiting": true,
@@ -20,8 +20,8 @@
     "color3": "000000"
   },
   "owner": {
-    "cust_id": 599890,
-    "display_name": "Alex Williams8",
+    "cust_id": -1,
+    "display_name": "Driver 1",
     "helmet": {
       "pattern": 41,
       "color1": "ffffff",
@@ -45,8 +45,8 @@
   "is_ignored": false,
   "roster": [
     {
-      "cust_id": 599890,
-      "display_name": "Alex Williams8",
+      "cust_id": -1,
+      "display_name": "Driver 1",
       "helmet": {
         "pattern": 41,
         "color1": "ffffff",
@@ -59,8 +59,8 @@
       "admin": true
     },
     {
-      "cust_id": 234679,
-      "display_name": "Adam S Robinson",
+      "cust_id": -2,
+      "display_name": "Driver 2",
       "helmet": {
         "pattern": 28,
         "color1": "000000",
@@ -73,8 +73,8 @@
       "admin": true
     },
     {
-      "cust_id": 926270,
-      "display_name": "Alistair Murray",
+      "cust_id": -3,
+      "display_name": "Driver 3",
       "helmet": {
         "pattern": 12,
         "color1": "0018f0",
@@ -87,8 +87,8 @@
       "admin": false
     },
     {
-      "cust_id": 749272,
-      "display_name": "Bevan Thomson",
+      "cust_id": -4,
+      "display_name": "Driver 4",
       "helmet": {
         "pattern": 37,
         "color1": "ff4747",
@@ -101,8 +101,8 @@
       "admin": false
     },
     {
-      "cust_id": 595176,
-      "display_name": "Christopher Rowe3",
+      "cust_id": -5,
+      "display_name": "Driver 5",
       "helmet": {
         "pattern": 68,
         "color1": "000000",
@@ -115,8 +115,8 @@
       "admin": false
     },
     {
-      "cust_id": 534062,
-      "display_name": "Ian Joyner",
+      "cust_id": -6,
+      "display_name": "Driver 6",
       "helmet": {
         "pattern": 1,
         "color1": "0b63d9",
@@ -129,8 +129,8 @@
       "admin": false
     },
     {
-      "cust_id": 606006,
-      "display_name": "Jomi Scott",
+      "cust_id": -7,
+      "display_name": "Driver 7",
       "helmet": {
         "pattern": 22,
         "color1": "000000",
@@ -143,8 +143,8 @@
       "admin": false
     },
     {
-      "cust_id": 68662,
-      "display_name": "Karl McGuirk",
+      "cust_id": -8,
+      "display_name": "Driver 8",
       "helmet": {
         "pattern": 67,
         "color1": "000000",
@@ -157,8 +157,8 @@
       "admin": false
     },
     {
-      "cust_id": 567276,
-      "display_name": "Luke Grundmann",
+      "cust_id": -9,
+      "display_name": "Driver 9",
       "helmet": {
         "pattern": 36,
         "color1": "000000",
@@ -171,8 +171,8 @@
       "admin": false
     },
     {
-      "cust_id": 769198,
-      "display_name": "Matt Williams7",
+      "cust_id": -10,
+      "display_name": "Driver 10",
       "helmet": {
         "pattern": 63,
         "color1": "ffffff",
@@ -185,8 +185,8 @@
       "admin": false
     },
     {
-      "cust_id": 524991,
-      "display_name": "Richard Harwood",
+      "cust_id": -11,
+      "display_name": "Driver 11",
       "helmet": {
         "pattern": 63,
         "color1": "000000",

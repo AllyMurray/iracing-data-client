@@ -1,7 +1,7 @@
 [
   {
     "team_id": -361230,
-    "team_name": "Team Alistair Murray",
+    "team_name": "Team Driver 1",
     "owner": true,
     "admin": true,
     "default_team": true
@@ -15,7 +15,7 @@
   },
   {
     "team_id": -322598,
-    "team_name": "Team Kyle Reid3",
+    "team_name": "Team Driver 2",
     "owner": false,
     "admin": true,
     "default_team": true

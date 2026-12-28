@@ -1,6 +1,6 @@
 [
   {
-    "cust_id": 926270,
+    "cust_id": -1,
     "season_id": 5942,
     "series_id": 34,
     "series_name": "Skip Barber Race Series",
@@ -13,7 +13,7 @@
     "total_credits": 0
   },
   {
-    "cust_id": 926270,
+    "cust_id": -1,
     "season_id": 5895,
     "series_id": 514,
     "series_name": "Toyota GR86 Cup by SIMAGIC",

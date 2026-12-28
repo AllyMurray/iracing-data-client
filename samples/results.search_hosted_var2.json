@@ -20,8 +20,8 @@
         1,
         2
       ],
-      "host_cust_id": 2,
-      "session_name": "variant",
+      "host_cust_id": -2,
+      "session_name": "Sample session",
       "car_id": 23,
       "track_id": 14,
       "league_id": 7058,

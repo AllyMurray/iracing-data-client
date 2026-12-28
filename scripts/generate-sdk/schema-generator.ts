@@ -1,3 +1,5 @@
+import { isMemberMap } from '../sample-data';
+
 /** ---- Generate Zod schema from JSON sample ---- */
 export function generateZodSchemaFromSample(sample: any, schemaName: string): string {
   function toResponseKey(key: string): string {
@@ -45,7 +47,7 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
     }
   }
 
-  function mergeArrayOfObjects(items: any[], depth: number = 0): string {
+  function mergeArrayOfObjects(items: any[], depth: number = 0, field = ''): string {
     // Merge all objects in the array to detect field variations
     const mergedObject: any = {};
     const fieldValues: Record<string, Set<any>> = {};
@@ -84,6 +86,16 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
       }
     }
 
+    // Read member maps before merging adds markers that would turn individual
+    // customer IDs into required or optional properties in the generated type.
+    if (isMemberMap(field)) {
+      const keys = Object.keys(fieldValues).filter((key) => !key.startsWith('__'));
+      if (keys.length && keys.every((key) => /^\d+$/.test(key))) {
+        const values = keys.flatMap((key) => [...fieldValues[key]]);
+        return `z.record(z.string(), ${getRecordValueSchemaFromValues(values, depth)})`;
+      }
+    }
+
     const totalObjects = items.length;
 
     // Process nested objects recursively
@@ -94,7 +106,7 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
 
       if (nonNullObjects.length > 0) {
         // Recursively merge non-null nested objects
-        const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, depth + 1);
+        const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, depth + 1, fieldKey);
         // Store the merged schema (it will be processed by getZodTypeForValue)
         mergedObject[fieldKey] = { __mergedSchema: mergedNestedSchema };
 
@@ -231,11 +243,8 @@ ${objIndent}})`;
     }
 
     // Check if this looks like an ID mapping object (all keys are numeric strings)
-    const objKeys = Object.keys(obj);
-    const allKeysNumeric = objKeys.length > 0 && objKeys.every((key) => /^\d+$/.test(key));
-
-    if (allKeysNumeric && objKeys.length > 0) {
-      const allValues = Object.values(obj);
+    if (!obj.__fieldValues && keys.length && keys.every((key) => /^\d+$/.test(key))) {
+      const allValues = keys.map((key) => obj[key]);
 
       // If all values are primitives (numbers, strings, booleans), use simple record
       if (
@@ -505,7 +514,7 @@ ${objIndent}})`;
             !mergedObject[fieldKey]?.__recordSchema
           ) {
             // Recursively merge non-null nested objects
-            const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, 0);
+            const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, 0, fieldKey);
             // Extract just the object schema part (remove the const and z.array wrapper)
             const objectSchema = mergedNestedSchema
               .replace(/^const \w+ = z\.array\(/, '')

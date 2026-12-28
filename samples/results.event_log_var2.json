@@ -26,7 +26,7 @@
     "rows": 7,
     "base_download_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/lapdata/subsession/78698155/0/eventlog/",
     "chunk_file_names": [
-      "95758e375e4a601c5aa1fc818aeff779a79bbbce603bf31356327ea2bf36d4d6.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T120531Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=60201bc3977e82baae158af9b155dc8a9b91e61743e5c70788d197bc14bba85f"
+      "chunk.json"
     ]
   }
 }

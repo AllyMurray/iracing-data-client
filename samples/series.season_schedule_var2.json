@@ -94,7 +94,7 @@
           "wind_low": 22.9,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw0_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=a0deebdceccf5e3b97905ecdc8d4ddb07dc520dacbca598f58174103fe24d756",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 6,
         "wind_units": 0,
         "wind_value": 11
@@ -193,7 +193,7 @@
           "wind_low": 14.9,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw1_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=b34ea1b17bb5a6ec311e1f7856951e49360a6296846528c3307e44f442aeb181",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 4,
         "wind_units": 0,
         "wind_value": 8
@@ -292,7 +292,7 @@
           "wind_low": 15.6,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw2_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=fd5383f79a1b7772ea25139fcded007257f63a464597fb2104a2fac87a14f9e4",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 4,
         "wind_units": 0,
         "wind_value": 10
@@ -390,7 +390,7 @@
           "wind_low": 22.1,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw3_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=1baaeae62d67378c25c7112dc6f44585d92b47ab89f783d58e9e65576fad9480",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 7,
         "wind_units": 0,
         "wind_value": 14
@@ -488,7 +488,7 @@
           "wind_low": 10.5,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw4_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=fc3862d9b777a09b886297aff20080859d1881fc58409ff12f389729c1d6b771",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 3,
         "wind_units": 0,
         "wind_value": 6
@@ -587,7 +587,7 @@
           "wind_low": 7.7,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw5_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=7ebecb5bd4daac5deb97a034a503811530e0cdeeb8fa37e8cb76b6ff87127c00",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 6,
         "wind_units": 0,
         "wind_value": 6
@@ -686,7 +686,7 @@
           "wind_low": 15.5,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw6_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=6f2e85ad4d5f79c04fcbdc3d60b71ca76712e21560b7cf253077c9c4b2354d20",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 6,
         "wind_units": 0,
         "wind_value": 11
@@ -785,7 +785,7 @@
           "wind_low": 16.5,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw7_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=e6293f647548f66716ba170c15bf274c716a9dd9941edca999477862282ed5fc",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 1,
         "wind_units": 0,
         "wind_value": 10
@@ -884,7 +884,7 @@
           "wind_low": 10.1,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw8_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=f7d72c3cfcb3ff1fc9437be99f292f17d7b8e58be04bfa64a51dd457859dca09",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 5,
         "wind_units": 0,
         "wind_value": 10
@@ -983,7 +983,7 @@
           "wind_low": 13.6,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw9_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=9795619fa5b3143fac064186c0e7678f76089465060c6e93e04d553241bae8ca",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 2,
         "wind_units": 0,
         "wind_value": 13
@@ -1082,7 +1082,7 @@
           "wind_low": 12.2,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw10_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=e44a6505d29060226e24a0e35c6d51080f6118d517627f29532b8d4d297f29f2",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 5,
         "wind_units": 0,
         "wind_value": 11
@@ -1180,7 +1180,7 @@
           "wind_low": 14.2,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw11_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=c51aa1c53276e6a9fc095d1f3d775594cf5f88345e26864870f0ef8696633431",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 6,
         "wind_units": 0,
         "wind_value": 12
@@ -1279,7 +1279,7 @@
           "wind_low": 16.2,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw12_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=340328688bdcc7ecedce06849277a84818be88e671ef00d26925a1a8b9d177cf",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 7,
         "wind_units": 0,
         "wind_value": 10
@@ -1377,7 +1377,7 @@
           "wind_low": 22.3,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw13_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=e0a5121111afea3735f7ce0b97d0b8bec1c3c58864434a81ce44740eaa95bbe3",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 5,
         "wind_units": 0,
         "wind_value": 11
@@ -1476,7 +1476,7 @@
           "wind_low": 8.5,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw14_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=b8554e850286fe9dd70b1f35772db682a30f5eb89329ba61bc8506d5daabc668",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 4,
         "wind_units": 0,
         "wind_value": 12
@@ -1574,7 +1574,7 @@
           "wind_low": 24.5,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw15_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=265144a94153baa08b93b15ab9da946d979e478e3b993367168aaa499840db4e",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 5,
         "wind_units": 0,
         "wind_value": 11
@@ -1673,7 +1673,7 @@
           "wind_low": 13.5,
           "wind_units": 1
         },
-        "weather_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/weather-forecast/season/6216/rw16_evt5_display.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260705T193151Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260705%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=7585e6fe31228a458b85bb24c2badb7d3dcc895899e97fcc0994bd968633cfed",
+        "weather_url": "https://example.invalid/",
         "wind_dir": 6,
         "wind_units": 0,
         "wind_value": 7

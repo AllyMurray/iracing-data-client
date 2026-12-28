@@ -270,7 +270,9 @@ Update the validator pin deliberately when adopting new Renovate options.
 
 ## Code Generation
 
-The client is auto-generated from iRacing's API documentation:
+The generator reads the endpoint catalogue in `docs/api/index.json` and infers
+response schemas from the JSON fixtures in `samples/`. To regenerate the client
+offline, run
 
 ```bash
 bun run sdk:generate
@@ -292,6 +294,53 @@ linting and formatting.
 The packed consumer TypeScript fixture is formatted here but typechecked only
 after installation into its temporary project, so `bun run check` also works before
 the first library build.
+
+### Refreshing samples
+
+Use the credentials described above for live collection. To refresh just a few
+endpoints and check the generated changes, run
+
+```bash
+bun run samples:scrape-force --only member.get,results.lap_data
+bun run samples:check
+bun run sdk:generate
+git diff --stat -- samples src
+```
+
+Omit `--only` for a full refresh. `bun run samples:scrape-missing` collects only
+endpoints with no saved variant. The scraper gets request IDs from live
+responses in memory. A targeted lap-data refresh can fetch `results.get` even
+when its fixture already exists. Set `IRACING_SUBSESSION_ID` or `IRACING_TEAM_ID`
+to restrict lap requests to a specific session or team. If participant lookup
+fails, an explicit team ID requests the team's laps for the main event.
+Set `IRACING_SEASON_ID` and `IRACING_CAR_CLASS_ID` to request a specific standings
+pair. With just one ID set, the scraper looks for a matching pair in live data.
+Without a season override, it samples up to four discovered seasons for
+`series.season_schedule` because some seasons have no car restrictions or
+qualifying sessions.
+
+[iRacing's third-party guidance](https://support.iracing.com/support/solutions/articles/31000179757-third-party-development-please-review-the-iracing-terms)
+requires explicit, affirmative, revocable consent to publish a member's display
+name or customer identifier. The scraper and the standings probe use synthetic
+names and IDs within each fixture, including member-map keys and repeated
+references in owner and winner fields. Session titles, session descriptions,
+about text and messages can name people absent from a response, so the scraper
+replaces non-empty values with examples. It also replaces signed links, lap
+download paths and URLs containing customer IDs. Race statistics, settings,
+car and track data, and ordinary links retain their original values. These
+rules apply only when saving fixtures. The SDK returns the API's values.
+
+The six driver-stat CSV fixtures keep the source columns and one synthetic row
+instead of storing millions of driver records. If a previously populated list
+comes back empty, including inside a nested object or array, the scraper keeps
+the populated example so the generator can infer the item type. Other shape
+changes, such as a removed field, take precedence and save the new response.
+
+Keep raw responses out of Git. `bun run samples:sanitise` converts existing
+fixtures in place without network access. `bun run samples:check` reports
+files that would change and runs as part of `bun run check`. Review new fields
+and free text for member details before committing. Add any newly identified
+fields to `scripts/sample-data.ts` and cover them in the sample tests.
 
 ## CI / GitHub Actions
 

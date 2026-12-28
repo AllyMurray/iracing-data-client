@@ -1,13 +1,13 @@
 {
   "success": true,
   "cust_ids": [
-    123456,
-    926270
+    -1,
+    -2
   ],
   "members": [
     {
-      "cust_id": 926270,
-      "display_name": "Alistair Murray",
+      "cust_id": -2,
+      "display_name": "Driver 2",
       "helmet": {
         "pattern": 12,
         "color1": "0018f0",

@@ -17,5 +17,5 @@
     "chunk_file_names": []
   },
   "last_updated": "2026-02-11T12:26:09.548558619Z",
-  "csv_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/standings2/season-qual/season/4508/3188/5/export.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T122609Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=90f7912d6f18197d706275f8ae958fefe5b9eece6b2e35e1fcf28e4c0a20364c"
+  "csv_url": "https://example.invalid/"
 }
