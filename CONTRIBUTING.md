@@ -352,7 +352,10 @@ that validation accepts every example and preserves all its fields.
 The scraper uses `lookup.current_season` for the year and quarter. It requests
 expanded details for active series and samples the preceding quarter for
 historical schedules. Standings use active official series, with separate
-choices for team events and supersessions. League sessions use a season from
+choices for team events and supersessions. If the current quarter has no
+match, the scraper checks the preceding quarter with the same eligibility
+criteria. If neither has a match, it reports the failure and leaves that
+endpoint's samples intact. League sessions and standings use a season from
 the chosen league. Keep the named league session examples for scheduled and
 completed events, partial winner profiles, heats, different weather summaries
 and missing track configurations or league images.
@@ -367,8 +370,9 @@ A targeted lap-data refresh can fetch `results.get` even when its fixture
 already exists. Set `IRACING_SUBSESSION_ID` or `IRACING_TEAM_ID` to restrict
 lap requests to a specific session or team. If participant lookup
 fails, an explicit team ID requests the team's laps for the main event.
-Set `IRACING_SEASON_ID` and `IRACING_CAR_CLASS_ID` to request a specific standings
-pair. With just one ID set, the scraper looks for a matching pair in live data.
+Set `IRACING_SEASON_ID` and `IRACING_CAR_CLASS_ID` to request a specific official
+standings pair. With just one ID set, the scraper looks for a matching pair
+in live data. League requests ignore both overrides.
 Without a season override, it samples up to four discovered seasons for
 `series.season_schedule` because some seasons have no car restrictions or
 qualifying sessions.

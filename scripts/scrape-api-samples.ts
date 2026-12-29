@@ -18,8 +18,8 @@
  * Optional overrides (helpful for strict full-coverage scraping):
  *   IRACING_SUBSESSION_ID - Known subsession ID for results.* or session.reg_drivers_list
  *   IRACING_TEAM_ID - Known team ID for team.get and results.lap_data
- *   IRACING_SEASON_ID - Known season ID for season/stat endpoints
- *   IRACING_CAR_CLASS_ID - Known car class ID for standings endpoints
+ *   IRACING_SEASON_ID - Official season ID for series, results and stats
+ *   IRACING_CAR_CLASS_ID - Car class ID for official season stats
  *
  * Features:
  * - Multiple parameter variations per endpoint for richer data
@@ -282,13 +282,11 @@ type ScrapeContext = {
   subsessionIds: number[];
   spectatorSubsessionIds: number[];
   simsessionNumbers: number[];
-  carClassIds: number[];
   teamIds: number[];
   custIds: number[];
-  seasonCarClassPairs: Array<{ seasonId: number; carClassId: number }>;
   currentSeason: { season_year: number; season_quarter: number };
   leagueSeasonId?: number;
-  activeSeries: Array<{
+  officialSeries: Array<{
     seasonId: number;
     classIds: number[];
     registrations: number;
@@ -309,15 +307,15 @@ type ScrapeContext = {
   }>;
 };
 
-function addSeasonCarClassPair(
-  context: ScrapeContext,
-  seasonId: unknown,
-  carClassId: unknown,
-): void {
-  if (typeof seasonId !== 'number' || typeof carClassId !== 'number') return;
-  if (!Number.isFinite(seasonId) || !Number.isFinite(carClassId)) return;
-  if (seasonId <= 0 || carClassId <= 0) return;
-  context.seasonCarClassPairs.push({ seasonId, carClassId });
+function previousQuarter({ season_year, season_quarter }: ScrapeContext['currentSeason']) {
+  return {
+    season_year: season_quarter === 1 ? season_year - 1 : season_year,
+    season_quarter: season_quarter === 1 ? 4 : season_quarter - 1,
+  };
+}
+
+function needsStandingsPair(endpoint: FlatEndpoint): boolean {
+  return endpoint.section === 'stats' && !!endpoint.params.car_class_id;
 }
 
 function choosePreferredSeasonCarClassPair(
@@ -328,45 +326,19 @@ function choosePreferredSeasonCarClassPair(
   if (requestedSeasonId !== undefined && requestedCarClassId !== undefined) {
     return { seasonId: requestedSeasonId, carClassId: requestedCarClassId };
   }
-  // Counting occurrences across every response can favour an unrelated
-  // championship or a historical schedule. Prefer active official series.
+  // Only the series catalogue ties each season and class to its event type.
+  // Keep that constraint even when searching the previous quarter.
   const team = endpoint === 'stats.season_team_standings';
   const supersession = endpoint === 'stats.season_supersession_standings';
-  const active = context.activeSeries.find(
+  const match = context.officialSeries.find(
     (series) =>
       (requestedSeasonId === undefined || requestedSeasonId === series.seasonId) &&
       (requestedCarClassId === undefined || series.classIds.includes(requestedCarClassId)) &&
       series.team === team &&
       (!supersession || series.supersession),
   );
-  if (active) {
-    return { seasonId: active.seasonId, carClassId: requestedCarClassId ?? active.classIds[0] };
-  }
-  const candidates = context.seasonCarClassPairs.filter(
-    (pair) =>
-      pair.seasonId > 100 &&
-      pair.seasonId < 20000 &&
-      pair.carClassId > 0 &&
-      (requestedSeasonId === undefined || pair.seasonId === requestedSeasonId) &&
-      (requestedCarClassId === undefined || pair.carClassId === requestedCarClassId),
-  );
-  if (candidates.length === 0) return undefined;
-
-  const counts = new Map<string, number>();
-  for (const pair of candidates) {
-    const key = `${pair.seasonId}|${pair.carClassId}`;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-
-  const ranked = [...counts.entries()]
-    .map(([key, count]) => {
-      const [seasonId, carClassId] = key.split('|').map(Number);
-      return { seasonId, carClassId, count };
-    })
-    .sort((a, b) => b.count - a.count || b.seasonId - a.seasonId);
-
-  const top = ranked[0];
-  return top ? { seasonId: top.seasonId, carClassId: top.carClassId } : undefined;
+  if (!match) return undefined;
+  return { seasonId: match.seasonId, carClassId: requestedCarClassId ?? match.classIds[0] };
 }
 
 function candidateSubsessions(context: ScrapeContext): number[] {
@@ -377,20 +349,13 @@ function candidateSubsessions(context: ScrapeContext): number[] {
     .reverse();
 }
 
-function choosePreferredId(
-  values: number[],
-  kind: 'season' | 'carClass' | 'team',
-): number | undefined {
+function choosePreferredId(values: number[], kind: 'season' | 'team'): number | undefined {
   const unique = [...new Set(values)].filter((value) => Number.isFinite(value));
   if (unique.length === 0) return undefined;
 
   switch (kind) {
     case 'season': {
       const candidates = unique.filter((value) => value > 100 && value < 20000);
-      return candidates.at(-1);
-    }
-    case 'carClass': {
-      const candidates = unique.filter((value) => value > 0);
       return candidates.at(-1);
     }
     case 'team': {
@@ -414,15 +379,15 @@ function applyContextToParams(
 
   const seasonId = choosePreferredId(context.seasonIds, 'season');
   const subsessionId = candidateSubsessions(context)[0];
-  const carClassId = choosePreferredId(context.carClassIds, 'carClass');
   const teamId = context.requestedTeamId ?? choosePreferredId(context.teamIds, 'team');
 
   if (endpoint.section === 'league' && endpoint.params.season_id) {
-    mapped.season_id = context.requestedSeasonId ?? context.leagueSeasonId;
-  } else if (endpoint.section === 'stats' && endpoint.params.car_class_id) {
+    mapped.season_id = context.leagueSeasonId;
+  } else if (needsStandingsPair(endpoint)) {
     const pair = choosePreferredSeasonCarClassPair(context, endpoint.fullName);
-    mapped.season_id = pair?.seasonId ?? context.requestedSeasonId ?? seasonId;
-    mapped.car_class_id = pair?.carClassId ?? context.requestedCarClassId ?? carClassId;
+    if (!pair) throw new SampleError('No eligible season and car class pair');
+    mapped.season_id = pair.seasonId;
+    mapped.car_class_id = pair.carClassId;
   } else if (endpoint.params.season_id) {
     mapped.season_id = context.requestedSeasonId ?? mapped.season_id ?? seasonId;
   }
@@ -432,9 +397,6 @@ function applyContextToParams(
     subsessionId !== undefined
   ) {
     mapped.subsession_id = subsessionId;
-  }
-  if (endpoint.params.car_class_id && context.requestedCarClassId !== undefined) {
-    mapped.car_class_id = context.requestedCarClassId;
   }
   if (mapped.team_id === undefined && endpoint.params.team_id?.required && teamId !== undefined) {
     mapped.team_id = teamId;
@@ -452,7 +414,10 @@ async function bootstrapContext(
   async function seed(name: string, params?: Record<string, number>) {
     try {
       const response = await client.fetchEndpoint(`/data/${name.replace('.', '/')}`, params);
-      collectContextFromValue(response, context);
+      const historical = name === 'series.seasons' && params?.season_year !== undefined;
+      // A league season belongs to one league. Don't use its IDs as official
+      // series candidates, or let a standings fallback change current schedules.
+      if (name !== 'league.seasons' && !historical) collectContextFromValue(response, context);
       if (name === 'lookup.current_season' && Array.isArray(response)) {
         const lookup = (tag: string) =>
           Number(response.find((row) => row.tag === tag)?.lookups?.[0]?.lookup_values?.[0]?.value);
@@ -468,9 +433,11 @@ async function bootstrapContext(
         context.leagueSeasonId = season?.season_id;
       }
       if (name === 'series.seasons' && Array.isArray(response)) {
+        const candidates: ScrapeContext['officialSeries'] = [];
         for (const season of response) {
-          if (!season.active || !season.official || !season.car_class_ids?.length) continue;
-          context.activeSeries.push({
+          if ((!season.active && !historical) || !season.official || !season.car_class_ids?.length)
+            continue;
+          candidates.push({
             seasonId: season.season_id,
             classIds: season.car_class_ids,
             registrations: season.reg_user_count ?? 0,
@@ -478,7 +445,10 @@ async function bootstrapContext(
             supersession: !!season.has_supersessions,
           });
         }
-        context.activeSeries.sort((a, b) => b.registrations - a.registrations);
+        // Sort within the quarter so current series always come first.
+        context.officialSeries.push(
+          ...candidates.sort((a, b) => b.registrations - a.registrations),
+        );
       }
       if (name === 'season.spectator_subsessionids' && Array.isArray(response?.subsession_ids)) {
         for (const id of response.subsession_ids) addUnique(context.spectatorSubsessionIds, id);
@@ -519,16 +489,20 @@ async function bootstrapContext(
   if (needsSeries) {
     await seed('season.list', context.currentSeason);
     await seed('series.seasons');
+    if (
+      endpoints.some(
+        (ep) => needsStandingsPair(ep) && !choosePreferredSeasonCarClassPair(context, ep.fullName),
+      )
+    ) {
+      await seed('series.seasons', previousQuarter(context.currentSeason));
+    }
   }
-  if (
-    context.requestedSeasonId === undefined &&
-    endpoints.some((ep) => ep.section === 'league' && ep.params.season_id)
-  ) {
+  if (endpoints.some((ep) => ep.section === 'league' && ep.params.season_id)) {
     await seed('league.seasons', { league_id: SAMPLE_LEAGUE_ID });
   }
 
   console.log(
-    `   • seasonIds=${context.seasonIds.length}, subsessionIds=${context.subsessionIds.length}, carClassIds=${context.carClassIds.length}, teamIds=${context.teamIds.length}, seasonCarClassPairs=${context.seasonCarClassPairs.length}`,
+    `   • seasonIds=${context.seasonIds.length}, subsessionIds=${context.subsessionIds.length}, teamIds=${context.teamIds.length}, officialSeries=${context.officialSeries.length}`,
   );
 }
 
@@ -674,22 +648,6 @@ function collectContextFromValue(
     }
   }
 
-  if (currentSeasonId !== undefined) {
-    if (typeof record.car_class_id === 'number') {
-      addSeasonCarClassPair(context, currentSeasonId, record.car_class_id);
-    }
-    if (Array.isArray(record.car_class_ids)) {
-      for (const carClassId of record.car_class_ids) {
-        addSeasonCarClassPair(context, currentSeasonId, carClassId);
-      }
-    }
-    if (Array.isArray(record.race_week_car_class_ids)) {
-      for (const carClassId of record.race_week_car_class_ids) {
-        addSeasonCarClassPair(context, currentSeasonId, carClassId);
-      }
-    }
-  }
-
   if (currentSeasonId !== undefined && Array.isArray(record.schedules)) {
     const examples = context.scheduleExamples;
     for (const week of record.schedules) {
@@ -707,7 +665,6 @@ function collectContextFromValue(
     if (key === 'season_id') addUnique(context.seasonIds, field);
     if (key === 'subsession_id') addUnique(context.subsessionIds, field);
     if (key === 'simsession_number') addUnique(context.simsessionNumbers, field);
-    if (key === 'car_class_id') addUnique(context.carClassIds, field);
     if (key === 'team_id') addUnique(context.teamIds, field);
 
     if (key === 'season_ids' && Array.isArray(field)) {
@@ -715,9 +672,6 @@ function collectContextFromValue(
     }
     if (key === 'subsession_ids' && Array.isArray(field)) {
       for (const id of field) addUnique(context.subsessionIds, id);
-    }
-    if (key === 'car_class_ids' && Array.isArray(field)) {
-      for (const id of field) addUnique(context.carClassIds, id);
     }
     if (key === 'cust_ids' && Array.isArray(field)) {
       for (const id of field) addUnique(context.custIds, id);
@@ -741,11 +695,9 @@ function createContext(): ScrapeContext {
     subsessionIds: [],
     spectatorSubsessionIds: [],
     simsessionNumbers: [0],
-    carClassIds: [],
     teamIds: [],
     custIds: [],
-    seasonCarClassPairs: [],
-    activeSeries: [],
+    officialSeries: [],
     scheduleExamples: {},
     currentSeason: {
       season_year: now.getUTCFullYear(),
@@ -907,7 +859,6 @@ function generateParameterVariations(
   ].slice(0, 3);
   if (!simsessionCandidates.includes(0)) simsessionCandidates.unshift(0);
   const teamId = context.requestedTeamId ?? choosePreferredId(context.teamIds, 'team');
-  const { season_year: currentYear, season_quarter: currentQuarter } = context.currentSeason;
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
     .toISOString()
     .replace(/\.\d{3}Z$/, 'Z');
@@ -919,13 +870,7 @@ function generateParameterVariations(
     case 'series.seasons':
       // Only an active season includes series details. Historical seasons
       // have different schedule and registration fields.
-      return [
-        { include_series: true },
-        {
-          season_year: currentQuarter === 1 ? currentYear - 1 : currentYear,
-          season_quarter: currentQuarter === 1 ? 4 : currentQuarter - 1,
-        },
-      ];
+      return [{ include_series: true }, previousQuarter(context.currentSeason)];
     case 'lookup.get':
       // The API catalogue lists these lookup groups in the endpoint note.
       return [
@@ -935,7 +880,7 @@ function generateParameterVariations(
     case 'results.season_results': {
       const active =
         context.requestedSeasonId ??
-        context.activeSeries.find((s) => !s.team)?.seasonId ??
+        context.officialSeries.find((s) => !s.team)?.seasonId ??
         seasonId;
       if (active === undefined) return [];
       return [
@@ -1020,11 +965,7 @@ function generateParameterVariations(
       }
       break;
     case 'results.search_series':
-      variations.push({
-        season_year: currentYear,
-        season_quarter: currentQuarter,
-        cust_id: custId,
-      });
+      variations.push({ ...context.currentSeason, cust_id: custId });
       variations.push({ start_range_begin: sevenDaysAgo, cust_id: custId, official_only: true });
       break;
     case 'series.season_schedule': {
@@ -1164,16 +1105,7 @@ async function scrapeApiSamples() {
         );
       }
       if (
-        [
-          'series.season_schedule',
-          'stats.member_division',
-          'stats.season_driver_standings',
-          'stats.season_supersession_standings',
-          'stats.season_team_standings',
-          'stats.season_tt_standings',
-          'stats.season_tt_results',
-          'stats.season_qualify_results',
-        ].includes(endpoint.fullName) &&
+        ['series.season_schedule', 'stats.member_division'].includes(endpoint.fullName) &&
         scrapeContext.requestedSeasonId === undefined &&
         scrapeContext.seasonIds.length === 0
       ) {
@@ -1181,23 +1113,6 @@ async function scrapeApiSamples() {
           '   ⚠️  Missing season IDs. Set IRACING_SEASON_ID or check the season/series responses.',
         );
       }
-      if (
-        [
-          'stats.season_driver_standings',
-          'stats.season_supersession_standings',
-          'stats.season_team_standings',
-          'stats.season_tt_standings',
-          'stats.season_tt_results',
-          'stats.season_qualify_results',
-        ].includes(endpoint.fullName) &&
-        scrapeContext.requestedCarClassId === undefined &&
-        scrapeContext.carClassIds.length === 0
-      ) {
-        console.log(
-          '   ⚠️  Missing car class IDs. Set IRACING_CAR_CLASS_ID or check the series.seasons response.',
-        );
-      }
-
       if (endpoint.fullName === 'results.lap_data') {
         await seedLapParticipants(client, scrapeContext);
       }
@@ -1237,7 +1152,9 @@ async function scrapeApiSamples() {
               ? scrapeContext.recentRaces
               : undefined;
           const response = seeded ?? (await fetchWithRetry(client, endpoint.url, params));
-          if (seeded === undefined) collectContextFromValue(response, scrapeContext);
+          if (seeded === undefined && endpoint.section !== 'league') {
+            collectContextFromValue(response, scrapeContext);
+          }
           const result = writeSample(sampleFile, endpoint.fullName, response);
           const action = result === 'retained' ? 'Kept populated example for' : 'Saved';
           console.log(`   ✅ ${action} variant ${varIndex + 1} (${path.basename(sampleFile)})`);

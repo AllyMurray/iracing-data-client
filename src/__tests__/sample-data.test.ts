@@ -812,6 +812,76 @@ describe('API sample sanitisation', () => {
     }
   }, 15000);
 
+  it('keeps official season and class overrides out of every league request', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
+    const args = [
+      'docs/api/index.json',
+      dir,
+      '--force',
+      '--only',
+      'stats.season_team_standings,league.season_sessions,league.season_standings,league.get_points_systems',
+    ];
+    const ids = { IRACING_SEASON_ID: '5001', IRACING_CAR_CLASS_ID: '123' };
+    try {
+      const log = run('scrape-api-samples', args, 0, ids);
+      expect(log).toContain('Seeded from league.seasons');
+      expect(log).not.toMatch(/Variant \d+ failed/);
+      for (const file of readdirSync(dir).filter((f) =>
+        /^league\.(season_standings|get_points_systems)/.test(f),
+      )) {
+        const params = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+        expect(params).toMatchObject({ league_id: '7058', season_id: '7002' });
+        expect(params).not.toHaveProperty('car_class_id');
+      }
+      run('scrape-api-samples', args, 1, { ...ids, NO_LEAGUE_SEASONS: '1' });
+      const summary = JSON.parse(readFileSync(join(dir, '_scrape_summary.json'), 'utf8'));
+      expect(summary.failed.map((f: { endpoint: string }) => f.endpoint).sort()).toEqual([
+        'league.season_sessions',
+        'league.season_standings',
+      ]);
+      expect(summary.success).toContain('stats.season_team_standings');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('checks team and supersession eligibility on fallback without guessing unmatched pairs', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
+    const team = 'stats.season_team_standings';
+    const supersession = 'stats.season_supersession_standings';
+    const driver = 'stats.season_driver_standings';
+    const args = [
+      'docs/api/index.json',
+      dir,
+      '--force',
+      '--only',
+      [driver, team, supersession].join(','),
+    ];
+    const read = (file: string) => JSON.parse(readFileSync(join(dir, file + '.json'), 'utf8'));
+    try {
+      run('scrape-api-samples', args, 0, { SEASON_VARIANTS: 'previous' });
+      expect(read(driver)).toEqual({ season_id: '5003', car_class_id: '345' });
+      expect(read(supersession)).toEqual({ season_id: '5002', car_class_id: '234' });
+      const saved = read(team);
+      const overrides: Record<string, string>[] = [
+        {},
+        { IRACING_SEASON_ID: '5003' },
+        { IRACING_CAR_CLASS_ID: '345' },
+      ];
+      for (const override of overrides) {
+        run('scrape-api-samples', args, 1, { SEASON_VARIANTS: 'solo', ...override });
+        expect(read('_scrape_summary').failed).toEqual([
+          { endpoint: supersession, error: 'No eligible season and car class pair' },
+          { endpoint: team, error: 'No eligible season and car class pair' },
+        ]);
+        expect(read(team)).toEqual(saved);
+        expect(read(supersession).season_id).toBe('5002');
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('uses active series and league seasons, including the first quarter rollover', () => {
     const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
     const endpoints = [

@@ -22,6 +22,8 @@ globalThis.fetch = async (input) => {
         })),
       );
     case '/data/league/seasons':
+      if (searchParams.get('league_id') !== '7058') break;
+      if (process.env.NO_LEAGUE_SEASONS) return Response.json({ seasons: [] });
       return Response.json({
         seasons: [
           { season_id: 7001, active: false },
@@ -31,6 +33,9 @@ globalThis.fetch = async (input) => {
     case '/data/league/season_sessions':
       if (searchParams.get('season_id') !== '7002') break;
       return Response.json({ sessions: [{ winner: { id: 812345, name: 'Hidden Name' } }] });
+    case '/data/league/season_standings':
+    case '/data/league/get_points_systems':
+      return Response.json(Object.fromEntries(searchParams));
     case '/data/member/profile':
       if (searchParams.has('cust_id')) break;
       return Response.json({ success: true });
@@ -73,12 +78,9 @@ globalThis.fetch = async (input) => {
       return Response.json({ races: [{ subsession_id: 23456789 }] });
     case '/data/season/list':
     case '/data/series/seasons':
-      if (process.env.SEASON_VARIANTS) {
+      if (process.env.SEASON_VARIANTS || pathname === '/data/series/seasons') {
         if (pathname === '/data/season/list')
           return Response.json(Object.fromEntries(searchParams));
-        if (searchParams.has('season_year') || searchParams.has('include_series')) {
-          return Response.json(Object.fromEntries(searchParams));
-        }
         const season = (season_id, carClass, count, extra) => ({
           season_id,
           car_class_ids: [carClass],
@@ -87,6 +89,28 @@ globalThis.fetch = async (input) => {
           reg_user_count: count,
           ...extra,
         });
+        if (process.env.SEASON_VARIANTS === 'solo' || process.env.SEASON_VARIANTS === 'previous') {
+          if (searchParams.has('season_year')) {
+            if (
+              searchParams.get('season_year') !== '2029' ||
+              searchParams.get('season_quarter') !== '4'
+            )
+              break;
+            if (process.env.SEASON_VARIANTS === 'solo') return Response.json([]);
+            return Response.json([
+              season(5001, 123, 0, { active: false, max_team_drivers: 8 }),
+              season(5002, 234, 0, { active: false, has_supersessions: true }),
+              season(6000, 456, 200, { active: false }),
+            ]);
+          }
+          return Response.json([
+            season(5003, 345, 18),
+            season(5004, 456, 200, { official: false, has_supersessions: true }),
+          ]);
+        }
+        if (searchParams.has('season_year') || searchParams.has('include_series')) {
+          return Response.json(Object.fromEntries(searchParams));
+        }
         return Response.json([
           season(5001, 123, 10, { max_team_drivers: 8 }),
           season(5002, 234, 0, { has_supersessions: true }),
