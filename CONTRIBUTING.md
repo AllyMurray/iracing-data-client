@@ -29,11 +29,9 @@ its CLI is `tsc6`. Packed consumer fixtures compile with both versions. Standard
 Vite remains for the installed-package browser compatibility checks. Size Limit
 has a local patch to resolve plugins from the declaring manifest under isolated
 installs; commit that patch with its lockfile entry until upstream adopts the fix.
-The tsdown override selects `rolldown-plugin-dts` 0.30.0. Its native generator
-requires the TypeScript 7.1 API; the reviewed TS7.0 compiler is CLI-only and
-installed under an alias. Use the TS6 `tsc` declaration generator until a reviewed
-compiler upgrade can supply the new API. Installed-package tests compile the
-resulting declarations with both TS6 and TS7.
+The tsdown override in [package.json](package.json) pins `rolldown-plugin-dts`.
+The release build uses the TS6 `tsc` declaration generator. Installed-package
+tests compile the resulting declarations with both TS6 and TS7.
 
 Dependency installation settings live in each project's `bunfig.toml`. Both
 projects wait 24 hours before accepting third-party releases, including transitive
@@ -67,7 +65,9 @@ a local registry, without contacting the iRacing API.
 
 ### Encrypting with dotenvx (recommended)
 
-We use [dotenvx](https://dotenvx.com) to encrypt `.env` files so secrets never exist as plaintext on disk:
+Use [dotenvx](https://dotenvx.com) to encrypt your local `.env` file. The
+[release and keepalive workflows](#integration-credentials) read their
+credentials from GitHub Actions settings.
 
 ```bash
 # Encrypt your .env file
@@ -100,7 +100,7 @@ iracing-env bun run sdk:test
 
 ### Rotating keys
 
-If your private key is compromised, rotate it and update your keychain and GitHub secrets:
+To rotate your local dotenvx key, re-encrypt the file and update your keychain.
 
 ```bash
 # Generate a new key pair and re-encrypt all values
@@ -111,15 +111,16 @@ security delete-generic-password -a "iracing-data-client" -s "DOTENV_PRIVATE_KEY
 security add-generic-password -a "iracing-data-client" -s "DOTENV_PRIVATE_KEY" -w "$(grep '^DOTENV_PRIVATE_KEY=' .env.keys | cut -d'=' -f2)"
 ```
 
-After rotating, update the `DOTENV_PRIVATE_KEY` and `DOTENV_ENV_FILE` GitHub repository secrets to match.
+Rotating the local key leaves GitHub Actions unchanged. If the account or
+OAuth credentials change, update the corresponding [repository settings](#integration-credentials).
 
 ## Scripts
 
-- `bun run build` - Check toolchain consistency and build ESM/CommonJS plus TS7 declarations with `tsdown`
+- `bun run build` - Check toolchain consistency and build ESM/CommonJS and TypeScript declarations with `tsdown`
 - `bun run dev` - Rebuild the library in watch mode with `tsdown --watch`
 - `bun run test` - Run offline unit tests with `bun:test`; append `--watch` for watch mode
-- `bun run check` - Check formatting, lint, and types with native `bun fmt` and `bun lint`
-- `bun run lint` - Run the same static checks without the formatting check
+- `bun run check` - Check formatting, lint, types and sample sanitisation
+- `bun run lint` - Run Oxlint with type-aware rules and type checking
 - `bun run format:check` - Read-only formatting check using the same scope as `format`
 - `bun run format` - Format source, generator scripts, package checks, and tsdown config with `bun fmt`
 - `bun run check:toolchain` - Check the Bun pins and TS7/TS6 compiler setup
@@ -176,10 +177,10 @@ packages or running hooks. Reproduce it with
 The separate `dependency security` workflow runs full `bun audit` checks for
 both projects on main pushes, daily at 07:17 UTC, and on manual dispatch. It
 includes development and transitive dependencies. Release and docs deployment
-call this workflow and require both audits to pass before starting. Recovery
-also audits the restored candidate, and normal release preparation audits the
-versioned lockfile before publishing. Keep these full audits out of required
-PR checks; the PR regression checks allow incremental security fixes to land.
+call this workflow and require both audits to pass before starting. Preparation
+and publication also audit the versioned library lockfile. Recovery audits
+both restored lockfiles. Keep full audits out of required PR checks so
+incremental fixes can merge while other findings remain.
 Narrowly scoped overrides should explain the affected parent and patched version.
 
 A scoped override currently removes a documentation audit finding:
@@ -397,154 +398,100 @@ fields to `scripts/sample-data.ts` and cover them in the sample tests.
 
 ## CI / GitHub Actions
 
-Main history is protected against deletion and force-pushes. The required-check
-ruleset requires `validate (22.x)`, `validate (24.x)`, and `docs` from GitHub Actions,
-with the branch up to date and no bypass actors. Both rulesets are active.
-The candidate-CI release flow below supplies checks for version commits before
-they are pushed to main. The path-filtered
-Renovate config check is not required on unrelated PRs.
+Keep the branch up to date with `main` and wait for the required
+[CI checks](.github/workflows/ci.yml) on every PR, including release PRs.
+GitHub requires `validate (22.x)`, `validate (24.x)` and `docs`. It also
+protects `main` from deletion and force pushes.
 
 ### Releases
 
-Changesets v3 runs on the Node 24 development/release runtime. Consumer support
-remains Node `>=22.0.0`; CI tests Node 22 and 24. Add a Changeset with
-`bunx changeset` for consumer-facing code changes. Runtime dependency
-updates automatically receive a patch Changeset during release preparation.
-Add a manual minor or major Changeset when the SDK change needs a larger bump;
-an upstream major version alone does not determine the SDK's version. Tooling,
-CI, and contributor-documentation changes do not need a publishing Changeset.
-The workflow skips publication when there are no releasing Changesets after
-runtime comparison, including when only empty Changesets remain.
+Add a Changeset with `bunx changeset` for consumer-facing changes. Describe
+what changes for callers and any migration steps. Tooling, CI and
+contributor documentation alone need no publishing Changeset. Leave the
+version, changelog and release tag to the [release workflow](.github/workflows/release.yml).
 
-`scripts/prepare-runtime-release.mjs`, adapted from comic-vine, compares root
-runtime/optional dependencies, peer requirements, and the locked runtime graph
-with the latest reachable `iracing-data-client@*` release tag. It uses
-a shared lockfile graph reader that supports Bun and historical pnpm locks,
-without installing historical packages. Transitive runtime lockfile updates are
-included; development tooling, package-manager, docs, and Actions changes alone
-do not publish the SDK. Missing release history or an incomplete graph fails
-the workflow. All runtime changes since the tag are covered, including updates
-merged while audits prevented publishing.
+During preparation, [the runtime comparison](scripts/prepare-runtime-release.mjs)
+checks the manifest and locked dependency graph against the latest reachable
+`iracing-data-client@*` tag. It covers runtime, optional, peer and transitive
+runtime changes, including lockfile-only updates. It reads Bun and historical
+pnpm lockfiles and fails if release history or graph data is incomplete.
+When needed, it creates `.changeset/auto-runtime-dependencies.md` for a patch.
+Changesets combines it with pending manual entries in one release. Add a
+manual Changeset for a larger bump.
 
-The generated `.changeset/auto-runtime-dependencies.md` is consumed alongside
-manual Changesets in the same version commit. A manual minor or major bump takes
-precedence. This retains the original workflow commit as the recovery base and
-the new release tag becomes the next comparison baseline. Recovery reuses the
-saved candidate without generating a fresh Changeset or changing its archive.
+Follow the [release checklist](RELEASING.md#prepare-and-merge-a-release)
+after the SDK changes merge into `main`.
 
-The `release.yml` workflow runs on `main` and serializes release runs without
-cancelling an active release. After both full dependency audits pass, it:
+1. **Prepare the version.** After both dependency audits pass, the `release`
+   workflow checks for pending version changes. If there are any, it updates
+   the version, changelog and lockfile, builds the package and tests the
+   packed archive. The live iRacing integration tests must also pass.
+2. **Open the release PR.** The workflow pushes a
+   `release/changesets-<base-sha>` branch. Use **Open the release pull request**
+   in the job summary. Repository settings require a maintainer to open the PR.
+   Check the version and changelog and confirm the PR consumes every pending
+   Changeset. If more Changesets land on `main`, use the latest preparation
+   run's branch to include them in one release. Merge after CI passes.
+   Squash merges are supported. Preparation leaves npm and remote tags untouched.
+3. **Verify publication.** The next run builds and tests the version on the
+   merged commit. It saves the `release-candidate` recovery artifact and waits
+   for all three checks from the `main` push on that exact commit. It then
+   pushes the `iracing-data-client@<version>` tag, publishes the tested tarball
+   to npm with provenance using OIDC and creates the GitHub release.
 
-1. Prepares an automatic runtime dependency Changeset when needed, runs the
-   locally installed Changesets CLI, refreshes the Bun lockfile, and
-   creates a local version commit and `iracing-data-client@<version>` tag.
-2. Builds the versioned package, checks service return types, runs unit tests,
-   packs with `bun pm pack`, tests that exact tarball in an isolated consumer, and
-   runs the credential-dependent live API integration tests.
-3. Saves a `release-candidate` Actions artifact **before publishing**. It contains
-   only the tarball, an incremental Git bundle containing the release commit/tag,
-   and metadata with the tarball's SHA-512 integrity, source run, and base commit.
-   The encrypted environment file and credentials are not included.
-4. Pushes `release-candidate/<version>` and explicitly dispatches `ci.yml` on that
-   branch. It waits for a new successful run on the exact version commit, including
-   Node 22, Node 24, and docs. This is necessary because a branch pushed using
-   `GITHUB_TOKEN` does not itself trigger another push workflow. Release permissions
-   include `actions: write` for this dispatch. A failed or incomplete run stops
-   publication; use recovery after fixing a transient failure.
-   GitHub does not count `workflow_dispatch` job checks toward branch rulesets,
-   so a final CI job reports matching commit statuses using `statuses: write`.
-   It reports success only for a single completed successful job with the expected
-   name and exact commit SHA; missing, skipped, or failed jobs report failure.
-   Ordinary PR and push runs continue to use their native job checks.
-5. Checks npm and GitHub for the version/release. Only HTTP 404 means missing;
-   authentication, network, and server failures stop the run. An existing npm
-   version must have exactly the saved tarball's integrity to be reused.
-6. Publishes the explicit tarball with `npm publish --provenance --access public`
-   using the existing GitHub OIDC trusted publisher, then pushes the version
-   commit and its tag atomically. Finally it creates a GitHub release using the
-   verified existing tag, or skips an existing completed release. It removes the
-   temporary candidate branch only if it still points to the saved commit.
-
-npm performs publication to retain the existing trusted publishing behavior. The workflow keeps its existing filename and `id-token:
-write` permission, and removes an inherited `NODE_AUTH_TOKEN` from the publish
-process. It never adds a registry token. Both normal and recovery runs must pass
-the live API gate before publication/finalization. Restored `.env` files are
-removed even when a test fails.
+To exercise preparation and recovery locally, run
+`bun run build && bun run test:release` on Node.js 24. The tests use temporary
+Git repositories, real Changesets and tarballs, and simulated registry and
+GitHub writes. They leave this checkout's version and tags unchanged.
 
 ### Documentation deployment
 
-After the release job succeeds, it calls the reusable `Deploy Documentation`
-workflow. Every package release deploys docs from the exact version commit.
-Docs-only changes under `docs-site/` or changes to the docs deployment workflow
-also deploy without a package bump. Other development-only changes deploy
-neither a package nor docs. Manual release runs refresh docs after success.
-Failed audits, builds, tests, or publication block that run's automatic deployment.
+After a successful release job, [Deploy Documentation](.github/workflows/deploy-docs.yml)
+audits both projects at the selected commit before deploying to Pages.
+Preparation and publication use the triggering commit on `main`. A change
+to `docs-site/` or the deployment workflow also triggers deployment without
+a package bump. Manual release runs refresh the docs, and recovery selects
+the latest `main` to avoid rolling Pages back.
 
-The docs workflow audits both projects at its selected commit before building
-and deploying. It is called directly because writes using `GITHUB_TOKEN` do not
-trigger downstream release events. To retry only Pages, manually run
-`Deploy Documentation` on main. Successful recovery deploys the current main
-commit, which may be newer than the restored release, to avoid rolling docs back.
+To retry only the docs deployment, run **Deploy Documentation** on `main`.
 
 ### Recovering an interrupted release
 
-If a run fails **before** uploading `release-candidate`, it has not published
-anything. Fix the cause and run the release workflow on `main` again. If the
-artifact exists, use **Actions → release → Run workflow**, select `main`, and
-set `recovery_run_id` to the original run's numeric ID (from its URL). Use this
-explicit recovery input instead of GitHub's ordinary “Re-run jobs” button after
-publication may have started. A rerun cannot overwrite the original artifact.
-Recovery does not require pending Changesets.
+Use **Actions → release → Run workflow** on `main`. Check the original run
+and follow the [recovery guide](RELEASING.md#recover-an-interrupted-publication)
+before choosing inputs.
 
-Recovery verifies that the artifact belongs to this repository's completed
-`release.yml` run on `main`, restores its exact commit/tag, verifies the tarball
-integrity and package metadata, and reruns the test gates, full dependency audits,
-and candidate CI. It publishes the saved archive only if npm still lacks that
-version. If npm already
-has the matching archive, it finishes the Git push and/or GitHub release without publishing
-again. If the Git commit/tag were already pushed and only the GitHub release is
-missing, recovery works even after later commits have reached `main`.
+| Where the run stopped | Action |
+| --- | --- |
+| Preparation failed before the release PR was merged | Fix the cause and run preparation with both inputs unset. |
+| The version was merged, publication has not started and no recovery artifact was saved | Confirm `main` contains the intended version and no pending Changesets, then enable `publish_existing`. |
+| The publishing run saved a `release-candidate` artifact | Wait for the run to finish, then set `recovery_run_id` to that original publishing run's numeric ID. Leave `publish_existing` off. |
 
-If `main` advanced **before the release commit/tag were pushed**, recovery stops
-for manual reconciliation; it never force-pushes or silently assigns a different
-archive to an existing version. Download the original artifact, fetch its bundle
-into a clean checkout, inspect the saved commit and current `main`, and merge the
-saved release commit into `main` while preserving that commit and its tag. Resolve
-conflicts deliberately, retain later work/Changesets, and push the merge and saved
-tag atomically. Then dispatch recovery with the original run ID. Do not cherry-pick
-the release into a different commit and move its tag, or republish/bump past a
-partial release without reconciling the recorded version first.
+For a partial publication, always use the saved artifact. GitHub retains
+`package.tgz`, `release.bundle` and `release.json` together for 90 days.
+Recovery verifies the original merged commit, tag and archive integrity,
+reruns audits and tests, and checks CI on the same commit. Later commits
+on `main` are fine as long as that release commit remains in its history.
+If npm already has the identical archive, recovery can complete the GitHub
+release without another upload. An expired artifact, conflicting tag,
+integrity mismatch or artifact from the old workflow needs manual review.
 
-A failed candidate CI run retains its temporary branch and artifact for diagnosis.
-If the failure requires code changes, first verify that npm never accepted the
-version and no release tag/main version commit was pushed. Then deliberately
-remove the abandoned candidate branch and start a new release from the corrected
-`main`. If publication may have succeeded, use recovery or manual reconciliation
-instead of discarding that candidate.
+### Integration credentials
 
-Artifacts are retained for 90 days. Keep the original candidate when investigating
-an interrupted release. If it has expired, a tag conflicts, or npm's integrity
-differs, stop and inspect the published package and Git history manually; the
-workflow deliberately refuses to guess a replacement. Runs made by the previous
-workflow have no recovery artifact and also require manual inspection.
+The [release integration tests](scripts/run-integration-tests.mjs) and the
+credential keepalive workflow use the same GitHub Actions configuration.
 
-Run `bun run build && bun run test:release` to validate preparation and recovery
-without publishing. This uses real Changesets, tarballs, tags, bundles, and local
-bare Git remotes, and substitutes npm/GitHub writes. CI runs it on Node 24. The
-suite covers automatic runtime and transitive changes, development-only no-ops,
-manual bump precedence, no-change releases, publication/push/release failures,
-matching and conflicting existing versions, later commits, lookup outages,
-candidate CI failures, and candidate branch cleanup. It does not use live
-credentials or alter this checkout's version/tags.
+| Repository setting | Value |
+| --- | --- |
+| Variable `IRACING_USERNAME` | Account email |
+| Secret `IRACING_PASSWORD` | Account password |
+| Secret `IRACING_KEEPALIVE_CLIENTS` | JSON array of OAuth client pairs, as shown below |
 
-In CI, the encrypted `.env` file is restored from a GitHub secret and decrypted by dotenvx at runtime. This means adding or changing env vars only requires updating a single secret — the workflow YAML never needs to change.
-
-Two repository secrets are required:
-
-- **`DOTENV_PRIVATE_KEY`** — the decryption key (retrieve from your keychain)
-- **`DOTENV_ENV_FILE`** — the full content of your encrypted `.env` file
-
-To update `DOTENV_ENV_FILE`, copy the content of your local `.env` and paste it as the secret value in GitHub Settings > Secrets > Actions.
+The release tests use the first enabled pair. To verify the GitHub credentials
+without publishing, run **iRacing Credential Keepalive** manually with
+`integration_tests` enabled. Local `bun run test:integration` loads dotenvx
+and accepts individual `IRACING_CLIENT_ID` and `IRACING_CLIENT_SECRET` values.
+Keep the local `.env` file and its decryption key out of GitHub Actions.
 
 ### Credential keepalive
 
@@ -552,7 +499,9 @@ The weekly [iRacing Credential Keepalive](.github/workflows/iracing-credential-k
 workflow exercises the configured clients and [checks the API catalogue](#checking-the-api-catalogue).
 Run `bun run credentials:keepalive` locally for just the credential checks.
 
-Add shared account credentials and keepalive client pairs to the encrypted `.env` file:
+For local keepalive runs, put the account credentials and client pairs in
+your encrypted `.env` file. In GitHub Actions, enter the JSON array alone
+as the `IRACING_KEEPALIVE_CLIENTS` secret, omitting the shell quotes.
 
 ```bash
 IRACING_USERNAME=your-email@example.com
@@ -560,7 +509,9 @@ IRACING_PASSWORD=your-password
 IRACING_KEEPALIVE_CLIENTS='[{"name":"project-a","clientId":"client-id-a","clientSecret":"client-secret-a","enabled":true},{"name":"project-b","clientId":"client-id-b","clientSecret":"client-secret-b","enabled":false}]'
 ```
 
-Each enabled pair requests an OAuth token and makes one authenticated request to `/data/member/info`. Omit `enabled` or set it to `true` to run a pair; set it to `false` to keep a pair configured but skipped.
+Each enabled pair requests an OAuth token and makes one authenticated
+request to `/data/member/info`. Clients are enabled by default. Set
+`enabled` to `false` to skip a pair.
 
 ## Pull Requests
 
