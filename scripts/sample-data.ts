@@ -210,6 +210,10 @@ export function sanitiseSample(endpoint: string, response: unknown): unknown {
       return `Driver ${number}`;
     }
 
+    // A registration can name a team owner who isn't on this driver list.
+    if (endpoint === 'session.reg_drivers_list' && field === 'teamname') {
+      return `Sample Team ${alias('team:' + String(record.team_id))}`;
+    }
     // team.membership omits the owner but includes auto-generated team names.
     if (field === 'teamname' && record.default_team && /^Team /i.test(value)) {
       return `Team Driver ${alias('team:' + String(record.team_id))}`;

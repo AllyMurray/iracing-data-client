@@ -309,9 +309,17 @@ git diff --stat -- samples src
 
 Omit `--only` for a full refresh. `bun run samples:scrape-missing` collects only
 endpoints with no saved variant. The scraper gets request IDs from live
-responses in memory. A targeted lap-data refresh can fetch `results.get` even
-when its fixture already exists. Set `IRACING_SUBSESSION_ID` or `IRACING_TEAM_ID`
-to restrict lap requests to a specific session or team. If participant lookup
+responses in memory.
+
+For `session.reg_drivers_list`, the scraper tries up to two active spectator
+sessions because a session can have an empty driver list. Set
+`IRACING_SUBSESSION_ID` to sample a specific active session. Variants 3, 4 and 5
+preserve real examples with missing flair data, team registrations and an empty
+list. Refresh those separately when you find sessions with the same characteristics.
+
+A targeted lap-data refresh can fetch `results.get` even when its fixture
+already exists. Set `IRACING_SUBSESSION_ID` or `IRACING_TEAM_ID` to restrict
+lap requests to a specific session or team. If participant lookup
 fails, an explicit team ID requests the team's laps for the main event.
 Set `IRACING_SEASON_ID` and `IRACING_CAR_CLASS_ID` to request a specific standings
 pair. With just one ID set, the scraper looks for a matching pair in live data.
@@ -324,11 +332,12 @@ requires explicit, affirmative, revocable consent to publish a member's display
 name or customer identifier. The scraper and the standings probe use synthetic
 names and IDs within each fixture, including member-map keys and repeated
 references in owner and winner fields. Session titles, session descriptions,
-about text and messages can name people absent from a response, so the scraper
-replaces non-empty values with examples. It also replaces signed links, lap
-download paths and URLs containing customer IDs. Race statistics, settings,
-car and track data, and ordinary links retain their original values. These
-rules apply only when saving fixtures. The SDK returns the API's values.
+registration team names, about text and messages can name people absent from
+a response, so the scraper replaces non-empty values with examples. It also
+replaces signed links, lap download paths and URLs containing customer IDs.
+Race statistics, settings, car and track data, and ordinary links retain their
+original values. These rules apply only when saving fixtures. The SDK returns
+the API's values.
 
 The six driver-stat CSV fixtures keep the source columns and one synthetic row
 instead of storing millions of driver records. If a previously populated list

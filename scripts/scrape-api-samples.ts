@@ -16,7 +16,7 @@
  *   IRACING_PASSWORD - iRacing account password
  *
  * Optional overrides (helpful for strict full-coverage scraping):
- *   IRACING_SUBSESSION_ID - Known subsession ID for results.* endpoints
+ *   IRACING_SUBSESSION_ID - Known subsession ID for results.* or session.reg_drivers_list
  *   IRACING_TEAM_ID - Known team ID for team.get and results.lap_data
  *   IRACING_SEASON_ID - Known season ID for season/stat endpoints
  *   IRACING_CAR_CLASS_ID - Known car class ID for standings endpoints
@@ -290,6 +290,7 @@ type ScrapeContext = {
   seasonIds: number[];
   raceWeekNums: number[];
   subsessionIds: number[];
+  spectatorSubsessionIds: number[];
   simsessionNumbers: number[];
   carClassIds: number[];
   teamIds: number[];
@@ -487,6 +488,17 @@ async function bootstrapContext(
     try {
       const response = await client.fetchEndpoint(`/data/${name.replace('.', '/')}`, params);
       collectContextFromValue(response, context);
+      if (name === 'season.spectator_subsessionids' && Array.isArray(response?.subsession_ids)) {
+        for (const id of response.subsession_ids) addUnique(context.spectatorSubsessionIds, id);
+      }
+      if (
+        name === 'season.spectator_subsessionids_detail' &&
+        Array.isArray(response?.subsessions)
+      ) {
+        for (const session of response.subsessions) {
+          addUnique(context.spectatorSubsessionIds, session?.subsession_id);
+        }
+      }
       if (
         name === 'stats.member_recent_races' &&
         Array.isArray(response?.races) &&
@@ -504,8 +516,10 @@ async function bootstrapContext(
   if (needs('subsession_id') && context.requestedSubsessionId === undefined) {
     await seed('season.spectator_subsessionids');
     await seed('season.spectator_subsessionids_detail');
-    // Prefer completed races that the authenticated member can access.
-    await seed('stats.member_recent_races');
+    // Results use completed races. Driver registrations need active sessions.
+    if (endpoints.some((ep) => ep.section === 'results' && ep.params.subsession_id)) {
+      await seed('stats.member_recent_races');
+    }
   }
   if (needs('team_id') && context.requestedTeamId === undefined) await seed('team.membership');
   if (needs('season_id') || needs('car_class_id')) {
@@ -783,6 +797,7 @@ function createContext(): ScrapeContext {
     seasonIds: [],
     raceWeekNums: [],
     subsessionIds: [],
+    spectatorSubsessionIds: [],
     simsessionNumbers: [0],
     carClassIds: [],
     teamIds: [],
@@ -959,6 +974,17 @@ function generateParameterVariations(
     .replace(/\.\d{3}Z$/, 'Z');
 
   switch (endpoint.fullName) {
+    case 'session.reg_drivers_list': {
+      // A live session can be empty. Try two and reserve variants 3–5 for
+      // captured examples of missing flair, team registrations and an empty list.
+      const ids =
+        context.requestedSubsessionId !== undefined
+          ? [context.requestedSubsessionId]
+          : context.spectatorSubsessionIds.filter((id) => id > 0).slice(0, 2);
+      variations.length = 0;
+      for (const subsession_id of ids) variations.push({ subsession_id });
+      break;
+    }
     case 'member.get': {
       const another = context.custIds.find((id) => id > 0 && id !== custId);
       if (custId && another && variations[1]) variations[1].cust_ids = [custId, another];

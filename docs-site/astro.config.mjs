@@ -49,6 +49,7 @@ export default defineConfig({
 								{ label: 'Results', slug: 'api/services/results' },
 								{ label: 'Season', slug: 'api/services/season' },
 								{ label: 'Series', slug: 'api/services/series' },
+								{ label: 'Session', slug: 'api/services/session' },
 								{ label: 'Stats', slug: 'api/services/stats' },
 								{ label: 'Team', slug: 'api/services/team' },
 								{ label: 'Time Attack', slug: 'api/services/time-attack' },

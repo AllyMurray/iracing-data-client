@@ -4,7 +4,7 @@ A TypeScript client for the iRacing Data API with full type safety and automatic
 
 > **ℹ️ Authentication has been migrated to the new iRacing OAuth2 system.** The legacy email/password authentication has been replaced with OAuth2 client credentials. See the [Authentication guide](https://allymurray.github.io/iracing-data-client/getting-started/authentication/) for details.
 
-- 🏎️ Complete coverage of the iRacing Data API (72+ endpoints)
+- 🏎️ 74 iRacing Data API endpoints across 16 services
 - 🔒 OAuth2 authentication with automatic token refresh
 - 📝 Full TypeScript support with generated types
 - 🔄 Automatic camelCase conversion for JavaScript conventions
@@ -73,11 +73,12 @@ Use `rateLimit: { pacer: false, throw: true }` to disable proactive pacing and f
 - **driverStatsByCategory** - Driver statistics by category
 - **hosted** - Hosted session data
 - **league** - League information and standings
-- **lookup** - Countries, drivers, licenses, etc.
+- **lookup** - Current season year and quarter, countries, drivers and licenses
 - **member** - Member profiles, awards, participation
 - **results** - Race results and lap data
 - **season** - Season information and race guides
 - **series** - Series data and statistics
+- **session** - Drivers registered for a subsession
 - **stats** - Member statistics and world records
 - **team** - Team membership data
 - **timeAttack** - Time attack season results

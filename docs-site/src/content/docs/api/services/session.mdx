@@ -1,0 +1,30 @@
+---
+title: Session Service
+description: Find the drivers registered for an iRacing subsession.
+---
+
+The Session service lists registrations for a specific subsession. Use the [Season service](/iracing-data-client/api/services/season/) to find active subsessions.
+
+## `regDriversList(params)`
+
+Pass a `SessionRegDriversListParams` object with a required numeric `subsessionId`. The method returns `Promise<SessionRegDriversListResponse>`.
+
+```typescript
+const { subsessionIds } = await iracing.season.spectatorSubsessionids();
+const [subsessionId] = subsessionIds;
+
+if (subsessionId !== undefined) {
+  const { entries } = await iracing.session.regDriversList({ subsessionId });
+  console.log('Registered drivers', entries.length);
+  console.log('Car classes', [...new Set(entries.map(entry => entry.carClassName))]);
+}
+```
+
+The response includes `subsessionId`, `subscribed`, `success` and an `entries` array. A successful response can have no entries. Each entry includes driver, car, license and eligibility information. Team registrations can also include `teamId` and `teamName`.
+
+The SDK returns the names and customer IDs supplied by iRacing. Review [iRacing’s third-party guidance](https://support.iracing.com/support/solutions/articles/31000179757-third-party-development-please-review-the-iracing-terms) before displaying or publishing member details.
+
+## See Also
+
+- [Hosted Service](/iracing-data-client/api/services/hosted/) for hosted sessions
+- [Results Service](/iracing-data-client/api/services/results/) for completed sessions

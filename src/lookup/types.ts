@@ -8,6 +8,23 @@ const LookupCountries = z.array(
     countryCode: z.string(),
   }),
 );
+const LookupCurrentSeason = z.array(
+  z.object({
+    lookups: z.array(
+      z.object({
+        lookupType: z.string(),
+        lookupValues: z.array(
+          z.object({
+            value: z.string(),
+            description: z.string(),
+            seq: z.number(),
+          }),
+        ),
+      }),
+    ),
+    tag: z.string(),
+  }),
+);
 const LookupDrivers = z.array(
   z.object({
     custId: z.number(),
@@ -65,6 +82,7 @@ const LookupLicenses = z.array(
 // ---- Response Types (inferred from schemas) ----
 
 export type LookupCountriesResponse = z.infer<typeof LookupCountries>;
+export type LookupCurrentSeasonResponse = z.infer<typeof LookupCurrentSeason>;
 export type LookupDriversResponse = z.infer<typeof LookupDrivers>;
 export type LookupFlairsResponse = z.infer<typeof LookupFlairs>;
 export type LookupGetResponse = z.infer<typeof LookupGet>;
@@ -73,6 +91,8 @@ export type LookupLicensesResponse = z.infer<typeof LookupLicenses>;
 // ---- Parameter Validators ----
 
 const lookupCountriesParams = z.object({});
+
+const lookupCurrentSeasonParams = z.object({});
 
 const lookupDriversParams = z.object({
   searchTerm: z.string(), // A cust_id or partial name for which to search. // maps to: search_term
@@ -88,6 +108,7 @@ const lookupLicensesParams = z.object({});
 // ---- Exported Parameter Types ----
 
 export type LookupCountriesParams = z.infer<typeof lookupCountriesParams>;
+export type LookupCurrentSeasonParams = z.infer<typeof lookupCurrentSeasonParams>;
 export type LookupDriversParams = z.infer<typeof lookupDriversParams>;
 export type LookupFlairsParams = z.infer<typeof lookupFlairsParams>;
 export type LookupGetParams = z.infer<typeof lookupGetParams>;
@@ -95,4 +116,11 @@ export type LookupLicensesParams = z.infer<typeof lookupLicensesParams>;
 
 // ---- Exported Schemas ----
 
-export { LookupCountries, LookupDrivers, LookupFlairs, LookupGet, LookupLicenses };
+export {
+  LookupCountries,
+  LookupCurrentSeason,
+  LookupDrivers,
+  LookupFlairs,
+  LookupGet,
+  LookupLicenses,
+};

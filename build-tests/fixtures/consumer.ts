@@ -8,7 +8,10 @@ import {
   type IRacingClientOptions,
   type IRacingClientStores,
   type IRacingRateLimitOptions,
+  type LookupCurrentSeasonResponse,
   type RetryOptions,
+  type SessionRegDriversListParams,
+  type SessionRegDriversListResponse,
 } from 'iracing-data-client';
 
 function accepts<T>(_value: T): void {}
@@ -35,12 +38,20 @@ accepts<Promise<false | { resetTime: Date }>>(acquireWithWindow('example'));
 
 const client = new IRacingDataClient(options);
 accepts<Promise<CarGetResponse>>(client.car.get());
+accepts<Promise<LookupCurrentSeasonResponse>>(client.lookup.currentSeason());
+const session = { subsessionId: 123 } satisfies SessionRegDriversListParams;
+accepts<Promise<SessionRegDriversListResponse>>(client.session.regDriversList(session));
 accepts<Promise<unknown>>(client.member.get({ custIds: [123] }));
 accepts<number>(client.getPendingRequestCount());
 accepts<RetryOptions>(DEFAULT_RETRY_OPTIONS);
 
 declare const cars: CarGetResponse;
 accepts<number>(cars[0].carId);
+declare const season: LookupCurrentSeasonResponse;
+accepts<string>(season[0].lookups[0].lookupValues[0].value);
+declare const roster: SessionRegDriversListResponse;
+accepts<number>(roster.entries[0].custId);
+accepts<string | undefined>(roster.entries[0].teamName);
 declare const event: HttpClientEvent;
 accepts<string>(event.type);
 declare const error: IRacingError;
@@ -51,5 +62,9 @@ accepts<boolean>(error.isRateLimited);
 new IRacingDataClient({});
 // @ts-expect-error Customer IDs must be numbers.
 void client.member.get({ custIds: ['invalid'] });
+// @ts-expect-error The registration list requires a subsession ID.
+void client.session.regDriversList();
+// @ts-expect-error The subsession ID must be a number.
+void client.session.regDriversList({ subsessionId: '123' });
 // @ts-expect-error Generated car IDs must retain their numeric type.
 accepts<string>(cars[0].carId);

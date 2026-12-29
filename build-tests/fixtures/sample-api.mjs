@@ -20,8 +20,33 @@ globalThis.fetch = async (input) => {
     case '/secret-link':
       return new Response('Hidden Name,923456', { headers: { 'content-type': 'text/csv' } });
     case '/data/season/spectator_subsessionids':
+      if (process.env.ACTIVE_SESSIONS) return Response.json({ subsession_ids: [34567891] });
       return new Response('private-error', { status: 403, statusText: 'private-error' });
     case '/data/season/spectator_subsessionids_detail':
+      return Response.json({
+        subsessions: process.env.ACTIVE_SESSIONS
+          ? [34567891, 34567892, 34567893].map((subsession_id) => ({ subsession_id }))
+          : [],
+      });
+    case '/data/session/reg_drivers_list': {
+      const id = Number(searchParams.get('subsession_id'));
+      if (![34567891, 34567892, 34567893, 98765432].includes(id)) break;
+      return Response.json({
+        subsession_id: id,
+        entries:
+          id === 34567891
+            ? []
+            : [
+                {
+                  cust_id: 923456,
+                  display_name: 'Hidden Name',
+                  team_id: -40,
+                  team_name: 'Team Hidden Owner',
+                },
+              ],
+        success: true,
+      });
+    }
     case '/data/team/membership':
       return Response.json([]);
     case '/data/stats/member_recent_races':

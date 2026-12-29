@@ -35,7 +35,9 @@ function run(
     },
   );
   expect(status).toBe(expectedStatus);
-  expect(stdout + stderr).not.toMatch(/812345|923456|Hidden Name|private-error|secret-link/);
+  expect(stdout + stderr).not.toMatch(
+    /812345|923456|Hidden Name|Hidden Owner|private-error|secret-link/,
+  );
   return stdout + stderr;
 }
 
@@ -468,6 +470,46 @@ describe('API sample sanitisation', () => {
       expect(summary.failed).toEqual([
         { endpoint: 'member.get', error: 'No usable request parameters' },
       ]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('samples active registrations separately from completed results and honours an explicit subsession', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
+    const endpoint = 'session.reg_drivers_list';
+    const read = (root: string, suffix = '') =>
+      JSON.parse(readFileSync(join(root, `${endpoint}${suffix}.json`), 'utf8'));
+    try {
+      run(
+        'scrape-api-samples',
+        ['docs/api/index.json', dir, '--missing-only', `--only=${endpoint},results.lap_data`],
+        0,
+        {
+          ACTIVE_SESSIONS: '1',
+        },
+      );
+      expect(read(dir)).toEqual({ success: true, subsession_id: 34567891, entries: [] });
+      expect(read(dir, '_var2')).toEqual({
+        success: true,
+        subsession_id: 34567892,
+        entries: [
+          { cust_id: -1, display_name: 'Driver 1', team_id: -40, team_name: 'Sample Team 2' },
+        ],
+      });
+      // Routine captures must leave the less common response shapes in place.
+      const special = { success: true, subsession_id: 87654321, entries: [] };
+      writeFileSync(join(dir, `${endpoint}_var3.json`), JSON.stringify(special));
+      run('scrape-api-samples', ['docs/api/index.json', dir, '--force', `--only=${endpoint}`], 0, {
+        ACTIVE_SESSIONS: '1',
+      });
+      expect(read(dir, '_var3')).toEqual(special);
+      const target = join(dir, 'override');
+      run('scrape-api-samples', ['docs/api/index.json', target, `--only=${endpoint}`], 0, {
+        IRACING_SUBSESSION_ID: '98765432',
+      });
+      expect(read(target).subsession_id).toBe(98765432);
+      expect(readdirSync(target).filter((file) => file.startsWith(endpoint))).toHaveLength(1);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

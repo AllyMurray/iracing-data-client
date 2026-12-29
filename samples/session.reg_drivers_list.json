@@ -1,0 +1,86 @@
+{
+  "subscribed": true,
+  "subsession_id": 91089918,
+  "entries": [
+    {
+      "cust_id": -1,
+      "display_name": "Driver 1",
+      "car_id": 190,
+      "car_name": "Supercars Ford Mustang Gen 3",
+      "car_class_id": 4076,
+      "car_class_name": "Supercars Gen 3",
+      "helmet": {
+        "pattern": 65,
+        "color1": "071afa",
+        "color2": "eee7e9",
+        "color3": "d31727",
+        "face_type": 4,
+        "helmet_type": 0
+      },
+      "crew_allowed": 3,
+      "crew_password_protected": false,
+      "reg_status": "reg_joined",
+      "trusted_spotter": false,
+      "livery": {
+        "car_id": 190,
+        "pattern": 12,
+        "color1": "0e1392",
+        "color2": "ffd00f",
+        "color3": "efefe9",
+        "number_font": 0,
+        "number_color1": "ffffff",
+        "number_color2": "777777",
+        "number_color3": "000000",
+        "number_slant": 0,
+        "sponsor1": 0,
+        "sponsor2": 0,
+        "car_number": "137",
+        "wheel_color": "dad8d0",
+        "rim_type": 3
+      },
+      "license": {
+        "category_id": 5,
+        "category": "sports_car",
+        "category_name": "Sports Car",
+        "license_level": 20,
+        "safety_rating": 4.4,
+        "cpi": 92.58309,
+        "irating": 3826,
+        "tt_rating": 1350,
+        "mpr_num_races": 0,
+        "color": "0153db",
+        "group_name": "Class A",
+        "group_id": 5,
+        "pro_promotable": false,
+        "seq": 2,
+        "mpr_num_tts": 0
+      },
+      "session_id": 332135776,
+      "subsession_id": 91089918,
+      "event_type": 2,
+      "event_type_name": "Practice",
+      "license_order": 5440,
+      "flair_id": 16,
+      "flair_name": "Australia",
+      "flair_shortname": "AUS",
+      "country_code": "AU",
+      "farm_display_name": "AU-Syd",
+      "elig": {
+        "session_full": false,
+        "can_spot": true,
+        "can_watch": false,
+        "can_drive": false,
+        "trusted_spotter": false,
+        "has_sess_password": false,
+        "has_crew_password": false,
+        "needs_purchase": true,
+        "purchase_skus": [
+          10585,
+          10587
+        ],
+        "registered": false
+      }
+    }
+  ],
+  "success": true
+}
