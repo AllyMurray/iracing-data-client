@@ -105,16 +105,10 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
         const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, depth + 1);
         // Store the merged schema (it will be processed by getZodTypeForValue)
         mergedObject[fieldKey] = { __mergedSchema: mergedNestedSchema };
-
-        // If some objects were null, mark the field as nullable
-        if (hasNulls) {
-          mergedObject[`__nullable_${fieldKey}`] = true;
-        }
-      } else if (hasNulls) {
-        // All nested objects are null
-        mergedObject[fieldKey] = null;
-        mergedObject[`__nullable_${fieldKey}`] = true;
       }
+      // A null also enters this object bucket for scalar fields. Keep the
+      // concrete value collected above, even when it is an empty string or 0.
+      if (hasNulls) mergedObject[`__nullable_${fieldKey}`] = true;
     }
 
     // Store field values for later type inference
@@ -265,7 +259,7 @@ ${objIndent}})`;
         // Collect all field values to detect variations
         for (const value of allValues) {
           for (const [fieldKey, fieldValue] of Object.entries(value as any)) {
-            if (!(fieldKey in mergedObject)) {
+            if (!(fieldKey in mergedObject) || mergedObject[fieldKey] === null) {
               mergedObject[fieldKey] = fieldValue;
             }
             if (!(fieldKey in fieldValues)) {
@@ -504,16 +498,8 @@ ${objIndent}})`;
               .replace(/^const \w+ = z\.array\(/, '')
               .replace(/\);$/, '');
             mergedObject[fieldKey] = { __mergedSchema: objectSchema };
-
-            // If some objects were null, mark the field as nullable
-            if (hasNulls) {
-              mergedObject[`__nullable_${fieldKey}`] = true;
-            }
-          } else if (hasNulls && !mergedObject[fieldKey]) {
-            // All nested objects are null
-            mergedObject[fieldKey] = null;
-            mergedObject[`__nullable_${fieldKey}`] = true;
           }
+          if (hasNulls) mergedObject[`__nullable_${fieldKey}`] = true;
         }
 
         const totalObjects = sample.length;
@@ -590,7 +576,7 @@ ${objIndent}})`;
         // Collect all field values to detect variations
         for (const value of allValues) {
           for (const [fieldKey, fieldValue] of Object.entries(value as any)) {
-            if (!(fieldKey in mergedObject)) {
+            if (!(fieldKey in mergedObject) || mergedObject[fieldKey] === null) {
               mergedObject[fieldKey] = fieldValue;
             }
             if (!(fieldKey in fieldValues)) {

@@ -446,6 +446,26 @@ describe('API sample sanitisation', () => {
     expect(source).not.toMatch(/\b(?:12|13|14|15):/);
   });
 
+  it('uses observed ID types before the all-null numeric fallback in either order', () => {
+    const present = { cust_id: '111', externalId: '', team_id: 0, pace_car_id: null };
+    const missing = { cust_id: null, externalId: null, team_id: null, pace_car_id: null };
+    for (const rows of [
+      [present, missing],
+      [missing, present],
+    ]) {
+      const byId = { 1: rows[0], 2: rows[1] };
+      for (const sample of [rows, { entries: rows }, byId, { entries: byId }]) {
+        const schema = generateZodSchemaFromSample(sample, 'Test');
+        // Top-level ID dictionaries also allow missing fields.
+        const type = (value: string) => (sample === byId ? `z.optional(${value})` : value);
+        expect(schema).toContain(`custId: ${type('z.nullable(z.string())')}`);
+        expect(schema).toContain(`externalId: ${type('z.nullable(z.string())')}`);
+        expect(schema).toContain(`teamId: ${type('z.nullable(z.number())')}`);
+        expect(schema).toContain(`paceCarId: ${type('z.nullable(z.number())')}`);
+      }
+    }
+  });
+
   it('masks the lap driver, group and download path independently of cust_id', () => {
     const lap = {
       name: 'Hidden Name',
