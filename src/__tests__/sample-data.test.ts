@@ -454,7 +454,15 @@ describe('API sample sanitisation', () => {
       [missing, present],
     ]) {
       const byId = { 1: rows[0], 2: rows[1] };
-      for (const sample of [rows, { entries: rows }, byId, { entries: byId }]) {
+      const nested = { 1: { driver: rows[0] }, 2: { driver: rows[1] } };
+      for (const sample of [
+        rows,
+        { entries: rows },
+        byId,
+        { entries: byId },
+        nested,
+        { entries: nested },
+      ]) {
         const schema = generateZodSchemaFromSample(sample, 'Test');
         // Top-level ID dictionaries also allow missing fields.
         const type = (value: string) => (sample === byId ? `z.optional(${value})` : value);
