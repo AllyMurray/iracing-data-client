@@ -2,6 +2,7 @@ import { describe, expect, it, mock } from 'bun:test';
 import { deepStrictEqual, rejects } from 'node:assert/strict';
 import customerHeats from '../../samples/league.cust_league_sessions_var_heats.json';
 import customerSessions from '../../samples/league.cust_league_sessions_var_missing_images.json';
+import customerWeather from '../../samples/league.cust_league_sessions_var_short_weather.json';
 import leagueSessions from '../../samples/league.season_sessions_var_mixed.json';
 import leagueWeather from '../../samples/league.season_sessions_var_weather.json';
 import season from '../../samples/lookup.current_season.json';
@@ -70,6 +71,16 @@ describe('League sessions with default validation', () => {
     const summaries = result.sessions.map((s) => s.weather.weatherSummary);
     expect(summaries.some((s) => s && s.tempHigh === undefined)).toBeTrue();
     expect(summaries.some((s) => s?.precipChanceBeforeSession !== undefined)).toBeTrue();
+  });
+
+  it('accepts a customer session with only the precipitation description and chance', async () => {
+    const { client } = withResponse(customerWeather);
+    const result = await client.league.custLeagueSessions();
+    deepStrictEqual(result, camelCaseSample(customerWeather));
+    expect(result.sessions[0].weather.weatherSummary).toEqual({
+      maxPrecipRateDesc: expect.any(String),
+      precipChance: expect.any(Number),
+    });
   });
 
   it('accepts missing track configurations, absent images and null large logos', async () => {
