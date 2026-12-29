@@ -3,11 +3,12 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { toCamelCase, toPascal, toKebab } from './generate-sdk/utils';
-import { type Root, type Flat, type Endpoint, isEndpoint } from './generate-sdk/types';
+import { type Root, type Flat, catalogueEntries } from './generate-sdk/types';
 import { generateSectionService, generateSectionTest } from './generate-sdk/service-generator';
 import { generateClientBase } from './generate-sdk/client-generator';
 import { generateSectionTypes } from './generate-sdk/section-types-generator';
 import { generateMainDataClient } from './generate-sdk/main-generator';
+import { sampleEndpoint } from './sample-data';
 
 /** ---- CLI args ---- */
 const INPUT = process.argv[2] ?? 'docs/api/index.json';
@@ -23,21 +24,7 @@ function writeGenerated(file: string, content: string) {
 const index: Root = JSON.parse(fs.readFileSync(INPUT, 'utf8'));
 
 function flatten(root: Root): Flat[] {
-  const out: Flat[] = [];
-  for (const [sectionName, section] of Object.entries(root)) {
-    for (const [key, val] of Object.entries(section)) {
-      if (isEndpoint(val)) {
-        out.push(mk(sectionName, key, val));
-      } else if (val && typeof val === 'object') {
-        for (const [k2, v2] of Object.entries(val)) {
-          if (isEndpoint(v2)) out.push(mk(sectionName, `${key}.${k2}`, v2));
-        }
-      }
-    }
-  }
-  return out;
-
-  function mk(section: string, name: string, ep: Endpoint): Flat {
+  return Array.from(catalogueEntries(root), ({ section, name, endpoint }) => {
     const base = `${section}.${name}`;
     const method = toCamelCase(base.replace(/[^\w]/g, '_'));
     const sampleFile = `${SAMPLES_DIR}/${base}.json`;
@@ -46,12 +33,12 @@ function flatten(root: Root): Flat[] {
       section,
       name,
       method,
-      url: ep.link,
-      params: ep.parameters || {},
+      url: endpoint.link,
+      params: endpoint.parameters ?? {},
       samplePath,
       responseType: `${toPascal(base.replace(/[^\w]/g, '_'))}Response`,
     };
-  }
+  });
 }
 
 function resolveSamplePath(baseSamplePath: string): string | undefined {
@@ -68,7 +55,7 @@ function resolveSamplePath(baseSamplePath: string): string | undefined {
 
   const variationFiles = fs
     .readdirSync(baseDir)
-    .filter((file) => file.startsWith(`${baseName}_var`) && file.endsWith('.json'))
+    .filter((file) => file.endsWith('.json') && sampleEndpoint(file) === baseName)
     .sort();
 
   if (variationFiles.length > 0) {

@@ -9,8 +9,8 @@
         "rownum": 1,
         "position": 1,
         "driver": {
-          "cust_id": 534062,
-          "display_name": "Ian Joyner",
+          "cust_id": -1,
+          "display_name": "Driver 1",
           "helmet": {
             "pattern": 1,
             "color1": "0b63d9",
@@ -21,7 +21,7 @@
           }
         },
         "car_number": "8",
-        "driver_nickname": "Ian J",
+        "driver_nickname": "Driver 1",
         "wins": 4,
         "average_start": 7,
         "average_finish": 2,
@@ -35,8 +35,8 @@
         "rownum": 2,
         "position": 1,
         "driver": {
-          "cust_id": 599890,
-          "display_name": "Alex Williams8",
+          "cust_id": -2,
+          "display_name": "Driver 2",
           "helmet": {
             "pattern": 41,
             "color1": "ffffff",
@@ -47,7 +47,7 @@
           }
         },
         "car_number": "69",
-        "driver_nickname": "Alex W",
+        "driver_nickname": "Driver 2",
         "wins": 1,
         "average_start": 5,
         "average_finish": 4,
@@ -61,8 +61,8 @@
         "rownum": 3,
         "position": 1,
         "driver": {
-          "cust_id": 234679,
-          "display_name": "Adam S Robinson",
+          "cust_id": -3,
+          "display_name": "Driver 3",
           "helmet": {
             "pattern": 28,
             "color1": "000000",
@@ -73,7 +73,7 @@
           }
         },
         "car_number": "64",
-        "driver_nickname": "Adam R",
+        "driver_nickname": "Driver 3",
         "wins": 1,
         "average_start": 7,
         "average_finish": 4,
@@ -87,8 +87,8 @@
         "rownum": 4,
         "position": 1,
         "driver": {
-          "cust_id": 68662,
-          "display_name": "Karl McGuirk",
+          "cust_id": -4,
+          "display_name": "Driver 4",
           "helmet": {
             "pattern": 67,
             "color1": "000000",
@@ -99,7 +99,7 @@
           }
         },
         "car_number": "97",
-        "driver_nickname": "Karl McG",
+        "driver_nickname": "Driver 4",
         "wins": 1,
         "average_start": 5,
         "average_finish": 4,
@@ -113,8 +113,8 @@
         "rownum": 5,
         "position": 1,
         "driver": {
-          "cust_id": 94608,
-          "display_name": "Sam Gunstone",
+          "cust_id": -5,
+          "display_name": "Driver 5",
           "helmet": {
             "pattern": 54,
             "color1": "2d2d2d",
@@ -139,8 +139,8 @@
         "rownum": 6,
         "position": 1,
         "driver": {
-          "cust_id": 769198,
-          "display_name": "Matt Williams7",
+          "cust_id": -6,
+          "display_name": "Driver 6",
           "helmet": {
             "pattern": 63,
             "color1": "ffffff",
@@ -151,7 +151,7 @@
           }
         },
         "car_number": "7",
-        "driver_nickname": "Matt W",
+        "driver_nickname": "Driver 6",
         "wins": 0,
         "average_start": 4,
         "average_finish": 5,
@@ -165,8 +165,8 @@
         "rownum": 7,
         "position": 1,
         "driver": {
-          "cust_id": 524991,
-          "display_name": "Richard Harwood",
+          "cust_id": -7,
+          "display_name": "Driver 7",
           "helmet": {
             "pattern": 63,
             "color1": "000000",
@@ -177,7 +177,7 @@
           }
         },
         "car_number": "712",
-        "driver_nickname": "Richard H",
+        "driver_nickname": "Driver 7",
         "wins": 0,
         "average_start": 4,
         "average_finish": 5,
@@ -191,8 +191,8 @@
         "rownum": 8,
         "position": 1,
         "driver": {
-          "cust_id": 606006,
-          "display_name": "Jomi Scott",
+          "cust_id": -8,
+          "display_name": "Driver 8",
           "helmet": {
             "pattern": 22,
             "color1": "000000",
@@ -203,7 +203,7 @@
           }
         },
         "car_number": "272",
-        "driver_nickname": "Jomi S",
+        "driver_nickname": "Driver 8",
         "wins": 0,
         "average_start": 3,
         "average_finish": 6,
@@ -217,8 +217,8 @@
         "rownum": 9,
         "position": 1,
         "driver": {
-          "cust_id": 754213,
-          "display_name": "Harry Pickard2",
+          "cust_id": -9,
+          "display_name": "Driver 9",
           "helmet": {
             "pattern": 3,
             "color1": "0019ff",
@@ -229,7 +229,7 @@
           }
         },
         "car_number": "24",
-        "driver_nickname": "Harry P",
+        "driver_nickname": "Driver 9",
         "wins": 0,
         "average_start": 4,
         "average_finish": 6,
@@ -243,8 +243,8 @@
         "rownum": 10,
         "position": 1,
         "driver": {
-          "cust_id": 534219,
-          "display_name": "Michael Coomber",
+          "cust_id": -10,
+          "display_name": "Driver 10",
           "helmet": {
             "pattern": 22,
             "color1": "ee1302",
@@ -255,7 +255,7 @@
           }
         },
         "car_number": "9",
-        "driver_nickname": "Michael C",
+        "driver_nickname": "Driver 10",
         "wins": 0,
         "average_start": 5,
         "average_finish": 6,
@@ -269,8 +269,8 @@
         "rownum": 11,
         "position": 1,
         "driver": {
-          "cust_id": 546790,
-          "display_name": "Keith Dalton",
+          "cust_id": -11,
+          "display_name": "Driver 11",
           "helmet": {
             "pattern": 14,
             "color1": "fcfcfc",
@@ -281,7 +281,7 @@
           }
         },
         "car_number": "711",
-        "driver_nickname": "Keith D",
+        "driver_nickname": "Driver 11",
         "wins": 0,
         "average_start": 3,
         "average_finish": 7,
@@ -295,8 +295,8 @@
         "rownum": 12,
         "position": 1,
         "driver": {
-          "cust_id": 810929,
-          "display_name": "Ernie Jettson",
+          "cust_id": -12,
+          "display_name": "Driver 12",
           "helmet": {
             "pattern": 22,
             "color1": "57a1ae",
@@ -307,7 +307,7 @@
           }
         },
         "car_number": "96",
-        "driver_nickname": "Ernie J",
+        "driver_nickname": "Driver 12",
         "wins": 0,
         "average_start": 3,
         "average_finish": 8,
@@ -321,8 +321,8 @@
         "rownum": 13,
         "position": 1,
         "driver": {
-          "cust_id": 650184,
-          "display_name": "Michael Harrington3",
+          "cust_id": -13,
+          "display_name": "Driver 13",
           "helmet": {
             "pattern": 26,
             "color1": "000000",
@@ -345,8 +345,8 @@
       }
     ],
     "team_standings": [],
-    "driver_standings_csv_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/short_lived/league-standings/leagueid_7058_driver_standings.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T115114Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=a1a96b7e6b868df304847cee837da833f22da74ccb68783f21c10c44d8705f96",
-    "team_standings_csv_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/short_lived/league-standings/leagueid_7058_team_standings.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T115114Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=7ed544e752d1286304ed98e15c29d389dd04b9d0e4c9ceccbf130a2ecac88435"
+    "driver_standings_csv_url": "https://example.invalid/",
+    "team_standings_csv_url": "https://example.invalid/"
   },
   "league_id": 7058
 }

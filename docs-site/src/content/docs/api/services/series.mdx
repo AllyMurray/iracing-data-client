@@ -94,7 +94,7 @@ Get past seasons for a series.
 
 ### `seasons(params?)`
 
-Get current season details.
+Get active or historical seasons. Supply both `seasonYear` and `seasonQuarter` to request an earlier quarter.
 
 <Tabs>
   <TabItem label="Details">
@@ -105,19 +105,16 @@ Get current season details.
     - `seasonYear?: number` - Filter by year
     - `seasonQuarter?: number` - Filter by quarter (1-4)
 
-    **Description:** Returns current season information, optionally including full series details.
+    Use `includeSeries: true` to request `series` and `seriesAssets` for active seasons.
+    Historical seasons can omit those fields, `crossLicense` and `regUserCount`.
   </TabItem>
   <TabItem label="Example">
     ```typescript
-    const seasons = await iracing.series.seasons({
-      includeSeries: true,
-      seasonYear: 2024,
-      seasonQuarter: 3
-    });
-
-    seasons.forEach(season => {
-      console.log(`${season.seasonName}`);
-    });
+    const seasons = await iracing.series.seasons({ includeSeries: true });
+    for (const season of seasons) {
+      const name = season.series?.seriesName ?? season.seasonName;
+      console.log(name, season.regUserCount ?? 'Registration count unavailable');
+    }
     ```
   </TabItem>
 </Tabs>
@@ -141,12 +138,12 @@ Get a list of seasons.
   </TabItem>
   <TabItem label="Example">
     ```typescript
-    const seasonList = await iracing.series.seasonList({
+    const { seasons } = await iracing.series.seasonList({
       seasonYear: 2024,
       seasonQuarter: 3
     });
 
-    seasonList.forEach(season => {
+    seasons.forEach(season => {
       console.log(`${season.seasonName} (ID: ${season.seasonId})`);
     });
     ```
@@ -170,12 +167,12 @@ Get the race schedule for a season.
   </TabItem>
   <TabItem label="Example">
     ```typescript
-    const schedule = await iracing.series.seasonSchedule({
+    const { schedules } = await iracing.series.seasonSchedule({
       seasonId: 3456
     });
 
-    schedule.forEach(week => {
-      console.log(`Week ${week.raceWeekNum}: ${week.trackName}`);
+    schedules.forEach(week => {
+      console.log(`Week ${week.raceWeekNum + 1} at ${week.track.trackName}`);
     });
     ```
   </TabItem>

@@ -8,7 +8,7 @@
       "award_date": "2026-01-22",
       "award_order": 1,
       "awarded_description": "Completed two consecutive formula car finishes at own iRating or higher.",
-      "cust_id": 926270,
+      "cust_id": -1,
       "description": "Complete 2 consecutive official Formula Car Road races with no loss of iRating.  You must score championship points and complete 50% of the laps the class winner completes, rounded down, for the race to count toward this award.  This award may not be earned while participating in a team event.",
       "group_name": "Consistent Finish Level 1 - Formula Car Road",
       "has_pdf": false,
@@ -30,7 +30,7 @@
       "award_date": "2025-07-20",
       "award_order": 1,
       "awarded_description": "Participated in at least 100 official races.",
-      "cust_id": 926270,
+      "cust_id": -1,
       "description": "Participate in 100 official races.",
       "group_name": "100 Races",
       "has_pdf": false,
@@ -52,7 +52,7 @@
       "award_date": "2025-03-22",
       "award_order": 1,
       "awarded_description": "Award completed.",
-      "cust_id": 926270,
+      "cust_id": -1,
       "description": "Paint your helmet.",
       "group_name": "Head Case",
       "has_pdf": false,
@@ -71,7 +71,7 @@
       "award_date": "2024-12-18",
       "award_order": 6,
       "awarded_description": "Won points for UK and I during 2025 Season 1.",
-      "cust_id": 926270,
+      "cust_id": -1,
       "description": "Win points for your club.",
       "group_name": "Club Contributor",
       "has_pdf": false,
@@ -90,7 +90,7 @@
       "award_date": "2024-12-18",
       "award_order": 1,
       "awarded_description": "Charged up the pack from 28th to finish 9th.  Great finish!",
-      "cust_id": 926270,
+      "cust_id": -1,
       "description": "Advance 60% of the field from where you started in an official Sports Car Road race with at least 10 drivers in your class and no more than 2 incidents.  This award may not be earned while participating in a team event.",
       "group_name": "Great Finish - Sports Car Road",
       "has_pdf": false,
@@ -110,7 +110,7 @@
       "award_date": "2024-12-18",
       "award_order": 14,
       "awarded_description": "Had a clean race driving the McLaren 720S GT3 EVO at Nürburgring Combined.",
-      "cust_id": 926270,
+      "cust_id": -1,
       "description": "Have an official Sports Car Road race with no incidents.  You must score championship points and complete 50% of the laps the class winner completes, rounded down, for the race to count toward this award.  This award may not be earned while participating in a team event.",
       "group_name": "Clean Race - Sports Car Road",
       "has_pdf": false,
@@ -130,13 +130,13 @@
     "most_consecutive_weeks": 33
   },
   "success": true,
-  "image_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/non_expiring/member_profile_image/0?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T113250Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=60&X-Amz-Signature=8d86819303ae602cd04f4b2a957f29347e69557f9c10c54e238bf0f9b14ab4ed",
+  "image_url": "https://example.invalid/",
   "member_info": {
     "ai": false,
     "country": "",
     "country_code": "SCT",
-    "cust_id": 926270,
-    "display_name": "Alistair Murray",
+    "cust_id": -1,
+    "display_name": "Driver 1",
     "flair_id": 237,
     "flair_name": "Scotland",
     "flair_shortname": "SCT",
@@ -148,7 +148,7 @@
       "face_type": 0,
       "helmet_type": 0
     },
-    "last_login": "2026-02-10T20:20:49.588810297Z",
+    "last_login": "2000-01-01T00:00:00Z",
     "licenses": [
       {
         "category_id": 1,
@@ -367,7 +367,7 @@
       }
     }
   ],
-  "cust_id": 926270,
+  "cust_id": -1,
   "is_generic_image": true,
   "follow_counts": {
     "followers": 8,

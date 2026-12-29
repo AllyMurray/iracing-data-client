@@ -6,7 +6,7 @@ import { IRacingClient } from '../client';
 import resultsgetSample from '../../samples/results.get.json';
 import resultseventlogSample from '../../samples/results.event_log.json';
 import resultslapchartdataSample from '../../samples/results.lap_chart_data.json';
-import resultslapdataSample from '../../samples/results.lap_data_var3.json';
+import resultslapdataSample from '../../samples/results.lap_data.json';
 import resultssearchhostedSample from '../../samples/results.search_hosted.json';
 import resultssearchseriesSample from '../../samples/results.search_series.json';
 import resultsseasonresultsSample from '../../samples/results.season_results.json';

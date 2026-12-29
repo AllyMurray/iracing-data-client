@@ -6,6 +6,7 @@ const CarAssets = z.record(
   z.string(),
   z.object({
     carId: z.optional(z.nullable(z.number())),
+    carManualLink: z.optional(z.nullable(z.string())),
     carRules: z.optional(
       z.nullable(
         z.array(
@@ -26,6 +27,7 @@ const CarAssets = z.record(
     groupName: z.optional(z.nullable(z.string())),
     largeImage: z.optional(z.nullable(z.string())),
     logo: z.optional(z.nullable(z.string())),
+    slug: z.optional(z.nullable(z.string())),
     smallImage: z.optional(z.nullable(z.string())),
     sponsorLogo: z.optional(z.nullable(z.string())),
     templatePath: z.optional(z.nullable(z.string())),
@@ -34,6 +36,7 @@ const CarAssets = z.record(
 const CarGet = z.array(
   z.object({
     aiEnabled: z.boolean(),
+    allowEqualizeFuelFill: z.optional(z.boolean()),
     allowNumberColors: z.boolean(),
     allowNumberFont: z.boolean(),
     allowSponsor1: z.boolean(),
@@ -51,8 +54,8 @@ const CarGet = z.array(
     carConfigs: z.array(
       z.object({
         carcfg: z.number(),
-        trackType: z.optional(z.number()),
         trackId: z.optional(z.number()),
+        trackType: z.optional(z.number()),
       }),
     ),
     carDirpath: z.string(),
@@ -80,6 +83,7 @@ const CarGet = z.array(
     maxPowerAdjustPct: z.number(),
     maxWeightPenaltyKg: z.number(),
     minPowerAdjustPct: z.number(),
+    minWeightPenaltyKg: z.optional(z.number()),
     packageId: z.number(),
     patterns: z.number(),
     price: z.number(),
@@ -90,6 +94,7 @@ const CarGet = z.array(
     sku: z.number(),
     smallImage: z.string(),
     sponsorLogo: z.nullable(z.string()),
+    videoLink: z.optional(z.nullable(z.string())),
     carMake: z.optional(z.string()),
     carModel: z.optional(z.string()),
     paintRules: z.optional(
@@ -106,21 +111,22 @@ const CarGet = z.array(
             Sponsor1: z.string(),
             Sponsor2: z.string(),
             RulesExplanation: z.string(),
+            PaintWheelAvailable: z.optional(z.boolean()),
+            WheelColor: z.optional(z.string()),
+            RimTypeAvailable: z.optional(z.boolean()),
+            RimType: z.optional(z.string()),
             AllowNumberFontChanges: z.optional(z.boolean()),
             NumberFont: z.optional(z.string()),
             AllowNumberColorChanges: z.optional(z.boolean()),
             NumberColor1: z.optional(z.string()),
             NumberColor2: z.optional(z.string()),
             NumberColor3: z.optional(z.string()),
-            PaintWheelAvailable: z.optional(z.boolean()),
-            WheelColor: z.optional(z.string()),
-            RimTypeAvailable: z.optional(z.boolean()),
-            RimType: z.optional(z.string()),
           }),
           z.boolean(),
         ]),
       ),
     ),
+    carRulesets: z.optional(z.array(z.string())),
     siteUrl: z.optional(z.string()),
   }),
 );

@@ -1,0 +1,4883 @@
+[
+  {
+    "season_id": 5376,
+    "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+    "active": true,
+    "allowed_season_members": null,
+    "car_class_ids": [
+      71
+    ],
+    "car_switching": false,
+    "car_types": [
+      {
+        "car_type": "chevy"
+      },
+      {
+        "car_type": "craftsman"
+      },
+      {
+        "car_type": "nascar"
+      },
+      {
+        "car_type": "oval"
+      },
+      {
+        "car_type": "truck"
+      }
+    ],
+    "caution_laps_do_not_count": false,
+    "complete": false,
+    "connection_black_flag": true,
+    "consec_caution_within_nlaps": 2,
+    "consec_cautions_single_file": false,
+    "cross_license": true,
+    "distributed_matchmaking": false,
+    "driver_change_rule": 0,
+    "driver_changes": false,
+    "drops": 7,
+    "enable_pitlane_collisions": false,
+    "fixed_setup": false,
+    "green_white_checkered_limit": 3,
+    "grid_by_class": false,
+    "hardcore_level": 1,
+    "has_supersessions": false,
+    "ignore_license_for_practice": true,
+    "incident_limit": 25,
+    "incident_warn_mode": 1,
+    "incident_warn_param1": 17,
+    "incident_warn_param2": 0,
+    "is_heat_racing": false,
+    "license_group": 3,
+    "license_group_types": [
+      {
+        "license_group_type": 3
+      }
+    ],
+    "lucky_dog": true,
+    "max_team_drivers": 1,
+    "max_weeks": 38,
+    "min_team_drivers": 1,
+    "multiclass": false,
+    "must_use_diff_tire_types_in_race": false,
+    "next_race_session": null,
+    "num_fast_tows": 0,
+    "num_opt_laps": 0,
+    "official": true,
+    "op_duration": 120,
+    "open_practice_session_type_id": 170,
+    "qualifier_must_start_race": false,
+    "race_week": 30,
+    "race_week_to_make_divisions": 0,
+    "reg_user_count": 19,
+    "region_competition": true,
+    "restrict_by_member": false,
+    "restrict_to_car": false,
+    "restrict_viewing": false,
+    "schedule_description": "Races 45 past every 2 hours",
+    "schedules": [
+      {
+        "season_id": 5376,
+        "race_week_num": 0,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 50,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 72,
+            "start_date": "2025-02-11",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-02-11",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 191,
+          "track_name": "Daytona International Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -124949489675454,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 70,
+          "simulated_start_time": "2025-02-15T18:15:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 2,
+          "temp_units": 0,
+          "temp_value": 70,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 19.6,
+            "temp_low": 19.3,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 17.4,
+            "wind_low": 15.2,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-02-17T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 1,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 75,
+            "start_date": "2025-02-18",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-02-18",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 447,
+          "track_name": "EchoPark Speedway (Atlanta)"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -66143140277389,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 56,
+          "simulated_start_time": "2025-02-22T13:20:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 89,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 26.1,
+            "temp_low": 25,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 5.8,
+            "wind_low": 5.2,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-02-24T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 2,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 60,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 78,
+            "start_date": "2025-02-25",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-02-25",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 225,
+          "track_name": "Auto Club Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 21417454071143,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 45,
+          "simulated_start_time": "2025-03-01T16:25:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 68,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 2,
+            "temp_high": 18.9,
+            "temp_low": 18.8,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 26,
+            "wind_low": 22.3,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-03-03T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 3,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": 25,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 56,
+            "start_date": "2025-03-04",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour - road",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-03-04",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": null,
+          "track_id": 231,
+          "track_name": "Circuit of the Americas"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -57832385308777,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 46,
+          "simulated_start_time": "2025-03-08T12:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 74,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 26.2,
+            "temp_low": 25.5,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 13.9,
+            "wind_low": 12.2,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 11
+        },
+        "week_end_time": "2025-03-10T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 4,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 80,
+            "start_date": "2025-03-11",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-03-11",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 103,
+          "track_name": "Las Vegas Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -111705362991346,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 23,
+          "simulated_start_time": "2025-03-15T19:40:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 70,
+          "time_of_day": 3,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 25.3,
+            "temp_low": 23,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 4.5,
+            "wind_low": 3.6,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 10
+        },
+        "week_end_time": "2025-03-17T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 5,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 82,
+            "start_date": "2025-03-18",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-03-18",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 20,
+          "track_name": "Homestead Miami Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 71153970540391,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 63,
+          "simulated_start_time": "2025-03-22T18:20:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 77,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 26,
+            "temp_low": 24.2,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 13,
+            "wind_low": 8.3,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-03-24T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 6,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 120,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 75,
+            "start_date": "2025-03-25",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-03-25",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 33,
+          "track_name": "Martinsville Speedway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 124305989418533,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 40,
+          "simulated_start_time": "2025-04-01T19:40:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 71,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 21.7,
+            "temp_low": 20.4,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 4.3,
+            "wind_low": 4.1,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-03-31T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 7,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 50,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 72,
+            "start_date": "2025-04-01",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-01",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 116,
+          "track_name": "Talladega Superspeedway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 102160995624322,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 56,
+          "simulated_start_time": "2025-04-05T13:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 73,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 21.7,
+            "temp_low": 20.7,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 20.2,
+            "wind_low": 19.9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 11
+        },
+        "week_end_time": "2025-04-07T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 8,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 6,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 6,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 6,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 150,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 74,
+            "start_date": "2025-04-08",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-08",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 365,
+          "track_name": "Bristol Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -102529054652406,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 44,
+          "simulated_start_time": "2025-04-12T20:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 68,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 20.1,
+            "temp_low": 19.4,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 14.4,
+            "wind_low": 12.5,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-04-14T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 9,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 85,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 68,
+            "start_date": "2025-04-15",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-15",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 203,
+          "track_name": "Rockingham Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 54965424861153,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 43,
+          "simulated_start_time": "2025-04-19T14:50:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 77,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 23.1,
+            "temp_low": 22.9,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 17.3,
+            "wind_low": 16.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 10
+        },
+        "week_end_time": "2025-04-21T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 10,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 100,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 78,
+            "start_date": "2025-04-22",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-22",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 162,
+          "track_name": "Dover Motor Speedway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 78111473954460,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 55,
+          "simulated_start_time": "2025-04-26T14:25:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 2,
+            "temp_high": 19.6,
+            "temp_low": 19.3,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 26.5,
+            "wind_low": 23.6,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-04-28T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 11,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 80,
+            "start_date": "2025-04-29",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-29",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 357,
+          "track_name": "Texas Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -1791771978773,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 52,
+          "simulated_start_time": "2025-05-03T20:10:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 76,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 20.9,
+            "temp_low": 20.6,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 29.2,
+            "wind_low": 25.3,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 3,
+          "wind_units": 0,
+          "wind_value": 10
+        },
+        "week_end_time": "2025-05-05T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 12,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 81,
+            "start_date": "2025-05-06",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-05-06",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 214,
+          "track_name": "Kansas Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -13580391553980,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 60,
+          "simulated_start_time": "2025-05-10T20:20:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 71,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 22.2,
+            "temp_low": 21.4,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 14.3,
+            "wind_low": 12.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-05-12T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 13,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 150,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 86,
+            "start_date": "2025-05-13",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-05-13",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 366,
+          "track_name": "North Wilkesboro Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -39713236045152,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 41,
+          "simulated_start_time": "2025-05-17T15:25:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 79,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 27.3,
+            "temp_low": 26.6,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 8.9,
+            "wind_low": 8.5,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 3,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-05-19T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 14,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 77,
+            "start_date": "2025-05-20",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-05-20",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 339,
+          "track_name": "Charlotte Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 54405746555321,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 54,
+          "simulated_start_time": "2025-05-24T20:25:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 2,
+            "temp_high": 28.2,
+            "temp_low": 26.6,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 5.4,
+            "wind_low": 4.9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 10
+        },
+        "week_end_time": "2025-05-26T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 15,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 78,
+            "start_date": "2025-05-27",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-05-27",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 400,
+          "track_name": "Nashville Superspeedway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 58420862349581,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 46,
+          "simulated_start_time": "2025-05-31T19:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 83,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 23.2,
+            "temp_low": 21.8,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 12.3,
+            "wind_low": 11.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-06-02T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 16,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 60,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 78,
+            "start_date": "2025-06-03",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-06-03",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 276,
+          "track_name": "Michigan International Speedway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 80532911869945,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 50,
+          "simulated_start_time": "2025-06-07T15:40:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 76,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 29.8,
+            "temp_low": 29.5,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 2.8,
+            "wind_low": 2,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 10
+        },
+        "week_end_time": "2025-06-09T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 17,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 120,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 89,
+            "start_date": "2025-06-10",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-06-10",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 559,
+          "track_name": "Iowa Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -1058500758608500,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 48,
+          "simulated_start_time": "2025-06-14T15:15:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 81,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 27.8,
+            "temp_low": 27.1,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 18.1,
+            "wind_low": 16.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 11
+        },
+        "week_end_time": "2025-06-16T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 18,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 50,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 86,
+            "start_date": "2025-06-17",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-06-17",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 277,
+          "track_name": "Pocono Raceway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 104205486727132,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 68,
+          "simulated_start_time": "2025-06-21T15:10:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 71,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 26.4,
+            "temp_low": 25.9,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 11.1,
+            "wind_low": 9.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-06-23T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 19,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": 30,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 41,
+            "start_date": "2025-06-24",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour - road",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-06-24",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": null,
+          "track_id": 352,
+          "track_name": "Lime Rock Park"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 67384445366419,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 48,
+          "simulated_start_time": "2025-06-28T15:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 80,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 24.5,
+            "temp_low": 24.5,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 20.3,
+            "wind_low": 19.6,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-06-30T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 20,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 50,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 72,
+            "start_date": "2025-07-01",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-01",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 191,
+          "track_name": "Daytona International Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 57252512741890,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 61,
+          "simulated_start_time": "2025-07-05T19:10:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 84,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 25.5,
+            "temp_low": 25,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 14.9,
+            "wind_low": 10.9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-07-07T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 21,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 67,
+            "start_date": "2025-07-08",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour - road",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-08",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": null,
+          "track_id": 153,
+          "track_name": "Mid-Ohio Sports Car Course"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -98179959758983,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 58,
+          "simulated_start_time": "2025-07-12T15:40:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            16,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 2,
+            "temp_high": 25.8,
+            "temp_low": 24.3,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 18.6,
+            "wind_low": 17.5,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-07-14T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 22,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 84,
+            "start_date": "2025-07-15",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-15",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 237,
+          "track_name": "World Wide Technology Raceway (Gateway)"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 69859125387011,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 75,
+          "simulated_start_time": "2025-07-19T18:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 76,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 26.8,
+            "temp_low": 24.5,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 14.4,
+            "wind_low": 10.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 3,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-07-21T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 23,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 120,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 85,
+            "start_date": "2025-07-22",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-22",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 232,
+          "track_name": "Lucas Oil Indianapolis Raceway Park"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 112256972901110,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 66,
+          "simulated_start_time": "2025-07-26T21:05:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 77,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 25.8,
+            "temp_low": 24.9,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 7.8,
+            "wind_low": 6.9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 7,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-07-28T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 24,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 80,
+            "start_date": "2025-07-29",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-29",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 371,
+          "track_name": "Kentucky Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -60010958556055,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 43,
+          "simulated_start_time": "2025-08-02T15:35:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 83,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 27.2,
+            "temp_low": 27.1,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 17.3,
+            "wind_low": 17.1,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-08-04T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 25,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": 31,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 53,
+            "start_date": "2025-08-05",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour - road",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-08-05",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": null,
+          "track_id": 433,
+          "track_name": "Watkins Glen International"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -64288281204415,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 67,
+          "simulated_start_time": "2025-08-09T14:35:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 74,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 2,
+            "temp_high": 25.9,
+            "temp_low": 25.6,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 14.4,
+            "wind_low": 13.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 7,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-08-11T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 26,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 110,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 76,
+            "start_date": "2025-08-12",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-08-12",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 561,
+          "track_name": "Richmond Raceway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 4323023867410656,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 85,
+          "simulated_start_time": "2025-08-16T20:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 2,
+          "temp_units": 0,
+          "temp_value": 76,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 2,
+            "temp_high": 24.5,
+            "temp_low": 24,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 15.9,
+            "wind_low": 15.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-08-18T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 27,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 120,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 109,
+            "start_date": "2025-08-19",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-08-19",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 94,
+          "track_name": "The Milwaukee Mile",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 8159346975167,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 63,
+          "simulated_start_time": "2025-08-23T13:25:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 2,
+          "temp_units": 0,
+          "temp_value": 75,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 23.8,
+            "temp_low": 22.7,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 20.6,
+            "wind_low": 20.1,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 12
+        },
+        "week_end_time": "2025-08-25T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 28,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 85,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 81,
+            "start_date": "2025-08-26",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-08-26",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 115,
+          "track_name": "Darlington Raceway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -87165856900048,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 78,
+          "simulated_start_time": "2025-08-30T14:45:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 2,
+          "temp_units": 0,
+          "temp_value": 76,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 27.9,
+            "temp_low": 27.8,
+            "temp_units": 1,
+            "wind_dir": 1,
+            "wind_high": 15.4,
+            "wind_low": 14.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 1,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-09-01T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 29,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 79,
+            "start_date": "2025-09-02",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-09-02",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 53,
+          "track_name": "EchoPark Speedway (Atlanta)"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -23672454949550,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 80,
+          "simulated_start_time": "2025-09-06T14:50:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 77,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 27.5,
+            "temp_low": 27.4,
+            "temp_units": 1,
+            "wind_dir": 0,
+            "wind_high": 11.6,
+            "wind_low": 11.2,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-09-08T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 30,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 6,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 6,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 6,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 150,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 74,
+            "start_date": "2025-09-09",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-09-09",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 365,
+          "track_name": "Bristol Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 4652015678595,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 48,
+          "simulated_start_time": "2025-09-13T20:35:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 79,
+          "time_of_day": 3,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 2,
+            "temp_high": 21.3,
+            "temp_low": 20.8,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 10.7,
+            "wind_low": 9.6,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-09-15T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 31,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 75,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 73,
+            "start_date": "2025-09-16",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-09-16",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 131,
+          "track_name": "New Hampshire Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -35949792584295,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 100,
+          "simulated_start_time": "2025-09-20T12:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 67,
+          "time_of_day": 9,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 1,
+            "temp_high": 20.1,
+            "temp_low": 19.6,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 24.3,
+            "wind_low": 19.9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 3,
+          "wind_units": 0,
+          "wind_value": 12
+        },
+        "week_end_time": "2025-09-22T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 32,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 81,
+            "start_date": "2025-09-23",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-09-23",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 214,
+          "track_name": "Kansas Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -105961447904046,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 61,
+          "simulated_start_time": "2025-09-27T19:10:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 70,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 27.3,
+            "temp_low": 26.4,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 8.8,
+            "wind_low": 6.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-09-29T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 33,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 71,
+            "start_date": "2025-09-30",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour - road",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-09-30",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": null,
+          "track_id": 350,
+          "track_name": "Charlotte Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 71535281030464,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 41,
+          "simulated_start_time": "2025-10-04T17:40:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            17,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 77,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 29.6,
+            "temp_low": 28.4,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 1.8,
+            "wind_low": 1.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 7,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-10-06T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 34,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 80,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 81,
+            "start_date": "2025-10-07",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-07",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 123,
+          "track_name": "Chicagoland Speedway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 32413690866688,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 78,
+          "simulated_start_time": "2025-10-11T12:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 66,
+          "time_of_day": 9,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 21.1,
+            "temp_low": 20.4,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 12,
+            "wind_low": 11.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-10-13T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 35,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 3,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 50,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 72,
+            "start_date": "2025-10-14",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-14",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 116,
+          "track_name": "Talladega Superspeedway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 55508322751157,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 51,
+          "simulated_start_time": "2025-10-18T13:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 2,
+            "temp_high": 21.4,
+            "temp_low": 21.1,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 16.2,
+            "wind_low": 15.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 7,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-10-20T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 36,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 5,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 120,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 75,
+            "start_date": "2025-10-21",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-21",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 33,
+          "track_name": "Martinsville Speedway",
+          "config_name": null
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 92838435410611,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 54,
+          "simulated_start_time": "2025-10-25T17:05:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 70,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 19.8,
+            "temp_low": 18.9,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 13.3,
+            "wind_low": 11,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 7,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-10-27T23:58:00Z"
+      },
+      {
+        "season_id": 5376,
+        "race_week_num": 37,
+        "car_restrictions": [
+          {
+            "car_id": 111,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 123,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          },
+          {
+            "car_id": 155,
+            "max_dry_tire_sets": 4,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 5,
+        "race_lap_limit": 90,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "first_session_time": "00:45:00",
+            "repeat_minutes": 120,
+            "repeating": true,
+            "session_minutes": 78,
+            "start_date": "2025-10-28",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "truck open - 45 every 2 hour",
+        "season_name": "NASCAR iRacing Class C Series Series - 2025 Season",
+        "series_id": 47,
+        "series_name": "NASCAR iRacing Class C Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-28",
+        "start_type": "Rolling",
+        "start_zone": true,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": null,
+          "track_id": 419,
+          "track_name": "Phoenix Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 21135163545319,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 27,
+          "simulated_start_time": "2025-11-01T17:35:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30
+          ],
+          "skies": 2,
+          "temp_units": 0,
+          "temp_value": 75,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 27.6,
+            "temp_low": 24.2,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 6.9,
+            "wind_low": 6.6,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-11-03T23:58:00Z"
+      }
+    ],
+    "season_quarter": 1,
+    "season_short_name": "2025 Season",
+    "season_year": 2025,
+    "send_to_open_practice": true,
+    "series_id": 47,
+    "short_parade_lap": false,
+    "start_date": "2025-02-11T00:00:00Z",
+    "start_on_qual_tire": false,
+    "start_zone": true,
+    "track_types": [
+      {
+        "track_type": "oval"
+      }
+    ],
+    "unsport_conduct_rule_mode": 3
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "seasons": [
+    {
+      "season_id": 5904,
+      "season_name": "BMW M Power Challenge - 2026 Season 1",
+      "active": true,
+      "allowed_season_members": null,
+      "car_class_ids": [
+        4073
+      ],
+      "car_switching": false,
+      "car_types": [
+        {
+          "car_type": "road"
+        },
+        {
+          "car_type": "sports"
+        }
+      ],
+      "caution_laps_do_not_count": false,
+      "complete": false,
+      "connection_black_flag": true,
+      "consec_caution_within_nlaps": 2,
+      "consec_cautions_single_file": false,
+      "cross_license": false,
+      "current_week_sched": {
+        "race_week_num": 8,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Grand Prix",
+          "track_id": 212,
+          "track_name": "Autódromo José Carlos Pace"
+        },
+        "car_restrictions": [],
+        "race_lap_limit": null,
+        "race_time_limit": 15,
+        "precip_chance": 0,
+        "start_type": "Rolling",
+        "category_id": 5
+      },
+      "distributed_matchmaking": false,
+      "driver_change_rule": 0,
+      "driver_changes": false,
+      "drops": 4,
+      "elig": {
+        "own_car": false,
+        "own_track": false
+      },
+      "enable_pitlane_collisions": false,
+      "fixed_setup": false,
+      "green_white_checkered_limit": 0,
+      "grid_by_class": true,
+      "hardcore_level": 1,
+      "has_mpr": false,
+      "has_supersessions": false,
+      "ignore_license_for_practice": true,
+      "incident_limit": 17,
+      "incident_warn_mode": 0,
+      "incident_warn_param1": 0,
+      "incident_warn_param2": 0,
+      "is_heat_racing": false,
+      "license_group": 2,
+      "license_group_types": [
+        {
+          "license_group_type": 2
+        }
+      ],
+      "lucky_dog": false,
+      "max_team_drivers": 1,
+      "max_weeks": 12,
+      "min_team_drivers": 1,
+      "multiclass": false,
+      "must_use_diff_tire_types_in_race": false,
+      "num_fast_tows": 1,
+      "num_opt_laps": 0,
+      "official": true,
+      "op_duration": 120,
+      "open_practice_session_type_id": 170,
+      "qualifier_must_start_race": false,
+      "race_week": 8,
+      "race_week_to_make_divisions": 0,
+      "reg_user_count": 2,
+      "region_competition": true,
+      "restrict_by_member": false,
+      "restrict_to_car": false,
+      "restrict_viewing": false,
+      "schedule_description": "Races every hour at :15 past",
+      "season_quarter": 1,
+      "season_short_name": "2026 Season 1",
+      "season_year": 2026,
+      "send_to_open_practice": true,
+      "series_id": 557,
+      "short_parade_lap": false,
+      "start_date": "2025-12-16T00:00:00Z",
+      "start_on_qual_tire": false,
+      "start_zone": false,
+      "track_types": [
+        {
+          "track_type": "sports_car"
+        }
+      ],
+      "unsport_conduct_rule_mode": 3
+    }
+  ]
+}

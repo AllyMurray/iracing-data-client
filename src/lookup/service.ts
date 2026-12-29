@@ -2,13 +2,21 @@ import type { IRacingClient } from '../client';
 import type {
   LookupDriversParams,
   LookupCountriesResponse,
+  LookupCurrentSeasonResponse,
   LookupDriversResponse,
   LookupFlairsResponse,
   LookupGetResponse,
   LookupLicensesResponse,
 } from './types';
 import * as z from 'zod/mini';
-import { LookupCountries, LookupDrivers, LookupFlairs, LookupGet, LookupLicenses } from './types';
+import {
+  LookupCountries,
+  LookupCurrentSeason,
+  LookupDrivers,
+  LookupFlairs,
+  LookupGet,
+  LookupLicenses,
+} from './types';
 
 const driversParams = z.object({
   searchTerm: z.string(), // A cust_id or partial name for which to search. // maps to: search_term
@@ -27,6 +35,18 @@ export class LookupService {
     return this.client.get<LookupCountriesResponse>(
       'https://members-ng.iracing.com/data/lookup/countries',
       { schema: LookupCountries },
+    );
+  }
+
+  /**
+   * current_season
+   * @see https://members-ng.iracing.com/data/lookup/current_season
+   * @sample lookup.current_season.json
+   */
+  async currentSeason(): Promise<LookupCurrentSeasonResponse> {
+    return this.client.get<LookupCurrentSeasonResponse>(
+      'https://members-ng.iracing.com/data/lookup/current_season',
+      { schema: LookupCurrentSeason },
     );
   }
 

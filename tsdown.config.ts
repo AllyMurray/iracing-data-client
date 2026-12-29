@@ -10,6 +10,8 @@ export default defineConfig({
   dts: { generator: 'tsc', sourcemap: false },
   // Keep API docs in declarations and source maps without duplicating them in JS.
   outputOptions: { comments: { jsdoc: false, legal: true, annotation: true } },
+  // Omit formatting whitespace while preserving names and validation logic.
+  minify: { compress: false, mangle: false, codegen: true },
   sourcemap: true,
   clean: true,
   outDir: 'lib',

@@ -209,7 +209,7 @@ Get standings for a league season.
 
 ### `seasonSessions(params)`
 
-Get sessions for a league season.
+Get sessions for a league season. The iRacing catalogue lists a 60-second expiry for this endpoint.
 
 <Tabs>
   <TabItem label="Details">
@@ -221,18 +221,20 @@ Get sessions for a league season.
     - `resultsOnly?: boolean` - Only return sessions with results
 
     **Description:** Returns all scheduled and completed sessions for a league season.
+    Scheduled sessions can omit session IDs, entry counts and winner details.
+    Even with `resultsOnly: true`, winner profiles and heat settings can be incomplete or absent.
   </TabItem>
   <TabItem label="Example">
     ```typescript
-    const sessions = await iracing.league.seasonSessions({
+    const { sessions } = await iracing.league.seasonSessions({
       leagueId: 1234,
       seasonId: 5678,
       resultsOnly: true
     });
 
-    sessions.forEach(session => {
-      console.log(`${session.sessionName} - ${session.launchAt}`);
-    });
+    for (const session of sessions) {
+      console.log(session.track.trackName, session.winner?.name ?? 'Winner unavailable');
+    }
     ```
   </TabItem>
 </Tabs>
@@ -251,7 +253,7 @@ Get points systems for a league.
     - `leagueId: number` **(required)** - The league ID
     - `seasonId?: number` - Filter to a specific season
 
-    **Description:** Returns the custom points systems configured for a league.
+    **Description:** Returns the custom points systems configured for a league. The response can omit `seasonId`.
   </TabItem>
   <TabItem label="Example">
     ```typescript
@@ -270,7 +272,7 @@ Get points systems for a league.
 
 ### `custLeagueSessions(params?)`
 
-Get the customer's league sessions.
+Get the authenticated member's league sessions. The iRacing catalogue lists a 60-second expiry for this endpoint. See [caching](/iracing-data-client/guides/caching/) for how the SDK uses response metadata.
 
 <Tabs>
   <TabItem label="Details">
@@ -281,10 +283,13 @@ Get the customer's league sessions.
     - `packageId?: number` - Filter by content package
 
     **Description:** Returns league sessions relevant to the authenticated member.
+    A pending session can include `heatSesInfo` before it has a session ID,
+    registration deadline or attendance counts. A track can omit `configName`.
+    Check `session.image?.largeLogo` before using a league logo.
   </TabItem>
   <TabItem label="Example">
     ```typescript
-    const sessions = await iracing.league.custLeagueSessions({
+    const { sessions } = await iracing.league.custLeagueSessions({
       mine: true
     });
 

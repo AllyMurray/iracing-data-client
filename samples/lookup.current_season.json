@@ -1,0 +1,32 @@
+[
+  {
+    "lookups": [
+      {
+        "lookup_type": "CUR_SEA_QUARTER",
+        "lookup_values": [
+          {
+            "value": "1",
+            "description": "Quarter",
+            "seq": 1
+          }
+        ]
+      }
+    ],
+    "tag": "quarter"
+  },
+  {
+    "lookups": [
+      {
+        "lookup_type": "CUR_SEA_YEAR",
+        "lookup_values": [
+          {
+            "value": "2027",
+            "description": "Year",
+            "seq": 2027
+          }
+        ]
+      }
+    ],
+    "tag": "year"
+  }
+]

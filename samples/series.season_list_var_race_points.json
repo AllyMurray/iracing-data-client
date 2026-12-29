@@ -1,0 +1,123 @@
+{
+  "seasons": [
+    {
+      "season_id": 4705,
+      "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+      "active": false,
+      "allowed_season_members": null,
+      "capture_anon_telem": false,
+      "car_class_ids": [
+        32
+      ],
+      "car_switching": false,
+      "car_types": [
+        {
+          "car_type": "miata"
+        },
+        {
+          "car_type": "mx5"
+        },
+        {
+          "car_type": "road"
+        },
+        {
+          "car_type": "sportscar"
+        }
+      ],
+      "caution_laps_do_not_count": false,
+      "complete": true,
+      "connection_black_flag": false,
+      "consec_caution_within_nlaps": 2,
+      "consec_cautions_single_file": false,
+      "current_week_sched": {
+        "race_week_num": 6,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Full Course",
+          "track_id": 465,
+          "track_name": "Virginia International Raceway"
+        },
+        "car_restrictions": [
+          {
+            "car_id": 34,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "race_setup_id": 225154,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "race_lap_limit": null,
+        "race_time_limit": 20,
+        "precip_chance": 0,
+        "start_type": "Standing",
+        "category_id": 5
+      },
+      "distributed_matchmaking": false,
+      "driver_change_rule": 0,
+      "driver_changes": false,
+      "drops": 2,
+      "elig": {
+        "own_car": true,
+        "own_track": true
+      },
+      "enable_pitlane_collisions": false,
+      "equalize_fuel_fill_times": false,
+      "fixed_setup": true,
+      "forecast_gen_option": 0,
+      "green_white_checkered_limit": 0,
+      "grid_by_class": false,
+      "hardcore_level": 1,
+      "has_mpr": false,
+      "has_supersessions": false,
+      "ignore_license_for_practice": true,
+      "incident_limit": 25,
+      "incident_warn_mode": 1,
+      "incident_warn_param1": 17,
+      "incident_warn_param2": 0,
+      "is_heat_racing": false,
+      "license_group": 1,
+      "license_group_types": [
+        {
+          "license_group_type": 1
+        }
+      ],
+      "lucky_dog": false,
+      "max_team_drivers": 1,
+      "max_weeks": 7,
+      "min_team_drivers": 1,
+      "multiclass": false,
+      "must_use_diff_tire_types_in_race": false,
+      "num_fast_tows": 1,
+      "num_opt_laps": 0,
+      "official": true,
+      "op_duration": 120,
+      "open_practice_session_type_id": 170,
+      "qualifier_must_start_race": false,
+      "race_points": 12,
+      "race_week": 6,
+      "race_week_to_make_divisions": 0,
+      "region_competition": false,
+      "restrict_by_member": true,
+      "restrict_to_car": false,
+      "restrict_viewing": false,
+      "schedule_description": "Races Friday at 21 GMT, Saturday and Sunday at 9, 16, 21 GMT ",
+      "season_quarter": 1,
+      "season_short_name": "2024 Season 1",
+      "season_year": 2024,
+      "send_to_open_practice": true,
+      "series_id": 549,
+      "short_parade_lap": false,
+      "start_date": "2024-02-13T00:00:00Z",
+      "start_on_qual_tire": false,
+      "start_zone": false,
+      "track_types": [
+        {
+          "track_type": "sports_car"
+        }
+      ],
+      "unsport_conduct_rule_mode": 3
+    }
+  ]
+}

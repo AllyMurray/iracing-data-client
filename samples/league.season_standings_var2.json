@@ -6,8 +6,8 @@
   "standings": {
     "driver_standings": [],
     "team_standings": [],
-    "driver_standings_csv_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/short_lived/league-standings/leagueid_7058_driver_standings.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T115115Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=e9ce4423a44dc13c44de19f530150637c6afd12520bd8520920192dd4dcd1fc2",
-    "team_standings_csv_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/short_lived/league-standings/leagueid_7058_team_standings.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T115115Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=5e6b328ddc1bd961734804f50ee847289c8faac66a8f26d9dedabd08674b81a2"
+    "driver_standings_csv_url": "https://example.invalid/",
+    "team_standings_csv_url": "https://example.invalid/"
   },
   "league_id": 7058
 }

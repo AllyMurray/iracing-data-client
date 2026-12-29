@@ -3,6 +3,7 @@
 import { DATA_API_BASE_URL } from '../src/auth/constants';
 import { OAuthError } from '../src/auth/errors';
 import { requestPasswordLimitedToken } from '../src/auth/flows/password-limited';
+import { checkCatalogue } from './check-api-catalogue';
 
 const CLIENTS_ENV_VAR = 'IRACING_KEEPALIVE_CLIENTS';
 
@@ -36,13 +37,14 @@ async function main(): Promise<void> {
   console.log(`Using iRacing username ${maskIdentifier(username)}.`);
 
   const failures: string[] = [];
+  let accessToken: string | undefined;
 
   for (const client of enabledClients) {
     const label = `${client.name} (${maskIdentifier(client.clientId)})`;
     console.log(`[${label}] Requesting token and calling /data/member/info...`);
 
     try {
-      await keepClientAlive(client, username, password);
+      accessToken = await keepClientAlive(client, username, password);
       console.log(`[${label}] Keepalive request succeeded.`);
     } catch (error) {
       const message = describeError(error);
@@ -53,10 +55,17 @@ async function main(): Promise<void> {
 
   if (failures.length > 0) {
     console.error(`${failures.length} of ${enabledClients.length} enabled client pair(s) failed.`);
-    process.exit(1);
+    process.exitCode = 1;
+  } else {
+    console.log(`All ${enabledClients.length} enabled client pair(s) succeeded.`);
   }
 
-  console.log(`All ${enabledClients.length} enabled client pair(s) succeeded.`);
+  // Check once with the most recent successful token, independently of any
+  // other client's failure. A match must not clear a failed keepalive.
+  if (accessToken && process.argv.includes('--check-catalogue')) {
+    const status = await checkCatalogue({ accessToken });
+    if (status) process.exitCode = status;
+  }
 }
 
 function getRequiredEnv(name: string): string {
@@ -148,7 +157,7 @@ async function keepClientAlive(
   client: KeepaliveClient,
   username: string,
   password: string,
-): Promise<void> {
+): Promise<string> {
   const tokens = await requestPasswordLimitedToken({
     clientId: client.clientId,
     clientSecret: client.clientSecret,
@@ -168,6 +177,7 @@ async function keepClientAlive(
   }
 
   await response.arrayBuffer();
+  return tokens.access_token;
 }
 
 function maskIdentifier(value: string): string {

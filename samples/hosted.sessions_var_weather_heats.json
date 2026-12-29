@@ -1,0 +1,769 @@
+{
+  "subscribed": false,
+  "sessions": [
+    {
+      "adaptive_ai_difficulty": 4,
+      "adaptive_ai_enabled": true,
+      "admins": [
+        {
+          "cust_id": -1,
+          "display_name": "Driver 1",
+          "helmet": {
+            "pattern": 7,
+            "color1": "6e1f1f",
+            "color2": "80282d",
+            "color3": "652828",
+            "face_type": 0,
+            "helmet_type": 0
+          }
+        }
+      ],
+      "ai_avoid_players": false,
+      "allowed_leagues": [],
+      "allowed_teams": [],
+      "alt_asset_id": 0,
+      "car_types": [
+        {
+          "car_type": "dirt"
+        },
+        {
+          "car_type": "dirtoval"
+        },
+        {
+          "car_type": "sprintcar"
+        }
+      ],
+      "cars": [
+        {
+          "car_id": 180,
+          "car_name": "Dirt Micro Sprint Car - Winged",
+          "car_class_id": 0,
+          "car_class_name": "Hosted All Cars Class",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "qual_setup_id": 230834,
+          "qual_setup_filename": "sample-qualifying.sto",
+          "race_setup_id": 230834,
+          "race_setup_filename": "sample-race.sto",
+          "package_id": 467
+        }
+      ],
+      "cars_left": 0,
+      "category": "dirt_oval",
+      "category_id": 3,
+      "connection_black_flag": true,
+      "consec_caution_within_nlaps": 2,
+      "consec_cautions_single_file": false,
+      "count_by_car_class_id": {
+        "0": 12
+      },
+      "count_by_car_id": {
+        "180": 12
+      },
+      "damage_model": 3,
+      "disallow_virtual_mirror": false,
+      "do_not_count_caution_laps": false,
+      "do_not_paint_cars": false,
+      "driver_change_rule": 0,
+      "driver_changes": false,
+      "elig": {
+        "session_full": true,
+        "can_spot": false,
+        "can_watch": false,
+        "can_drive": true,
+        "has_sess_password": false,
+        "needs_purchase": true,
+        "own_car": true,
+        "own_track": false,
+        "purchase_skus": [
+          10453
+        ],
+        "registered": false
+      },
+      "enable_pitlane_collisions": false,
+      "entry_count": 12,
+      "equalize_fuel_fill_times": false,
+      "event_types": [
+        {
+          "event_type": 5
+        }
+      ],
+      "farm": {
+        "farm_id": 21,
+        "display_name": "US-West",
+        "image_path": "/member_images/flags/w-amazon.png",
+        "displayed": true
+      },
+      "fixed_setup": true,
+      "full_course_cautions": true,
+      "green_white_checkered_limit": 0,
+      "hardcore_level": 0,
+      "heat_ses_info": {
+        "consolation_delta_max_field_size": 3,
+        "consolation_delta_session_laps": 5,
+        "consolation_delta_session_length_minutes": 7,
+        "consolation_first_max_field_size": 12,
+        "consolation_first_session_laps": 10,
+        "consolation_first_session_length_minutes": 18,
+        "consolation_num_position_to_invert": 0,
+        "consolation_num_to_consolation": 4,
+        "consolation_num_to_main": 1,
+        "consolation_run_always": false,
+        "consolation_scores_champ_points": true,
+        "created": "2018-03-15T18:32:49Z",
+        "cust_id": 0,
+        "description": "Sample heat description",
+        "heat_caution_type": 0,
+        "heat_info_id": 1024,
+        "heat_info_name": "Sample heat",
+        "heat_laps": 8,
+        "heat_length_minutes": 15,
+        "heat_max_field_size": 10,
+        "heat_num_from_each_to_main": 3,
+        "heat_num_position_to_invert": 0,
+        "heat_scores_champ_points": true,
+        "heat_session_minutes_estimate": 245,
+        "hidden": false,
+        "main_laps": 30,
+        "main_length_minutes": 60,
+        "main_max_field_size": 23,
+        "main_num_position_to_invert": 0,
+        "max_entrants": 50,
+        "open_practice": true,
+        "pre_main_practice_length_minutes": 5,
+        "pre_qual_num_to_main": 0,
+        "pre_qual_practice_length_minutes": 5,
+        "qual_caution_type": 0,
+        "qual_laps": 2,
+        "qual_length_minutes": 4,
+        "qual_num_to_main": 0,
+        "qual_open_delay_seconds": 0,
+        "qual_scores_champ_points": true,
+        "qual_scoring": 0,
+        "qual_style": 1,
+        "race_style": 1
+      },
+      "host": {
+        "cust_id": -1,
+        "display_name": "Driver 1",
+        "helmet": {
+          "pattern": 7,
+          "color1": "6e1f1f",
+          "color2": "80282d",
+          "color3": "652828",
+          "face_type": 0,
+          "helmet_type": 0
+        }
+      },
+      "incident_limit": 0,
+      "incident_warn_mode": 0,
+      "incident_warn_param1": 0,
+      "incident_warn_param2": 0,
+      "launch_at": "2026-12-29T16:05:32Z",
+      "league_id": 0,
+      "league_season_id": 0,
+      "license_group_types": [
+        {
+          "license_group_type": 1
+        },
+        {
+          "license_group_type": 2
+        },
+        {
+          "license_group_type": 3
+        },
+        {
+          "license_group_type": 4
+        },
+        {
+          "license_group_type": 5
+        },
+        {
+          "license_group_type": 6
+        },
+        {
+          "license_group_type": 7
+        }
+      ],
+      "lone_qualify": true,
+      "lucky_dog": true,
+      "max_ai_drivers": 0,
+      "max_drivers": 50,
+      "max_ir": -1,
+      "max_license_level": 28,
+      "max_team_drivers": 1,
+      "max_visor_tearoffs": -1,
+      "min_ir": -1,
+      "min_license_level": 1,
+      "min_team_drivers": 1,
+      "multiclass_type": 0,
+      "must_use_diff_tire_types_in_race": false,
+      "no_lapper_wave_arounds": false,
+      "num_fast_tows": -1,
+      "num_opt_laps": 0,
+      "open_reg_expires": "2026-12-29T16:12:55Z",
+      "order_id": 53313406,
+      "pace_car_class_id": null,
+      "pace_car_id": null,
+      "password_protected": false,
+      "pits_in_use": 0,
+      "practice_length": 5,
+      "private_session_id": 5627441,
+      "qualifier_must_start_race": false,
+      "qualify_laps": 2,
+      "qualify_length": 4,
+      "race_laps": 30,
+      "race_length": 60,
+      "restarts": 2,
+      "restrict_results": false,
+      "restrict_viewing": false,
+      "rolling_starts": true,
+      "session_full": true,
+      "session_id": 332205954,
+      "session_name": "Sample session",
+      "session_type": 5,
+      "session_types": [
+        {
+          "session_type": 5
+        }
+      ],
+      "short_parade_lap": false,
+      "start_on_qual_tire": false,
+      "start_zone": false,
+      "status": 2,
+      "subsession_id": 91105262,
+      "team_entry_count": 0,
+      "telemetry_force_to_disk": 0,
+      "telemetry_restriction": 0,
+      "time_limit": 300,
+      "track": {
+        "category_id": 3,
+        "track_id": 331,
+        "track_name": "Chili Bowl"
+      },
+      "track_state": {
+        "leave_marbles": true,
+        "practice_rubber": -1,
+        "qualify_rubber": -1,
+        "race_rubber": -1,
+        "warmup_rubber": -1
+      },
+      "track_types": [
+        {
+          "track_type": "dirt_oval"
+        }
+      ],
+      "unsport_conduct_rule_mode": 0,
+      "warmup_length": 5,
+      "weather": {
+        "allow_fog": false,
+        "fog": 0,
+        "precip_option": 0,
+        "rel_humidity": 45,
+        "simulated_start_time": "2026-05-15T12:00:00",
+        "simulated_time_multiplier": 0,
+        "simulated_time_offsets": [
+          15,
+          29,
+          139,
+          227,
+          242
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 4,
+        "track_water": 0,
+        "type": 0,
+        "version": 2,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      }
+    },
+    {
+      "adaptive_ai_difficulty": 4,
+      "adaptive_ai_enabled": true,
+      "admins": [
+        {
+          "cust_id": -2,
+          "display_name": "Driver 2",
+          "helmet": {
+            "pattern": 58,
+            "color1": "0900ad",
+            "color2": "35f505",
+            "color3": "5d4e4e",
+            "face_type": 0,
+            "helmet_type": 0
+          }
+        }
+      ],
+      "ai_avoid_players": false,
+      "allowed_leagues": [],
+      "allowed_teams": [],
+      "alt_asset_id": 1,
+      "car_types": [
+        {
+          "car_type": "chevy"
+        },
+        {
+          "car_type": "gt3"
+        },
+        {
+          "car_type": "gtd"
+        },
+        {
+          "car_type": "gtp"
+        },
+        {
+          "car_type": "lmdh"
+        },
+        {
+          "car_type": "lmp2"
+        },
+        {
+          "car_type": "p2"
+        },
+        {
+          "car_type": "prototype"
+        },
+        {
+          "car_type": "road"
+        },
+        {
+          "car_type": "sports"
+        },
+        {
+          "car_type": "sportscar"
+        },
+        {
+          "car_type": "temerario"
+        }
+      ],
+      "cars": [
+        {
+          "car_id": 173,
+          "car_name": "Ferrari 296 GT3",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 449
+        },
+        {
+          "car_id": 206,
+          "car_name": "Aston Martin Vantage GT3 EVO",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 532
+        },
+        {
+          "car_id": 212,
+          "car_name": "Aston Martin Valkyrie AMR-LMH",
+          "car_class_id": 4029,
+          "car_class_name": "GTP",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 546
+        },
+        {
+          "car_id": 174,
+          "car_name": "Porsche 963 GTP",
+          "car_class_id": 4029,
+          "car_class_name": "GTP",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 451
+        },
+        {
+          "car_id": 168,
+          "car_name": "Cadillac V-Series.R GTP",
+          "car_class_id": 4029,
+          "car_class_name": "GTP",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 436
+        },
+        {
+          "car_id": 194,
+          "car_name": "Acura NSX GT3 EVO 22",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 498
+        },
+        {
+          "car_id": 169,
+          "car_name": "Porsche 911 GT3 R (992)",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 438
+        },
+        {
+          "car_id": 156,
+          "car_name": "Mercedes-AMG GT3 2020",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 401
+        },
+        {
+          "car_id": 188,
+          "car_name": "McLaren 720S GT3 EVO",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 484
+        },
+        {
+          "car_id": 220,
+          "car_name": "Lamborghini Temerario GT3",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 563
+        },
+        {
+          "car_id": 128,
+          "car_name": "Dallara P217",
+          "car_class_id": 2523,
+          "car_class_name": "Dallara P217",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 333
+        },
+        {
+          "car_id": 132,
+          "car_name": "BMW M4 GT3 EVO",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 343
+        },
+        {
+          "car_id": 170,
+          "car_name": "Acura ARX-06 GTP",
+          "car_class_id": 4029,
+          "car_class_name": "GTP",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 442
+        },
+        {
+          "car_id": 196,
+          "car_name": "Ferrari 499P",
+          "car_class_id": 4029,
+          "car_class_name": "GTP",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 502
+        },
+        {
+          "car_id": 184,
+          "car_name": "Chevrolet Corvette Z06 GT3.R",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 471
+        },
+        {
+          "car_id": 159,
+          "car_name": "BMW M Hybrid V8 (Evo)",
+          "car_class_id": 4029,
+          "car_class_name": "GTP",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 414
+        },
+        {
+          "car_id": 185,
+          "car_name": "Ford Mustang GT3",
+          "car_class_id": 4011,
+          "car_class_name": "IMSA23",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 476
+        }
+      ],
+      "cars_left": 33,
+      "category": "sports_car",
+      "category_id": 5,
+      "connection_black_flag": false,
+      "consec_caution_within_nlaps": 2,
+      "consec_cautions_single_file": false,
+      "count_by_car_class_id": {
+        "2523": 5,
+        "4011": 10,
+        "4029": 10
+      },
+      "count_by_car_id": {
+        "128": 5,
+        "132": 0,
+        "156": 2,
+        "159": 0,
+        "168": 2,
+        "169": 2,
+        "170": 0,
+        "173": 0,
+        "174": 3,
+        "184": 0,
+        "185": 1,
+        "188": 0,
+        "194": 0,
+        "196": 2,
+        "206": 0,
+        "212": 3,
+        "220": 5
+      },
+      "damage_model": 0,
+      "disallow_virtual_mirror": false,
+      "do_not_count_caution_laps": false,
+      "do_not_paint_cars": false,
+      "driver_change_rule": 0,
+      "driver_changes": false,
+      "elig": {
+        "session_full": false,
+        "can_spot": false,
+        "can_watch": false,
+        "can_drive": true,
+        "has_sess_password": false,
+        "needs_purchase": false,
+        "own_car": true,
+        "own_track": true,
+        "purchase_skus": [
+          10592,
+          10608,
+          10576,
+          10626,
+          10564,
+          10488,
+          10617,
+          10554,
+          10590
+        ],
+        "registered": false
+      },
+      "enable_pitlane_collisions": false,
+      "entry_count": 25,
+      "equalize_fuel_fill_times": false,
+      "event_types": [
+        {
+          "event_type": 2
+        }
+      ],
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "fixed_setup": false,
+      "full_course_cautions": false,
+      "green_white_checkered_limit": 0,
+      "hardcore_level": 0,
+      "host": {
+        "cust_id": -2,
+        "display_name": "Driver 2",
+        "helmet": {
+          "pattern": 58,
+          "color1": "0900ad",
+          "color2": "35f505",
+          "color3": "5d4e4e",
+          "face_type": 0,
+          "helmet_type": 0
+        }
+      },
+      "incident_limit": 0,
+      "incident_warn_mode": 2,
+      "incident_warn_param1": 25,
+      "incident_warn_param2": 10,
+      "launch_at": "2026-12-29T15:54:14Z",
+      "league_id": 0,
+      "league_season_id": 0,
+      "license_group_types": [
+        {
+          "license_group_type": 3
+        },
+        {
+          "license_group_type": 4
+        },
+        {
+          "license_group_type": 5
+        },
+        {
+          "license_group_type": 6
+        },
+        {
+          "license_group_type": 7
+        }
+      ],
+      "lone_qualify": false,
+      "lucky_dog": false,
+      "max_ai_drivers": 0,
+      "max_drivers": 50,
+      "max_ir": -1,
+      "max_license_level": 28,
+      "max_team_drivers": 1,
+      "max_visor_tearoffs": -1,
+      "min_ir": -1,
+      "min_license_level": 9,
+      "min_team_drivers": 1,
+      "multiclass_type": 2,
+      "must_use_diff_tire_types_in_race": false,
+      "no_lapper_wave_arounds": false,
+      "num_fast_tows": 0,
+      "num_opt_laps": 0,
+      "open_reg_expires": "2026-12-29T17:54:28Z",
+      "order_id": 53313231,
+      "pace_car_class_id": null,
+      "pace_car_id": null,
+      "password_protected": false,
+      "pits_in_use": 24,
+      "practice_length": 120,
+      "private_session_id": 5627423,
+      "qualifier_must_start_race": false,
+      "qualify_laps": 0,
+      "qualify_length": 0,
+      "race_laps": 0,
+      "race_length": 0,
+      "restarts": 2,
+      "restrict_results": false,
+      "restrict_viewing": false,
+      "rolling_starts": true,
+      "session_desc": "Sample session description",
+      "session_full": false,
+      "session_id": 332205175,
+      "session_name": "Sample session",
+      "session_type": 1,
+      "session_types": [
+        {
+          "session_type": 1
+        }
+      ],
+      "short_parade_lap": false,
+      "start_on_qual_tire": false,
+      "start_zone": true,
+      "status": 2,
+      "subsession_id": 91105029,
+      "team_entry_count": 0,
+      "telemetry_force_to_disk": 0,
+      "telemetry_restriction": 0,
+      "time_limit": 120,
+      "track": {
+        "category_id": 5,
+        "config_name": "Road Course",
+        "track_id": 192,
+        "track_name": "Daytona International Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false,
+        "practice_rubber": -1,
+        "qualify_rubber": -1,
+        "race_rubber": -1,
+        "warmup_rubber": -1
+      },
+      "track_types": [
+        {
+          "track_type": "road"
+        }
+      ],
+      "unsport_conduct_rule_mode": 4,
+      "warmup_length": 0,
+      "weather": {
+        "allow_fog": false,
+        "forecast_options": {
+          "forecast_type": 1,
+          "precipitation": 0,
+          "skies": 0,
+          "stop_precip": 0,
+          "temperature": 0,
+          "weather_seed": 847964452615664,
+          "wind_dir": 0,
+          "wind_speed": 0
+        },
+        "precip_option": 8,
+        "rel_humidity": 19,
+        "simulated_start_time": "2027-01-16T22:30:00",
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          50,
+          100
+        ],
+        "skies": 3,
+        "temp_units": 1,
+        "temp_value": 27,
+        "time_of_day": 4,
+        "track_water": 0,
+        "version": 1,
+        "weather_summary": {
+          "max_precip_rate": 0,
+          "max_precip_rate_before_session": 0,
+          "max_precip_rate_before_session_desc": "None",
+          "max_precip_rate_desc": "None",
+          "precip_chance": 0,
+          "precip_chance_before_session": 0,
+          "skies_high": 1,
+          "skies_low": 1,
+          "temp_high": 20.3,
+          "temp_low": 20.1,
+          "temp_units": 1,
+          "wind_dir": 0,
+          "wind_high": 6.9,
+          "wind_low": 6.7,
+          "wind_units": 1
+        },
+        "weather_url": "https://example.invalid/",
+        "wind_dir": 7,
+        "wind_units": 1,
+        "wind_value": 2
+      }
+    }
+  ],
+  "success": true
+}

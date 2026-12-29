@@ -4,6 +4,7 @@ import { IRacingClient } from '../client';
 
 // Import sample data
 import lookupcountriesSample from '../../samples/lookup.countries.json';
+import lookupcurrentseasonSample from '../../samples/lookup.current_season.json';
 import lookupdriversSample from '../../samples/lookup.drivers.json';
 import lookupflairsSample from '../../samples/lookup.flairs.json';
 import lookupgetSample from '../../samples/lookup.get.json';
@@ -48,6 +49,30 @@ describe('LookupService', () => {
 
       expect(mockFetch).toHaveBeenCalledWith(
         'https://members-ng.iracing.com/data/lookup/countries',
+        expect.objectContaining({
+          headers: expect.objectContaining({
+            Authorization: 'Bearer test-access-token',
+          }),
+        }),
+      );
+
+      expect(result).toBeDefined();
+      expect(typeof result).toBe('object');
+    });
+  });
+
+  describe('currentSeason()', () => {
+    it('should fetch and validate lookup currentSeason data', async () => {
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        headers: { get: () => 'application/json' },
+        json: () => Promise.resolve(lookupcurrentseasonSample),
+      });
+
+      const result = await lookupService.currentSeason();
+
+      expect(mockFetch).toHaveBeenCalledWith(
+        'https://members-ng.iracing.com/data/lookup/current_season',
         expect.objectContaining({
           headers: expect.objectContaining({
             Authorization: 'Bearer test-access-token',

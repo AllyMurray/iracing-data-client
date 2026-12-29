@@ -15,9 +15,9 @@
     "rows": 3,
     "base_download_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/standings2/season-tt-results/season/4508/3188/1/",
     "chunk_file_names": [
-      "7f0e226817ca36adbeb9496743011ae2796ce46a9ce617f4f683c6c1b3b601f1.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T122614Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=9aabfbb6a43e9798df4ead32b99c5e389ad6d8eec40a331837cc47b27edae0df"
+      "chunk.json"
     ]
   },
   "last_updated": "2026-02-11T12:26:14.576735058Z",
-  "csv_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/standings2/season-tt-results/season/4508/3188/1/export.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T122614Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=e2905f11b5d1fd332e194fab07ec3d0df9f4442856efc606a24c47350647d9ff"
+  "csv_url": "https://example.invalid/"
 }

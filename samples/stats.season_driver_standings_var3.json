@@ -15,9 +15,9 @@
     "rows": 125,
     "base_download_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/standings2/season-driver/season/4508/3188/5/",
     "chunk_file_names": [
-      "2571df47bad10bf6f1c4c08cd7fe26e182dd798f1a5bb79969105d59a8165cad.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T122604Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=0a68533709ce4ca034c4064355b81b79e12f253e59404d60be32542d75047725"
+      "chunk.json"
     ]
   },
   "last_updated": "2026-02-11T12:26:04.650889993Z",
-  "csv_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/standings2/season-driver/season/4508/3188/5/export.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T122604Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=5bf7f47591d4390c0974d631fbc600043f7aa48c730bbec99a77544587366281"
+  "csv_url": "https://example.invalid/"
 }

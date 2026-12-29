@@ -35,7 +35,7 @@
     "rows": 14,
     "base_download_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/lapdata/subsession/64487883/0/chart/",
     "chunk_file_names": [
-      "7b06abd051f1552b99447844c81dc30af190b48dbaea8df0e640fcefd7defe05.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T122016Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=3ce523a4cf231e32ba5a66a4ad838553c66f516ce7a49925c2a6beb4053f0bad"
+      "chunk.json"
     ]
   },
   "last_updated": "2026-02-11T12:20:16.529067329Z"

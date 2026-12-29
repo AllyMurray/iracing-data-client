@@ -1,0 +1,107 @@
+{
+  "seasons": [
+    {
+      "season_id": 1934,
+      "season_name": "Sling Mud for Fun - Late Models",
+      "active": false,
+      "allowed_season_members": null,
+      "capture_anon_telem": false,
+      "car_class_ids": [
+        91
+      ],
+      "car_switching": false,
+      "car_types": [
+        {
+          "car_type": "dirt"
+        },
+        {
+          "car_type": "dirtoval"
+        },
+        {
+          "car_type": "dlm"
+        }
+      ],
+      "caution_laps_do_not_count": false,
+      "complete": true,
+      "connection_black_flag": false,
+      "consec_caution_within_nlaps": 2,
+      "consec_cautions_single_file": false,
+      "current_week_sched": {
+        "race_week_num": 12,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 273,
+          "track_name": "Eldora Speedway"
+        },
+        "car_restrictions": [],
+        "race_lap_limit": 40,
+        "race_time_limit": null,
+        "start_type": "Rolling",
+        "category_id": 3
+      },
+      "distributed_matchmaking": false,
+      "driver_change_rule": 0,
+      "driver_changes": false,
+      "drops": 0,
+      "elig": {
+        "own_car": false,
+        "own_track": false
+      },
+      "enable_pitlane_collisions": false,
+      "equalize_fuel_fill_times": false,
+      "fixed_setup": false,
+      "forecast_gen_option": 0,
+      "green_white_checkered_limit": 0,
+      "grid_by_class": false,
+      "hardcore_level": 1,
+      "has_mpr": false,
+      "has_supersessions": false,
+      "ignore_license_for_practice": false,
+      "incident_limit": 0,
+      "incident_warn_mode": 0,
+      "incident_warn_param1": 0,
+      "incident_warn_param2": 0,
+      "is_heat_racing": false,
+      "license_group": 1,
+      "license_group_types": [
+        {
+          "license_group_type": 1
+        }
+      ],
+      "lucky_dog": false,
+      "max_team_drivers": 1,
+      "max_weeks": 31,
+      "min_team_drivers": 1,
+      "multiclass": false,
+      "must_use_diff_tire_types_in_race": false,
+      "num_fast_tows": 1,
+      "num_opt_laps": 0,
+      "official": false,
+      "op_duration": 120,
+      "open_practice_session_type_id": 170,
+      "qualifier_must_start_race": false,
+      "race_week": 12,
+      "race_week_to_make_divisions": 32,
+      "region_competition": false,
+      "restrict_by_member": false,
+      "restrict_to_car": false,
+      "restrict_viewing": false,
+      "season_quarter": 4,
+      "season_short_name": "2017 Season 4",
+      "season_year": 2017,
+      "send_to_open_practice": true,
+      "series_id": 304,
+      "short_parade_lap": false,
+      "start_date": "2017-09-12T00:00:00Z",
+      "start_on_qual_tire": false,
+      "start_zone": false,
+      "track_types": [
+        {
+          "track_type": "dirt_oval"
+        }
+      ],
+      "unsport_conduct_rule_mode": 0
+    }
+  ]
+}

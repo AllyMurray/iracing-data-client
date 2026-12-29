@@ -15,8 +15,8 @@
       },
       "license_level": 11,
       "session_start_time": "2026-01-22T15:15:00Z",
-      "winner_group_id": 260264,
-      "winner_name": "Erwin Zomer",
+      "winner_group_id": -1,
+      "winner_name": "Driver 1",
       "winner_helmet": {
         "pattern": 52,
         "color1": "ffffff",
@@ -63,8 +63,8 @@
       },
       "license_level": 19,
       "session_start_time": "2025-12-22T13:15:00Z",
-      "winner_group_id": 1360773,
-      "winner_name": "Bailey Doughty3",
+      "winner_group_id": -2,
+      "winner_name": "Driver 2",
       "winner_helmet": {
         "pattern": 1,
         "color1": "2e358f",
@@ -111,8 +111,8 @@
       },
       "license_level": 19,
       "session_start_time": "2025-09-03T20:00:00Z",
-      "winner_group_id": 511166,
-      "winner_name": "Adam Kaczmarek",
+      "winner_group_id": -3,
+      "winner_name": "Driver 3",
       "winner_helmet": {
         "pattern": 53,
         "color1": "fafafa",
@@ -159,8 +159,8 @@
       },
       "license_level": 19,
       "session_start_time": "2025-08-24T16:00:00Z",
-      "winner_group_id": 365060,
-      "winner_name": "David Gálvez",
+      "winner_group_id": -4,
+      "winner_name": "Driver 4",
       "winner_helmet": {
         "pattern": 36,
         "color1": "eff0f4",
@@ -207,8 +207,8 @@
       },
       "license_level": 19,
       "session_start_time": "2025-08-17T16:00:00Z",
-      "winner_group_id": 17910,
-      "winner_name": "Joris van der Westen",
+      "winner_group_id": -5,
+      "winner_name": "Driver 5",
       "winner_helmet": {
         "pattern": 3,
         "color1": "2a3795",
@@ -255,8 +255,8 @@
       },
       "license_level": 19,
       "session_start_time": "2025-08-16T18:00:00Z",
-      "winner_group_id": 735106,
-      "winner_name": "Maximo Castro",
+      "winner_group_id": -6,
+      "winner_name": "Driver 6",
       "winner_helmet": {
         "pattern": 60,
         "color1": "007dff",
@@ -303,8 +303,8 @@
       },
       "license_level": 19,
       "session_start_time": "2025-08-03T12:00:00Z",
-      "winner_group_id": 885824,
-      "winner_name": "Eisa Almarar",
+      "winner_group_id": -7,
+      "winner_name": "Driver 7",
       "winner_helmet": {
         "pattern": 42,
         "color1": "f70000",
@@ -351,8 +351,8 @@
       },
       "license_level": 19,
       "session_start_time": "2025-08-02T16:00:00Z",
-      "winner_group_id": 21533,
-      "winner_name": "Conor Swain",
+      "winner_group_id": -8,
+      "winner_name": "Driver 8",
       "winner_helmet": {
         "pattern": 24,
         "color1": "009a49",
@@ -399,8 +399,8 @@
       },
       "license_level": 19,
       "session_start_time": "2025-07-27T16:00:00Z",
-      "winner_group_id": 674854,
-      "winner_name": "Serhii Zastavnyi",
+      "winner_group_id": -9,
+      "winner_name": "Driver 9",
       "winner_helmet": {
         "pattern": 35,
         "color1": "1095e0",
@@ -447,8 +447,8 @@
       },
       "license_level": 20,
       "session_start_time": "2025-07-26T20:00:00Z",
-      "winner_group_id": 1080093,
-      "winner_name": "Ruben Hinojar",
+      "winner_group_id": -10,
+      "winner_name": "Driver 10",
       "winner_helmet": {
         "pattern": 26,
         "color1": "000000",
@@ -481,5 +481,5 @@
       "race_week_num": 5
     }
   ],
-  "cust_id": 926270
+  "cust_id": -11
 }

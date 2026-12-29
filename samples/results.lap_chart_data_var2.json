@@ -35,8 +35,8 @@
     "rows": 550,
     "base_download_url": "https://scorpio-assets.s3.amazonaws.com/members/messaging-services/long_lived/lapdata/subsession/78698157/0/chart/",
     "chunk_file_names": [
-      "181c89108f7fba590f4b07408cae1e1f4c72a4cf82c31a07c90c903ad5e7bbf0.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T120534Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=4af9f2a45db736ce4db2dfe5623d11d493d90d95ac47bec8d2d790e4d55d857d",
-      "08b49a60f4aa54dcb3e32561dd26690396e7d464de46a1a2baa267e484540ef4.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260211T120534Z&X-Amz-SignedHeaders=host&X-Amz-Credential=AKIAUO6OO4A3WX3RTXUZ%2F20260211%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=3600&X-Amz-Signature=3a71674a526ee0cdebfd48cbc71039920d74a16247ffb8f5a907508a56ef6a9c"
+      "chunk.json",
+      "chunk.json"
     ]
   },
   "last_updated": "2026-02-11T12:05:34.9606877Z"

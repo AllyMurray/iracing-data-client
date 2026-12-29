@@ -63,13 +63,530 @@
     ],
     "seasons": [
       {
+        "season_id": 6746,
+        "series_id": 306,
+        "season_name": "DIRTcar Pro Late Model Series - 2027 Season 1",
+        "season_short_name": "2027 Season 1",
+        "season_year": 2027,
+        "season_quarter": 1,
+        "active": true,
+        "official": true,
+        "driver_changes": false,
+        "fixed_setup": false,
+        "license_group": 3,
+        "has_supersessions": false,
+        "car_switching": false,
+        "license_group_types": [
+          {
+            "license_group_type": 3
+          }
+        ],
+        "car_classes": [
+          {
+            "car_class_id": 90,
+            "short_name": "DLM Pro",
+            "name": "Dirt Late Model - Pro",
+            "relative_speed": 70
+          }
+        ],
+        "race_weeks": [
+          {
+            "season_id": 6746,
+            "race_week_num": 0,
+            "track": {
+              "track_id": 273,
+              "track_name": "Eldora Speedway"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 1,
+            "track": {
+              "config_name": "Dirt",
+              "track_id": 288,
+              "track_name": "Lanier National Speedway"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 2,
+            "track": {
+              "track_id": 446,
+              "track_name": "Port Royal Speedway"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 3,
+            "track": {
+              "track_id": 303,
+              "track_name": "Limaland Motorsports Park"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 4,
+            "track": {
+              "config_name": "Dirt",
+              "track_id": 275,
+              "track_name": "USA International Speedway"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 5,
+            "track": {
+              "track_id": 279,
+              "track_name": "Volusia Speedway Park"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 6,
+            "track": {
+              "track_id": 305,
+              "track_name": "Knoxville Raceway"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 7,
+            "track": {
+              "track_id": 351,
+              "track_name": "Lernerville Speedway"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 8,
+            "track": {
+              "track_id": 531,
+              "track_name": "Huset's Speedway"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 9,
+            "track": {
+              "track_id": 314,
+              "track_name": "The Dirt Track at Charlotte"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 10,
+            "track": {
+              "config_name": "Tires in",
+              "track_id": 320,
+              "track_name": "Kokomo Speedway"
+            }
+          },
+          {
+            "season_id": 6746,
+            "race_week_num": 11,
+            "track": {
+              "config_name": "Dirt Oval",
+              "track_id": 452,
+              "track_name": "Lucas Oil Speedway"
+            }
+          }
+        ]
+      },
+      {
+        "season_id": 6557,
+        "series_id": 306,
+        "season_name": "DIRTcar Pro Late Model Series - 2026 Season 4",
+        "season_short_name": "2026 Season 4",
+        "season_year": 2026,
+        "season_quarter": 4,
+        "active": false,
+        "official": true,
+        "driver_changes": false,
+        "fixed_setup": false,
+        "license_group": 3,
+        "has_supersessions": false,
+        "car_switching": false,
+        "license_group_types": [
+          {
+            "license_group_type": 3
+          }
+        ],
+        "car_classes": [
+          {
+            "car_class_id": 90,
+            "short_name": "DLM Pro",
+            "name": "Dirt Late Model - Pro",
+            "relative_speed": 70
+          }
+        ],
+        "race_weeks": [
+          {
+            "season_id": 6557,
+            "race_week_num": 0,
+            "track": {
+              "track_id": 279,
+              "track_name": "Volusia Speedway Park"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 1,
+            "track": {
+              "track_id": 351,
+              "track_name": "Lernerville Speedway"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 2,
+            "track": {
+              "track_id": 305,
+              "track_name": "Knoxville Raceway"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 3,
+            "track": {
+              "track_id": 462,
+              "track_name": "Lincoln Speedway"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 4,
+            "track": {
+              "config_name": "Dirt Oval",
+              "track_id": 452,
+              "track_name": "Lucas Oil Speedway"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 5,
+            "track": {
+              "track_id": 387,
+              "track_name": "Cedar Lake Speedway"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 6,
+            "track": {
+              "track_id": 314,
+              "track_name": "The Dirt Track at Charlotte"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 7,
+            "track": {
+              "track_id": 344,
+              "track_name": "Fairbury Speedway"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 8,
+            "track": {
+              "config_name": "Dirt",
+              "track_id": 288,
+              "track_name": "Lanier National Speedway"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 9,
+            "track": {
+              "track_id": 438,
+              "track_name": "Federated Auto Parts Raceway at I-55"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 10,
+            "track": {
+              "track_id": 273,
+              "track_name": "Eldora Speedway"
+            }
+          },
+          {
+            "season_id": 6557,
+            "race_week_num": 11,
+            "track": {
+              "config_name": "Dirt",
+              "track_id": 442,
+              "track_name": "Bristol Motor Speedway"
+            }
+          }
+        ]
+      },
+      {
+        "season_id": 6381,
+        "series_id": 306,
+        "season_name": "DIRTcar Pro Late Model Series - 2026 Season 3",
+        "season_short_name": "2026 Season 3",
+        "season_year": 2026,
+        "season_quarter": 3,
+        "active": false,
+        "official": true,
+        "driver_changes": false,
+        "fixed_setup": false,
+        "license_group": 3,
+        "has_supersessions": false,
+        "car_switching": false,
+        "license_group_types": [
+          {
+            "license_group_type": 3
+          }
+        ],
+        "car_classes": [
+          {
+            "car_class_id": 90,
+            "short_name": "DLM Pro",
+            "name": "Dirt Late Model - Pro",
+            "relative_speed": 70
+          }
+        ],
+        "race_weeks": [
+          {
+            "season_id": 6381,
+            "race_week_num": 0,
+            "track": {
+              "track_id": 314,
+              "track_name": "The Dirt Track at Charlotte"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 1,
+            "track": {
+              "track_id": 387,
+              "track_name": "Cedar Lake Speedway"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 2,
+            "track": {
+              "track_id": 273,
+              "track_name": "Eldora Speedway"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 3,
+            "track": {
+              "config_name": "Dirt",
+              "track_id": 520,
+              "track_name": "Oswego Speedway"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 4,
+            "track": {
+              "config_name": "Dirt Oval",
+              "track_id": 452,
+              "track_name": "Lucas Oil Speedway"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 5,
+            "track": {
+              "config_name": "Dirt",
+              "track_id": 288,
+              "track_name": "Lanier National Speedway"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 6,
+            "track": {
+              "track_id": 279,
+              "track_name": "Volusia Speedway Park"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 7,
+            "track": {
+              "track_id": 305,
+              "track_name": "Knoxville Raceway"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 8,
+            "track": {
+              "track_id": 351,
+              "track_name": "Lernerville Speedway"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 9,
+            "track": {
+              "track_id": 446,
+              "track_name": "Port Royal Speedway"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 10,
+            "track": {
+              "track_id": 303,
+              "track_name": "Limaland Motorsports Park"
+            }
+          },
+          {
+            "season_id": 6381,
+            "race_week_num": 11,
+            "track": {
+              "track_id": 373,
+              "track_name": "Weedsport Speedway"
+            }
+          }
+        ]
+      },
+      {
+        "season_id": 6195,
+        "series_id": 306,
+        "season_name": "DIRTcar Pro Late Model Series - 2026 Season 2",
+        "season_short_name": "2026 Season 2",
+        "season_year": 2026,
+        "season_quarter": 2,
+        "active": false,
+        "official": true,
+        "driver_changes": false,
+        "fixed_setup": false,
+        "license_group": 3,
+        "has_supersessions": false,
+        "car_switching": false,
+        "license_group_types": [
+          {
+            "license_group_type": 3
+          }
+        ],
+        "car_classes": [
+          {
+            "car_class_id": 90,
+            "short_name": "DLM Pro",
+            "name": "Dirt Late Model - Pro",
+            "relative_speed": 70
+          }
+        ],
+        "race_weeks": [
+          {
+            "season_id": 6195,
+            "race_week_num": 0,
+            "track": {
+              "config_name": "Dirt",
+              "track_id": 275,
+              "track_name": "USA International Speedway"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 1,
+            "track": {
+              "track_id": 273,
+              "track_name": "Eldora Speedway"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 2,
+            "track": {
+              "config_name": "Dirt Oval",
+              "track_id": 452,
+              "track_name": "Lucas Oil Speedway"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 3,
+            "track": {
+              "track_id": 314,
+              "track_name": "The Dirt Track at Charlotte"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 4,
+            "track": {
+              "track_id": 303,
+              "track_name": "Limaland Motorsports Park"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 5,
+            "track": {
+              "config_name": "Dirt",
+              "track_id": 288,
+              "track_name": "Lanier National Speedway"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 6,
+            "track": {
+              "track_id": 438,
+              "track_name": "Federated Auto Parts Raceway at I-55"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 7,
+            "track": {
+              "track_id": 279,
+              "track_name": "Volusia Speedway Park"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 8,
+            "track": {
+              "track_id": 274,
+              "track_name": "Williams Grove Speedway"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 9,
+            "track": {
+              "track_id": 305,
+              "track_name": "Knoxville Raceway"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 10,
+            "track": {
+              "track_id": 351,
+              "track_name": "Lernerville Speedway"
+            }
+          },
+          {
+            "season_id": 6195,
+            "race_week_num": 11,
+            "track": {
+              "track_id": 344,
+              "track_name": "Fairbury Speedway"
+            }
+          }
+        ]
+      },
+      {
         "season_id": 6005,
         "series_id": 306,
         "season_name": "DIRTcar Pro Late Model Series - 2026 Season 1",
         "season_short_name": "2026 Season 1",
         "season_year": 2026,
         "season_quarter": 1,
-        "active": true,
+        "active": false,
         "official": true,
         "driver_changes": false,
         "fixed_setup": false,
@@ -4582,7 +5099,12 @@
           }
         ]
       }
-    ]
+    ],
+    "series_copy": "Among the most raced dirt cars, Pro Late Models can be found pounding around nearly every dirt track most weekends of racing season.  With nearly 700 horsepower and 510 ft lb on tap, the Pro Late Model is right at home in local, regional and national series.  With the DIRTcar Pro Late Model Series calling Eldora, Williams Grove, Volusia and USA International \"home\", there's something for everyone looking to take a crack at the Pro Late Model.",
+    "first_season": {
+      "season_year": 2017,
+      "season_quarter": 2
+    }
   },
   "series_id": 306
 }

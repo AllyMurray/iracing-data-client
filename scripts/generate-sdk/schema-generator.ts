@@ -45,7 +45,11 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
     }
   }
 
-  function mergeArrayOfObjects(items: any[], depth: number = 0): string {
+  function mergeArrayOfObjects(
+    items: any[],
+    depth: number = 0,
+    allowPartialRecords = false,
+  ): string {
     // Merge all objects in the array to detect field variations
     const mergedObject: any = {};
     const fieldValues: Record<string, Set<any>> = {};
@@ -84,6 +88,14 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
       }
     }
 
+    // Numeric keys are IDs, including car/class counts and member maps.
+    // A fixed object schema would discard IDs absent from the samples.
+    const keys = Object.keys(fieldValues).filter((key) => !key.startsWith('__'));
+    if (keys.length && keys.every((key) => /^\d+$/.test(key))) {
+      const values = keys.flatMap((key) => [...fieldValues[key]]);
+      return `z.record(z.string(), ${getRecordValueSchemaFromValues(values, depth)})`;
+    }
+
     const totalObjects = items.length;
 
     // Process nested objects recursively
@@ -97,16 +109,10 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
         const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, depth + 1);
         // Store the merged schema (it will be processed by getZodTypeForValue)
         mergedObject[fieldKey] = { __mergedSchema: mergedNestedSchema };
-
-        // If some objects were null, mark the field as nullable
-        if (hasNulls) {
-          mergedObject[`__nullable_${fieldKey}`] = true;
-        }
-      } else if (hasNulls) {
-        // All nested objects are null
-        mergedObject[fieldKey] = null;
-        mergedObject[`__nullable_${fieldKey}`] = true;
       }
+      // A null also enters this object bucket for scalar fields. Keep the
+      // concrete value collected above, even when it is an empty string or 0.
+      if (hasNulls) mergedObject[`__nullable_${fieldKey}`] = true;
     }
 
     // Store field values for later type inference
@@ -121,6 +127,9 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
         // Recursively merge nested array items
         const mergedNestedSchema = mergeArrayOfObjects(allItems, depth + 1);
         mergedObject[fieldKey] = { __mergedArraySchema: mergedNestedSchema };
+      } else if (allItems.length > 0) {
+        // The first schedule can have an empty list of numeric car class IDs.
+        mergedObject[fieldKey] = allItems;
       }
     }
 
@@ -130,10 +139,10 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
       const hasNonNull = Array.from(valueSet).some((v) => v !== null);
       const fieldCount = fieldCounts[fieldKey] || 0;
 
-      if (hasNull && hasNonNull) {
+      if (allowPartialRecords || (hasNull && hasNonNull)) {
         mergedObject[`__nullable_${fieldKey}`] = true;
       }
-      if (fieldCount < totalObjects) {
+      if (allowPartialRecords || fieldCount < totalObjects) {
         mergedObject[`__optional_${fieldKey}`] = true;
       }
     }
@@ -231,11 +240,8 @@ ${objIndent}})`;
     }
 
     // Check if this looks like an ID mapping object (all keys are numeric strings)
-    const objKeys = Object.keys(obj);
-    const allKeysNumeric = objKeys.length > 0 && objKeys.every((key) => /^\d+$/.test(key));
-
-    if (allKeysNumeric && objKeys.length > 0) {
-      const allValues = Object.values(obj);
+    if (!obj.__fieldValues && keys.length && keys.every((key) => /^\d+$/.test(key))) {
+      const allValues = keys.map((key) => obj[key]);
 
       // If all values are primitives (numbers, strings, booleans), use simple record
       if (
@@ -250,51 +256,7 @@ ${objIndent}})`;
 
       // For complex objects, merge all values to detect nullable fields
       if (allValues.every((v) => v && typeof v === 'object' && !Array.isArray(v))) {
-        // Merge all objects to detect field variations
-        const mergedObject: any = {};
-        const fieldValues: Record<string, Set<any>> = {};
-
-        // Collect all field values to detect variations
-        for (const value of allValues) {
-          for (const [fieldKey, fieldValue] of Object.entries(value as any)) {
-            if (!(fieldKey in mergedObject)) {
-              mergedObject[fieldKey] = fieldValue;
-            }
-            if (!(fieldKey in fieldValues)) {
-              fieldValues[fieldKey] = new Set();
-            }
-            fieldValues[fieldKey].add(fieldValue);
-          }
-        }
-
-        // Mark fields as nullable if they have both null and non-null values
-        // Mark fields as optional if they don't exist in all objects
-        const totalObjects = allValues.length;
-        const fieldCounts: Record<string, number> = {};
-
-        // Count how many objects have each field
-        for (const value of allValues) {
-          for (const fieldKey of Object.keys(value as any)) {
-            fieldCounts[fieldKey] = (fieldCounts[fieldKey] || 0) + 1;
-          }
-        }
-
-        for (const [fieldKey, valueSet] of Object.entries(fieldValues)) {
-          const hasNull = valueSet.has(null);
-          const hasNonNull = Array.from(valueSet).some((v) => v !== null);
-          const fieldCount = fieldCounts[fieldKey] || 0;
-
-          if (hasNull && hasNonNull) {
-            mergedObject[`__nullable_${fieldKey}`] = true;
-          }
-
-          // If field doesn't exist in all objects, mark as optional
-          if (fieldCount < totalObjects) {
-            mergedObject[`__optional_${fieldKey}`] = true;
-          }
-        }
-
-        const valueType = generateZodObjectSchema(mergedObject, depth + 1);
+        const valueType = mergeArrayOfObjects(allValues, depth + 1);
         return `z.record(z.string(), ${valueType})`;
       }
 
@@ -344,7 +306,11 @@ ${objIndent}})`;
       const nullableMarker = `__nullable_${key}`;
       const optionalMarker = `__optional_${key}`;
 
-      if (obj[nullableMarker] === true) {
+      if (value === null && (key.endsWith('_id') || key.endsWith('Id'))) {
+        // A list can contain only null pace car IDs even though the IDs,
+        // when present, are numbers. Apply the same rule as a single object.
+        zodType = 'z.nullable(z.number())';
+      } else if (obj[nullableMarker] === true) {
         // This field can be null based on sample variations
         if (zodType === 'z.null()') {
           // We need to find the actual type from the non-null values
@@ -360,19 +326,7 @@ ${objIndent}})`;
           zodType = `z.nullable(${zodType})`;
         }
       } else if (value === null) {
-        // Field is null - determine the type from field name patterns
-        // Common patterns for numeric IDs
-        if (
-          key.endsWith('_id') ||
-          key.endsWith('Id') ||
-          key === 'package_id' ||
-          key === 'packageId'
-        ) {
-          zodType = 'z.nullable(z.number())';
-        } else {
-          // Default to nullable unknown for other null fields
-          zodType = 'z.nullable(z.unknown())';
-        }
+        zodType = 'z.nullable(z.unknown())';
       } else if (value === undefined) {
         zodType = `z.optional(${zodType})`;
       } else if (value === '') {
@@ -445,16 +399,9 @@ ${objIndent}})`;
           }
         }
 
-        // Process nested arrays to merge all variations
+        // A populated array can follow an empty one, even for primitive IDs.
         for (const [fieldKey, allItems] of Object.entries(nestedArrays)) {
-          if (
-            allItems.length > 0 &&
-            allItems.every((item) => item && typeof item === 'object' && !Array.isArray(item))
-          ) {
-            // For nested arrays, we should recursively process them
-            // But for now, just use the collected items directly
-            mergedObject[fieldKey] = allItems;
-          }
+          mergedObject[fieldKey] = allItems;
         }
 
         // Check if any fields are dictionaries with mixed value types
@@ -511,16 +458,8 @@ ${objIndent}})`;
               .replace(/^const \w+ = z\.array\(/, '')
               .replace(/\);$/, '');
             mergedObject[fieldKey] = { __mergedSchema: objectSchema };
-
-            // If some objects were null, mark the field as nullable
-            if (hasNulls) {
-              mergedObject[`__nullable_${fieldKey}`] = true;
-            }
-          } else if (hasNulls && !mergedObject[fieldKey]) {
-            // All nested objects are null
-            mergedObject[fieldKey] = null;
-            mergedObject[`__nullable_${fieldKey}`] = true;
           }
+          if (hasNulls) mergedObject[`__nullable_${fieldKey}`] = true;
         }
 
         const totalObjects = sample.length;
@@ -589,45 +528,9 @@ ${objIndent}})`;
 
       // For complex objects, merge all values to detect nullable fields
       if (allValues.every((v) => v && typeof v === 'object' && !Array.isArray(v))) {
-        // Merge all objects to detect field variations
-        const mergedObject: any = {};
-        const fieldValues: Record<string, Set<any>> = {};
-        const nestedArrays: Record<string, any[]> = {};
-
-        // Collect all field values to detect variations
-        for (const value of allValues) {
-          for (const [fieldKey, fieldValue] of Object.entries(value as any)) {
-            if (!(fieldKey in mergedObject)) {
-              mergedObject[fieldKey] = fieldValue;
-            }
-            if (!(fieldKey in fieldValues)) {
-              fieldValues[fieldKey] = new Set();
-            }
-            fieldValues[fieldKey].add(fieldValue);
-
-            if (Array.isArray(fieldValue) && fieldValue.length > 0) {
-              if (!(fieldKey in nestedArrays)) {
-                nestedArrays[fieldKey] = [];
-              }
-              nestedArrays[fieldKey] = nestedArrays[fieldKey].concat(fieldValue);
-            }
-          }
-        }
-
-        for (const [fieldKey, allItems] of Object.entries(nestedArrays)) {
-          if (allItems.length > 0) {
-            mergedObject[fieldKey] = allItems;
-          }
-        }
-
-        // Mark ALL fields as both optional AND nullable for dictionary objects
-        // because sample data doesn't capture all API variations
-        for (const fieldKey of Object.keys(mergedObject)) {
-          mergedObject[`__optional_${fieldKey}`] = true;
-          mergedObject[`__nullable_${fieldKey}`] = true;
-        }
-
-        const valueType = generateZodObjectSchema(mergedObject, 0);
+        // Top-level asset dictionaries can omit fields or return null even
+        // when every sampled record has a value. Merge nested fields normally.
+        const valueType = mergeArrayOfObjects(allValues, 0, true);
         return `const ${schemaName} = z.record(z.string(), ${valueType});`;
       }
 

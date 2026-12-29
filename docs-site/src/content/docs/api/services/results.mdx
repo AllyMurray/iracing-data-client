@@ -25,7 +25,10 @@ Get results for a specific subsession.
     - `subsessionId: number` **(required)** - The subsession ID
     - `includeLicenses?: boolean` - Include license information
 
-    **Description:** Returns the complete results for a specific race subsession.
+    For a team event, use `teamId` to identify the team and `driverResults` for
+    individual drivers. A result row can omit `custId`, `helmet` and `divisionName`.
+    Read `raceSummary` when present and check `weatherResult` on each session
+    for weather statistics.
   </TabItem>
   <TabItem label="Example">
     ```typescript
@@ -34,8 +37,12 @@ Get results for a specific subsession.
       includeLicenses: true
     });
 
-    console.log(`Season: ${results.seasonName}`);
-    console.log(`Track: ${results.track.trackName}`);
+    for (const session of results.sessionResults) {
+      const count = session.results.reduce(
+        (total, row) => total + (row.driverResults?.length ?? 1), 0
+      );
+      console.log(session.simsessionName, count);
+    }
     ```
   </TabItem>
 </Tabs>
@@ -114,22 +121,19 @@ Get detailed lap data for a session.
     - `custId?: number` - Filter to a specific driver
     - `teamId?: number` - Filter to a specific team
 
-    **Description:** Returns detailed lap-by-lap data including lap times, positions, and incidents.
+    Pass `custId` for an individual event or `teamId` for a team event.
+    The response describes downloadable chunks. `chunkInfo` can be `null`
+    and `lastUpdated` can be absent when there is no lap data.
   </TabItem>
   <TabItem label="Example">
     ```typescript
-    // Get all lap data for a race
-    const allLaps = await iracing.results.lapData({
-      subsessionId: 12345678,
-      simsessionNumber: 0
-    });
-
-    // Get lap data for a specific driver
-    const driverLaps = await iracing.results.lapData({
+    const laps = await iracing.results.lapData({
       subsessionId: 12345678,
       simsessionNumber: 0,
       custId: 123456
     });
+
+    console.log('Available lap rows', laps.chunkInfo?.rows ?? 0);
     ```
   </TabItem>
 </Tabs>
@@ -272,10 +276,10 @@ Get results for an entire season.
 ### Analyze a Race
 
 ```typescript
-async function analyzeRace(subsessionId: number) {
+async function analyzeRace(subsessionId: number, custId: number) {
   const [results, laps, eventLog] = await Promise.all([
     iracing.results.get({ subsessionId }),
-    iracing.results.lapData({ subsessionId, simsessionNumber: 0 }),
+    iracing.results.lapData({ subsessionId, simsessionNumber: 0, custId }),
     iracing.results.eventLog({ subsessionId, simsessionNumber: 0 }),
   ]);
 

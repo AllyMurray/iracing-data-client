@@ -1,0 +1,363 @@
+{
+  "success": true,
+  "subscribed": false,
+  "league_id": 10926,
+  "season_id": 122767,
+  "sessions": [
+    {
+      "private_session_id": 4746103,
+      "subsession_id": 80850531,
+      "session_id": 290195854,
+      "lone_qualify": false,
+      "practice_length": 240,
+      "qualify_length": 0,
+      "qualify_laps": 0,
+      "warmup_length": 0,
+      "race_length": 0,
+      "race_laps": 0,
+      "time_limit": 240,
+      "launch_at": "2025-10-28T13:40:00Z",
+      "status": 4,
+      "league_id": 10926,
+      "league_season_id": 122767,
+      "driver_changes": false,
+      "max_drivers": 40,
+      "has_results": false,
+      "track": {
+        "config_name": "Full Course",
+        "track_id": 166,
+        "track_name": "Okayama International Circuit"
+      },
+      "weather": {
+        "allow_fog": false,
+        "fog": 0,
+        "precip_option": 0,
+        "rel_humidity": 45,
+        "skies": 1,
+        "temp_units": 1,
+        "temp_value": 26,
+        "track_water": 0,
+        "type": 3,
+        "version": 1,
+        "weather_summary": {
+          "max_precip_rate": 0,
+          "max_precip_rate_desc": "None",
+          "precip_chance": 0,
+          "skies_high": 3,
+          "skies_low": 1,
+          "temp_high": 24.4,
+          "temp_low": 23.5,
+          "temp_units": 1,
+          "wind_dir": 4,
+          "wind_high": 19,
+          "wind_low": 16.1,
+          "wind_units": 1
+        },
+        "weather_url": "https://example.invalid/",
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 1,
+        "wind_value": 3
+      },
+      "track_state": {
+        "leave_marbles": true,
+        "practice_grip_compound": -1,
+        "practice_rubber": 60,
+        "qualify_grip_compound": -1,
+        "qualify_rubber": -1,
+        "race_grip_compound": -1,
+        "race_rubber": -1,
+        "warmup_grip_compound": -1,
+        "warmup_rubber": -1
+      },
+      "heat_ses_info": {
+        "consolation_delta_max_field_size": 0,
+        "consolation_delta_session_laps": 0,
+        "consolation_delta_session_length_minutes": 0,
+        "consolation_first_max_field_size": 40,
+        "consolation_first_session_laps": 99,
+        "consolation_first_session_length_minutes": 15,
+        "consolation_num_position_to_invert": 10,
+        "consolation_num_to_consolation": 0,
+        "consolation_num_to_main": 1,
+        "consolation_run_always": true,
+        "consolation_scores_champ_points": false,
+        "created": "2025-09-18T20:26:33Z",
+        "cust_id": -1,
+        "heat_caution_type": 2,
+        "heat_info_id": 201471,
+        "heat_info_name": "Sample heat",
+        "heat_laps": 99,
+        "heat_length_minutes": 20,
+        "heat_max_field_size": 40,
+        "heat_num_from_each_to_main": 0,
+        "heat_num_position_to_invert": 0,
+        "heat_scores_champ_points": true,
+        "heat_session_minutes_estimate": 214,
+        "hidden": true,
+        "main_laps": 99,
+        "main_length_minutes": 30,
+        "main_max_field_size": 40,
+        "main_num_position_to_invert": 10,
+        "max_entrants": 40,
+        "open_practice": true,
+        "pre_main_practice_length_minutes": 10,
+        "pre_qual_num_to_main": 0,
+        "pre_qual_practice_length_minutes": 120,
+        "qual_caution_type": 2,
+        "qual_laps": 2,
+        "qual_length_minutes": 10,
+        "qual_num_to_main": 0,
+        "qual_open_delay_seconds": 0,
+        "qual_scores_champ_points": false,
+        "qual_scoring": 0,
+        "qual_style": 1,
+        "race_style": 1
+      },
+      "cars": [
+        {
+          "car_id": 135,
+          "car_name": "McLaren 570S GT4",
+          "car_class_id": 2268,
+          "car_class_name": "GT4 Class"
+        },
+        {
+          "car_id": 119,
+          "car_name": "Porsche 718 Cayman GT4 Clubsport MR",
+          "car_class_id": 2268,
+          "car_class_name": "GT4 Class"
+        },
+        {
+          "car_id": 189,
+          "car_name": "BMW M4 G82 GT4 Evo",
+          "car_class_id": 2268,
+          "car_class_name": "GT4 Class"
+        },
+        {
+          "car_id": 157,
+          "car_name": "Mercedes-AMG GT4",
+          "car_class_id": 2268,
+          "car_class_name": "GT4 Class"
+        },
+        {
+          "car_id": 204,
+          "car_name": "Ford Mustang GT4",
+          "car_class_id": 2268,
+          "car_class_name": "GT4 Class"
+        },
+        {
+          "car_id": 150,
+          "car_name": "Aston Martin Vantage GT4",
+          "car_class_id": 2268,
+          "car_class_name": "GT4 Class"
+        }
+      ]
+    },
+    {
+      "private_session_id": 5535044,
+      "subsession_id": 90021588,
+      "session_id": 327599377,
+      "lone_qualify": true,
+      "practice_length": 130,
+      "qualify_length": 10,
+      "qualify_laps": 2,
+      "warmup_length": 5,
+      "race_length": 60,
+      "race_laps": 0,
+      "time_limit": 240,
+      "launch_at": "2026-11-10T17:45:00Z",
+      "status": 4,
+      "league_id": 10926,
+      "league_season_id": 122767,
+      "driver_changes": false,
+      "max_drivers": 60,
+      "has_results": true,
+      "entry_count": 26,
+      "winner": {
+        "id": -2,
+        "name": "Driver 2",
+        "flair_id": 0
+      },
+      "track": {
+        "config_name": "Endurance",
+        "track_id": 525,
+        "track_name": "Circuit de Spa-Francorchamps"
+      },
+      "weather": {
+        "allow_fog": false,
+        "fog": 0,
+        "precip_option": 0,
+        "rel_humidity": 45,
+        "skies": 1,
+        "temp_units": 1,
+        "temp_value": 26,
+        "track_water": 0,
+        "type": 3,
+        "version": 3,
+        "weather_summary": {
+          "max_precip_rate_desc": "Moderate",
+          "precip_chance": 100
+        },
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 1,
+        "wind_value": 3
+      },
+      "track_state": {
+        "leave_marbles": true,
+        "practice_grip_compound": -1,
+        "practice_rubber": 99,
+        "qualify_grip_compound": -1,
+        "qualify_rubber": -1,
+        "race_grip_compound": -1,
+        "race_rubber": -1,
+        "warmup_grip_compound": -1,
+        "warmup_rubber": -1
+      },
+      "cars": [
+        {
+          "car_id": 208,
+          "car_name": "Porsche 911 Cup (992.2)",
+          "car_class_id": 4093,
+          "car_class_name": "Porsche 911 Cup (992.2)"
+        }
+      ],
+      "winner_id": -2,
+      "winner_name": "Driver 2"
+    },
+    {
+      "private_session_id": 5457244,
+      "subsession_id": 89001306,
+      "session_id": 323056115,
+      "lone_qualify": true,
+      "practice_length": 145,
+      "qualify_length": 10,
+      "qualify_laps": 1,
+      "warmup_length": 10,
+      "race_length": 60,
+      "race_laps": 0,
+      "time_limit": 240,
+      "launch_at": "2026-09-29T16:30:00Z",
+      "status": 4,
+      "league_id": 10926,
+      "league_season_id": 122767,
+      "driver_changes": false,
+      "max_drivers": 60,
+      "has_results": true,
+      "entry_count": 22,
+      "winner": {
+        "id": -3,
+        "name": "Driver 3",
+        "flair_id": 204,
+        "flair_name": "Switzerland",
+        "flair_shortname": "CHE",
+        "helmet": {
+          "pattern": 24,
+          "color1": "ffffff",
+          "color2": "070808",
+          "color3": "f81b1b",
+          "face_type": 0,
+          "helmet_type": 0
+        }
+      },
+      "track": {
+        "config_name": "Gesamtstrecke VLN",
+        "track_id": 262,
+        "track_name": "Nürburgring Combined"
+      },
+      "weather": {
+        "allow_fog": false,
+        "fog": 0,
+        "precip_option": 0,
+        "rel_humidity": 100,
+        "skies": 1,
+        "temp_units": 1,
+        "temp_value": 19,
+        "track_water": 0,
+        "type": 3,
+        "version": 1,
+        "weather_summary": {
+          "max_precip_rate": 0,
+          "max_precip_rate_before_session": 0,
+          "max_precip_rate_before_session_desc": "None",
+          "max_precip_rate_desc": "None",
+          "precip_chance": 0,
+          "precip_chance_before_session": 0,
+          "skies_high": 1,
+          "skies_low": 0,
+          "temp_high": 19.3,
+          "temp_low": 18.8,
+          "temp_units": 1,
+          "wind_dir": 4,
+          "wind_high": 16.9,
+          "wind_low": 15.1,
+          "wind_units": 1
+        },
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 5,
+        "wind_units": 1,
+        "wind_value": 16
+      },
+      "track_state": {
+        "leave_marbles": true,
+        "practice_grip_compound": -1,
+        "practice_rubber": 87,
+        "qualify_grip_compound": -1,
+        "qualify_rubber": -1,
+        "race_grip_compound": -1,
+        "race_rubber": -1,
+        "warmup_grip_compound": -1,
+        "warmup_rubber": -1
+      },
+      "cars": [
+        {
+          "car_id": 132,
+          "car_name": "BMW M4 GT3 EVO",
+          "car_class_id": 4098,
+          "car_class_name": "NEC GT3 2026"
+        },
+        {
+          "car_id": 173,
+          "car_name": "Ferrari 296 GT3",
+          "car_class_id": 4098,
+          "car_class_name": "NEC GT3 2026"
+        },
+        {
+          "car_id": 206,
+          "car_name": "Aston Martin Vantage GT3 EVO",
+          "car_class_id": 4098,
+          "car_class_name": "NEC GT3 2026"
+        },
+        {
+          "car_id": 156,
+          "car_name": "Mercedes-AMG GT3 2020",
+          "car_class_id": 4098,
+          "car_class_name": "NEC GT3 2026"
+        },
+        {
+          "car_id": 133,
+          "car_name": "Lamborghini Huracán GT3 EVO",
+          "car_class_id": 4098,
+          "car_class_name": "NEC GT3 2026"
+        },
+        {
+          "car_id": 185,
+          "car_name": "Ford Mustang GT3",
+          "car_class_id": 4098,
+          "car_class_name": "NEC GT3 2026"
+        },
+        {
+          "car_id": 169,
+          "car_name": "Porsche 911 GT3 R (992)",
+          "car_class_id": 4098,
+          "car_class_name": "NEC GT3 2026"
+        }
+      ],
+      "winner_id": -3,
+      "winner_name": "Driver 3"
+    }
+  ]
+}

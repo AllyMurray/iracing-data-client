@@ -5,7 +5,7 @@ description: API reference for the Lookup service
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 
-The Lookup service provides reference data and search functionality for drivers, countries, licenses, and more.
+The Lookup service provides the current iRacing season, driver search and reference data for countries, licenses and flairs.
 
 ```typescript
 const lookupService = iracing.lookup;
@@ -32,6 +32,37 @@ Get a list of all countries.
     countries.forEach(country => {
       console.log(`${country.countryName} (${country.countryCode})`);
     });
+    ```
+  </TabItem>
+</Tabs>
+
+---
+
+### `currentSeason()`
+
+Get the current iRacing season year and quarter. The season can roll over before the calendar quarter changes.
+
+<Tabs>
+  <TabItem label="Details">
+    This method takes no parameters and returns `Promise<LookupCurrentSeasonResponse>`.
+
+    The response is an array of groups tagged `year` and `quarter`. The value in each group's `lookups[0].lookupValues[0].value` is a string. Convert both values to numbers when passing them to [`season.list()`](/iracing-data-client/api/services/season/#listparams).
+  </TabItem>
+  <TabItem label="Example">
+    ```typescript
+    const current = await iracing.lookup.currentSeason();
+    const valueFor = (tag: string) =>
+      current.find(group => group.tag === tag)?.lookups[0]?.lookupValues[0]?.value;
+
+    const year = valueFor('year');
+    const quarter = valueFor('quarter');
+    if (year && quarter) {
+      const { seasons } = await iracing.season.list({
+        seasonYear: Number(year),
+        seasonQuarter: Number(quarter),
+      });
+      console.log(seasons.map(season => season.seasonName));
+    }
     ```
   </TabItem>
 </Tabs>

@@ -2,8 +2,8 @@
 export type ParamType = 'string' | 'number' | 'boolean' | 'numbers';
 export type ParamDef = { type: ParamType; required?: boolean; note?: string };
 export type Endpoint = { link: string; parameters?: Record<string, ParamDef> };
-export type Section = Record<string, Endpoint | Record<string, Endpoint>>;
-export type Root = Record<string, Section>;
+type Catalogue<T> = Record<string, Record<string, T | Record<string, T>>>;
+export type Root = Catalogue<Endpoint>;
 
 /** ---- Flattened endpoint type ---- */
 export type Flat = {
@@ -16,6 +16,21 @@ export type Flat = {
   responseType?: string; // Generated response type name
 };
 
-export function isEndpoint(x: any): x is Endpoint {
-  return x && typeof x === 'object' && typeof x.link === 'string';
+// The catalogue can put endpoints one level below a service group. Keep
+// names identical in the SDK, sample filenames and live catalogue checks.
+export function* catalogueEntries<T extends { link: string }>(root: Catalogue<T>) {
+  function isEndpoint(value: T | Record<string, T>): value is T {
+    return typeof value?.link === 'string';
+  }
+  for (const [section, group] of Object.entries(root)) {
+    for (const [key, value] of Object.entries(group)) {
+      if (isEndpoint(value)) {
+        yield { section, name: key, endpoint: value };
+      } else if (value && typeof value === 'object') {
+        for (const [child, endpoint] of Object.entries(value)) {
+          if (isEndpoint(endpoint)) yield { section, name: `${key}.${child}`, endpoint };
+        }
+      }
+    }
+  }
 }

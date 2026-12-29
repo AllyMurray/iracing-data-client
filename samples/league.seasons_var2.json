@@ -5,7 +5,7 @@
       "league_id": 7058,
       "season_id": 97901,
       "points_system_id": 1,
-      "season_name": "S12",
+      "season_name": "Sample league season",
       "active": true,
       "hidden": false,
       "num_drops": 0,
@@ -44,14 +44,14 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     },
     {
       "league_id": 7058,
       "season_id": 97900,
       "points_system_id": 1,
-      "season_name": "S12 Media Day",
+      "season_name": "Sample league season",
       "active": true,
       "hidden": false,
       "num_drops": 0,
@@ -90,14 +90,14 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     },
     {
       "league_id": 7058,
       "season_id": 113498,
       "points_system_id": 1,
-      "season_name": "S13",
+      "season_name": "Sample league season",
       "active": true,
       "hidden": false,
       "num_drops": 0,
@@ -176,14 +176,14 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     },
     {
       "league_id": 7058,
       "season_id": 124867,
       "points_system_id": 1,
-      "season_name": "S14 - Legends",
+      "season_name": "Sample league season",
       "active": true,
       "hidden": false,
       "num_drops": 0,
@@ -222,14 +222,14 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     },
     {
       "league_id": 7058,
       "season_id": 96690,
       "points_system_id": 1,
-      "season_name": "WTEC Winter Series 2023",
+      "season_name": "Sample league season",
       "active": true,
       "hidden": false,
       "num_drops": 0,
@@ -316,8 +316,8 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     }
   ],
   "success": true,

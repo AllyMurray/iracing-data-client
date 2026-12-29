@@ -1,17 +1,17 @@
 {
-  "cust_id": 926270,
-  "display_name": "Alistair Murray",
-  "first_name": "Alistair",
-  "last_name": "Murray",
-  "on_car_name": "Murray",
+  "cust_id": -1,
+  "display_name": "Driver 1",
+  "first_name": "Driver",
+  "last_name": "1",
+  "on_car_name": "Driver 1",
   "member_since": "2023-07-31",
   "flair_id": 237,
   "flair_name": "Scotland",
   "flair_shortname": "SCT",
   "flair_country_code": "SCT",
-  "last_login": "2026-02-10T20:20:49.588810297Z",
-  "read_tc": "2024-09-25T16:18:14Z",
-  "read_pp": "2024-10-29T19:48:26Z",
+  "last_login": "2000-01-01T00:00:00Z",
+  "read_tc": "2026-09-06T16:29:39Z",
+  "read_pp": "2026-09-06T16:29:36Z",
   "read_comp_rules": "2023-07-31T15:20:46Z",
   "flags": 0,
   "connection_type": "BROADBAND+",
@@ -19,7 +19,7 @@
   "account": {
     "ir_dollars": 0,
     "ir_credits": 0,
-    "status": "dont_renew",
+    "status": "active",
     "country_rules": null
   },
   "helmet": {
@@ -456,6 +456,19 @@
       "content_ids": [
         208
       ]
+    },
+    {
+      "package_id": 552,
+      "content_ids": [
+        216
+      ]
+    },
+    {
+      "package_id": 554,
+      "content_ids": [
+        217,
+        218
+      ]
     }
   ],
   "track_packages": [
@@ -499,7 +512,11 @@
       "package_id": 11,
       "content_ids": [
         50,
-        18
+        18,
+        596,
+        597,
+        598,
+        599
       ]
     },
     {
@@ -549,17 +566,11 @@
         552,
         553,
         554,
+        587,
         555,
         556,
         557,
         558
-      ]
-    },
-    {
-      "package_id": 34,
-      "content_ids": [
-        158,
-        47
       ]
     },
     {
@@ -1059,15 +1070,23 @@
     24,
     25,
     283,
+    540,
     285,
+    542,
     287,
+    545,
     290,
+    547,
     293,
+    549,
+    551,
     295,
     297,
+    553,
     299,
     44,
     45,
+    557,
     301,
     46,
     47,
@@ -1210,6 +1229,8 @@
     254,
     511
   ],
+  "loaned_car_packages": [],
+  "loaned_track_packages": [],
   "dev": false,
   "alpha_tester": false,
   "rain_tester": false,
@@ -1220,7 +1241,7 @@
   "flags_hex": "0",
   "hundred_pct_club": false,
   "twenty_pct_discount": false,
-  "last_season": 5942,
+  "last_season": 6456,
   "has_additional_content": true,
   "has_read_tc": true,
   "has_read_pp": true

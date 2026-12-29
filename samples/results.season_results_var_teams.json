@@ -1,0 +1,2916 @@
+{
+  "success": true,
+  "season_id": 6671,
+  "race_week_num": 0,
+  "event_type": 5,
+  "results_list": [
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846020,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 4158
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 3941
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 18,
+          "strength_of_field": 5074
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 888746,
+      "event_strength_of_field": 4371,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 53,
+      "num_lead_changes": 8,
+      "num_teams": 47,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -1,
+      "winner_license_level": -1,
+      "winner_name": "Driver 1"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846021,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 3276
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 2337
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 19,
+          "strength_of_field": 3526
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 893079,
+      "event_strength_of_field": 3072,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 65,
+      "num_lead_changes": 4,
+      "num_teams": 47,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -2,
+      "winner_license_level": -1,
+      "winner_name": "Driver 2"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846022,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2675
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 1937
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 19,
+          "strength_of_field": 2966
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 895687,
+      "event_strength_of_field": 2562,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 58,
+      "num_lead_changes": 5,
+      "num_teams": 47,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -3,
+      "winner_license_level": -1,
+      "winner_name": "Driver 3"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846023,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2342
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 11,
+          "strength_of_field": 1588
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 20,
+          "strength_of_field": 2545
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 896081,
+      "event_strength_of_field": 2229,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 62,
+      "num_lead_changes": 4,
+      "num_teams": 47,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -4,
+      "winner_license_level": -1,
+      "winner_name": "Driver 4"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846024,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2134
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 11,
+          "strength_of_field": 1157
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 20,
+          "strength_of_field": 2310
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 897860,
+      "event_strength_of_field": 1940,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 57,
+      "num_lead_changes": 10,
+      "num_teams": 47,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -5,
+      "winner_license_level": -1,
+      "winner_name": "Driver 5"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846025,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1957
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 31,
+          "strength_of_field": 2080
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 896547,
+      "event_strength_of_field": 2025,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 61,
+      "num_lead_changes": 6,
+      "num_teams": 47,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -6,
+      "winner_license_level": -1,
+      "winner_name": "Driver 6"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846026,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1804
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 31,
+          "strength_of_field": 1787
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 899826,
+      "event_strength_of_field": 1793,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 61,
+      "num_lead_changes": 9,
+      "num_teams": 47,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -7,
+      "winner_license_level": -1,
+      "winner_name": "Driver 7"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846027,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1753
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 30,
+          "strength_of_field": 1544
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 895130,
+      "event_strength_of_field": 1603,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 64,
+      "num_lead_changes": 7,
+      "num_teams": 46,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -8,
+      "winner_license_level": -1,
+      "winner_name": "Driver 8"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846028,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1462
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 30,
+          "strength_of_field": 1288
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 893756,
+      "event_strength_of_field": 1363,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 57,
+      "num_lead_changes": 8,
+      "num_teams": 46,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -9,
+      "winner_license_level": -1,
+      "winner_name": "Driver 9"
+    },
+    {
+      "session_id": 331063744,
+      "subsession_id": 90846029,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1130
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 30,
+          "strength_of_field": 865
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 899792,
+      "event_strength_of_field": 937,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 48,
+      "num_lead_changes": 6,
+      "num_teams": 46,
+      "official_session": true,
+      "start_time": "2026-12-19T02:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -10,
+      "winner_license_level": -1,
+      "winner_name": "Driver 10"
+    },
+    {
+      "session_id": 331086238,
+      "subsession_id": 90851133,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 4701
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 3806
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 16,
+          "strength_of_field": 4620
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 886516,
+      "event_strength_of_field": 4409,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 46,
+      "num_lead_changes": 6,
+      "num_teams": 44,
+      "official_session": true,
+      "start_time": "2026-12-19T07:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -11,
+      "winner_license_level": -1,
+      "winner_name": "Driver 11"
+    },
+    {
+      "session_id": 331086238,
+      "subsession_id": 90851134,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 3166
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 10,
+          "strength_of_field": 2273
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 17,
+          "strength_of_field": 3239
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 890482,
+      "event_strength_of_field": 2930,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 59,
+      "num_lead_changes": 7,
+      "num_teams": 44,
+      "official_session": true,
+      "start_time": "2026-12-19T07:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -12,
+      "winner_license_level": -1,
+      "winner_name": "Driver 12"
+    },
+    {
+      "session_id": 331086238,
+      "subsession_id": 90851135,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 2603
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 10,
+          "strength_of_field": 1411
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 17,
+          "strength_of_field": 2790
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 893272,
+      "event_strength_of_field": 2337,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 52,
+      "num_lead_changes": 8,
+      "num_teams": 44,
+      "official_session": true,
+      "start_time": "2026-12-19T07:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -13,
+      "winner_license_level": -1,
+      "winner_name": "Driver 13"
+    },
+    {
+      "session_id": 331086238,
+      "subsession_id": 90851136,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 18,
+          "strength_of_field": 2228
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 25,
+          "strength_of_field": 2406
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 893890,
+      "event_strength_of_field": 2303,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 55,
+      "num_lead_changes": 6,
+      "num_teams": 43,
+      "official_session": true,
+      "start_time": "2026-12-19T07:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -14,
+      "winner_license_level": -1,
+      "winner_name": "Driver 14"
+    },
+    {
+      "session_id": 331086238,
+      "subsession_id": 90851137,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 1879
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 26,
+          "strength_of_field": 1922
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 890029,
+      "event_strength_of_field": 1896,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 52,
+      "num_lead_changes": 11,
+      "num_teams": 43,
+      "official_session": true,
+      "start_time": "2026-12-19T07:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -15,
+      "winner_license_level": -1,
+      "winner_name": "Driver 15"
+    },
+    {
+      "session_id": 331086238,
+      "subsession_id": 90851138,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 1358
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 26,
+          "strength_of_field": 1247
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 895565,
+      "event_strength_of_field": 1266,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 49,
+      "num_lead_changes": 8,
+      "num_teams": 43,
+      "official_session": true,
+      "start_time": "2026-12-19T07:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -16,
+      "winner_license_level": -1,
+      "winner_name": "Driver 16"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862619,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 5546
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 4426
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 5547
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 883698,
+      "event_strength_of_field": 5211,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 54,
+      "num_lead_changes": 10,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -17,
+      "winner_license_level": -1,
+      "winner_name": "Driver 17"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862620,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 3958
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 3145
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 4113
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 887752,
+      "event_strength_of_field": 3820,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 58,
+      "num_lead_changes": 11,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -18,
+      "winner_license_level": -1,
+      "winner_name": "Driver 18"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862621,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 3511
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 2688
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 3566
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 888980,
+      "event_strength_of_field": 3310,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 59,
+      "num_lead_changes": 9,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -19,
+      "winner_license_level": -1,
+      "winner_name": "Driver 19"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862622,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 3079
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 2477
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 3144
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 891624,
+      "event_strength_of_field": 2937,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 61,
+      "num_lead_changes": 11,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -20,
+      "winner_license_level": -1,
+      "winner_name": "Driver 20"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862623,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 2771
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 2203
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 2965
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 892469,
+      "event_strength_of_field": 2707,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 55,
+      "num_lead_changes": 6,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -21,
+      "winner_license_level": -1,
+      "winner_name": "Driver 21"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862624,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 2681
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 1944
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 2785
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 893728,
+      "event_strength_of_field": 2518,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 55,
+      "num_lead_changes": 14,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -22,
+      "winner_license_level": -1,
+      "winner_name": "Driver 22"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862625,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 2541
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 1614
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 2621
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 893276,
+      "event_strength_of_field": 2313,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 63,
+      "num_lead_changes": 7,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -23,
+      "winner_license_level": -1,
+      "winner_name": "Driver 23"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862626,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 17,
+          "strength_of_field": 2335
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 11,
+          "strength_of_field": 1408
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 22,
+          "strength_of_field": 2461
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 894897,
+      "event_strength_of_field": 2150,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 61,
+      "num_lead_changes": 8,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -24,
+      "winner_license_level": -1,
+      "winner_name": "Driver 24"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862627,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2186
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 10,
+          "strength_of_field": 1017
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 24,
+          "strength_of_field": 2314
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 893645,
+      "event_strength_of_field": 1952,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 62,
+      "num_lead_changes": 0,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -25,
+      "winner_license_level": -1,
+      "winner_name": "Driver 25"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862628,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2065
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 34,
+          "strength_of_field": 2118
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 892623,
+      "event_strength_of_field": 2087,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 58,
+      "num_lead_changes": 4,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -26,
+      "winner_license_level": -1,
+      "winner_name": "Driver 26"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862629,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2006
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 34,
+          "strength_of_field": 1876
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 893227,
+      "event_strength_of_field": 1925,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 62,
+      "num_lead_changes": 5,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -27,
+      "winner_license_level": -1,
+      "winner_name": "Driver 27"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862630,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1847
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 34,
+          "strength_of_field": 1753
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 895905,
+      "event_strength_of_field": 1779,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 63,
+      "num_lead_changes": 5,
+      "num_teams": 50,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -28,
+      "winner_license_level": -1,
+      "winner_name": "Driver 28"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862631,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1701
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 33,
+          "strength_of_field": 1636
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 896280,
+      "event_strength_of_field": 1640,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 62,
+      "num_lead_changes": 11,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -29,
+      "winner_license_level": -1,
+      "winner_name": "Driver 29"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862632,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1581
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 33,
+          "strength_of_field": 1472
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 896275,
+      "event_strength_of_field": 1493,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 59,
+      "num_lead_changes": 0,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -30,
+      "winner_license_level": -1,
+      "winner_name": "Driver 30"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862633,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1386
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 33,
+          "strength_of_field": 1276
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 899244,
+      "event_strength_of_field": 1301,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 61,
+      "num_lead_changes": 4,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -31,
+      "winner_license_level": -1,
+      "winner_name": "Driver 31"
+    },
+    {
+      "session_id": 331134996,
+      "subsession_id": 90862634,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1073
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 33,
+          "strength_of_field": 863
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 904102,
+      "event_strength_of_field": 926,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 51,
+      "num_lead_changes": 10,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-19T18:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -32,
+      "winner_license_level": -1,
+      "winner_name": "Driver 32"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884312,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 5315
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 5320
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 5207
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 898999,
+      "event_strength_of_field": 5213,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 54,
+      "num_lead_changes": 8,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -33,
+      "winner_license_level": -1,
+      "winner_name": "Driver 33"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884313,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 3854
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 3480
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 3933
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 903554,
+      "event_strength_of_field": 3826,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 59,
+      "num_lead_changes": 5,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -34,
+      "winner_license_level": -1,
+      "winner_name": "Driver 34"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884314,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 3374
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 2876
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 3285
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 898703,
+      "event_strength_of_field": 3192,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 55,
+      "num_lead_changes": 9,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -35,
+      "winner_license_level": -1,
+      "winner_name": "Driver 35"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884315,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 3057
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 2461
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 3039
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 900240,
+      "event_strength_of_field": 2882,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 52,
+      "num_lead_changes": 5,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -36,
+      "winner_license_level": -1,
+      "winner_name": "Driver 36"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884316,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2777
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 2148
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 2834
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 902228,
+      "event_strength_of_field": 2634,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 64,
+      "num_lead_changes": 2,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -37,
+      "winner_license_level": -1,
+      "winner_name": "Driver 37"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884317,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2626
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 1928
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 2636
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 905649,
+      "event_strength_of_field": 2424,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 55,
+      "num_lead_changes": 6,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -38,
+      "winner_license_level": -1,
+      "winner_name": "Driver 38"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884318,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2492
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 12,
+          "strength_of_field": 1789
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 21,
+          "strength_of_field": 2438
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 904656,
+      "event_strength_of_field": 2277,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 59,
+      "num_lead_changes": 6,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -39,
+      "winner_license_level": -1,
+      "winner_name": "Driver 39"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884319,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2386
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 11,
+          "strength_of_field": 1528
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 22,
+          "strength_of_field": 2305
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 904965,
+      "event_strength_of_field": 2110,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 59,
+      "num_lead_changes": 9,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -40,
+      "winner_license_level": -1,
+      "winner_name": "Driver 40"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884320,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2209
+        },
+        {
+          "car_class_id": 2523,
+          "short_name": "Dallara P217",
+          "name": "Dallara P217",
+          "num_entries": 10,
+          "strength_of_field": 982
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 23,
+          "strength_of_field": 2130
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 908566,
+      "event_strength_of_field": 1867,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 60,
+      "num_lead_changes": 5,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -41,
+      "winner_license_level": -1,
+      "winner_name": "Driver 41"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884321,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 2042
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 33,
+          "strength_of_field": 1975
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 904905,
+      "event_strength_of_field": 2001,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 62,
+      "num_lead_changes": 4,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -42,
+      "winner_license_level": -1,
+      "winner_name": "Driver 42"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884322,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1967
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 33,
+          "strength_of_field": 1856
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 905708,
+      "event_strength_of_field": 1878,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 60,
+      "num_lead_changes": 3,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -43,
+      "winner_license_level": -1,
+      "winner_name": "Driver 43"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884323,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1821
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 33,
+          "strength_of_field": 1711
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 909142,
+      "event_strength_of_field": 1724,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 56,
+      "num_lead_changes": 6,
+      "num_teams": 49,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -44,
+      "winner_license_level": -1,
+      "winner_name": "Driver 44"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884324,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1651
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 32,
+          "strength_of_field": 1513
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 911891,
+      "event_strength_of_field": 1566,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 59,
+      "num_lead_changes": 9,
+      "num_teams": 48,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -45,
+      "winner_license_level": -1,
+      "winner_name": "Driver 45"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884325,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 16,
+          "strength_of_field": 1423
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 32,
+          "strength_of_field": 1352
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 910504,
+      "event_strength_of_field": 1375,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 58,
+      "num_lead_changes": 6,
+      "num_teams": 48,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -46,
+      "winner_license_level": -1,
+      "winner_name": "Driver 46"
+    },
+    {
+      "session_id": 331224289,
+      "subsession_id": 90884326,
+      "race_week_num": 0,
+      "cust_session": false,
+      "friend_session": false,
+      "watched_session": false,
+      "car_classes": [
+        {
+          "car_class_id": 4029,
+          "short_name": "GTP",
+          "name": "GTP",
+          "num_entries": 15,
+          "strength_of_field": 987
+        },
+        {
+          "car_class_id": 4011,
+          "short_name": "IMSA23",
+          "name": "IMSA23",
+          "num_entries": 33,
+          "strength_of_field": 889
+        }
+      ],
+      "driver_changes": true,
+      "event_best_lap_time": 920132,
+      "event_strength_of_field": 922,
+      "event_type": 5,
+      "event_type_name": "Race",
+      "farm": {
+        "farm_id": 117,
+        "display_name": "US-East-OH",
+        "image_path": "/member_images/flags/us-amazon.png",
+        "displayed": true
+      },
+      "num_caution_laps": 0,
+      "num_cautions": 0,
+      "num_drivers": 50,
+      "num_lead_changes": 6,
+      "num_teams": 48,
+      "official_session": true,
+      "start_time": "2026-12-20T14:00:00Z",
+      "track": {
+        "config_name": "Classic Boot",
+        "track_id": 435,
+        "track_name": "Watkins Glen International"
+      },
+      "winner_helmet": {
+        "pattern": 0,
+        "color1": "FFFFFF",
+        "color2": "FFFFFF",
+        "color3": "FFFFFF",
+        "face_type": 0,
+        "helmet_type": 0
+      },
+      "winner_id": -47,
+      "winner_license_level": -1,
+      "winner_name": "Driver 47"
+    }
+  ]
+}

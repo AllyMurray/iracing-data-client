@@ -15,7 +15,7 @@ const seasonService = iracing.season;
 
 ### `list(params)`
 
-Get a list of seasons for a given year and quarter.
+Get a list of seasons for a given year and quarter. Use [`lookup.currentSeason()`](/iracing-data-client/api/services/lookup/#currentseason) to find the current values.
 
 <Tabs>
   <TabItem label="Details">
@@ -29,7 +29,7 @@ Get a list of seasons for a given year and quarter.
   </TabItem>
   <TabItem label="Example">
     ```typescript
-    const seasons = await iracing.season.list({
+    const { seasons } = await iracing.season.list({
       seasonYear: 2024,
       seasonQuarter: 3
     });
@@ -80,7 +80,7 @@ Get the race guide showing upcoming sessions.
 
 ### `spectatorSubsessionids(params?)`
 
-Get subsession IDs available for spectating.
+Get subsession IDs available for spectating. Pass an ID to [`session.regDriversList()`](/iracing-data-client/api/services/session/) to see the registered drivers.
 
 <Tabs>
   <TabItem label="Details">
