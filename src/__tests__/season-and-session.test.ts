@@ -1,5 +1,6 @@
 import { describe, expect, it, mock } from 'bun:test';
 import { deepStrictEqual, rejects } from 'node:assert/strict';
+import customerHeats from '../../samples/league.cust_league_sessions_var_heats.json';
 import customerSessions from '../../samples/league.cust_league_sessions_var_missing_images.json';
 import leagueSessions from '../../samples/league.season_sessions_var_mixed.json';
 import leagueWeather from '../../samples/league.season_sessions_var_weather.json';
@@ -37,6 +38,16 @@ function camelCaseSample(value: unknown): unknown {
 }
 
 describe('League sessions with default validation', () => {
+  it('preserves heat settings before registration opens and while it is open', async () => {
+    const { client } = withResponse(customerHeats);
+    const result = await client.league.custLeagueSessions();
+    deepStrictEqual(result, camelCaseSample(customerHeats));
+    expect(
+      result.sessions.some((s) => s.heatSesInfo && !s.openRegExpires && !s.sessionId),
+    ).toBeTrue();
+    expect(result.sessions.some((s) => s.heatSesInfo?.description && s.sessionId)).toBeTrue();
+  });
+
   it('preserves scheduled sessions, non-heat results and winners with an ID only', async () => {
     const { client } = withResponse(leagueSessions);
     const result = await client.league.seasonSessions({

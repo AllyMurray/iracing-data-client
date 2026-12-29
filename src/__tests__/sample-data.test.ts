@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { generateZodSchemaFromSample } from '../../scripts/generate-sdk/schema-generator';
@@ -738,6 +745,35 @@ describe('API sample sanitisation', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it.each(['league.cust_league_sessions', 'hosted.combined_sessions', 'hosted.sessions'])(
+    'retains rare %s fields when only named variants contain sessions',
+    async (endpoint) => {
+      const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
+      try {
+        const samples = join(import.meta.dir, '../../samples');
+        for (const file of readdirSync(samples).filter((f) => f.startsWith(endpoint + '_var_'))) {
+          copyFileSync(join(samples, file), join(dir, file));
+        }
+        const [section, name] = endpoint.split('.');
+        const samplePath = join(dir, endpoint + '.json');
+        writeSample(samplePath, endpoint, { sessions: [] });
+        const types = await generateSectionTypes(section, [
+          { section, name, method: toCamelCase(endpoint), params: {}, url: '', samplePath },
+        ]);
+        expect(types).toContain('heatSesInfo: z.optional(z.object(');
+        expect(types).toContain('description: z.optional(z.string())');
+        expect(types).toContain('equalizeFuelFillTimes: z.optional(z.boolean())');
+        expect(types).toContain('precipChanceBeforeSession: z.optional(z.number())');
+        if (section === 'league') {
+          expect(types).toContain('adaptiveAiDifficulty: z.optional(z.number())');
+          expect(types).toContain('qualSetupFilename: z.optional(z.string())');
+        }
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
 
   it('uses account defaults when member.info omits the ID and reports required IDs as missing', () => {
     const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));

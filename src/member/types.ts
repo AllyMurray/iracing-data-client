@@ -260,7 +260,7 @@ const MemberProfile = z.object({
       awardDate: z.string(),
       awardOrder: z.number(),
       awardedDescription: z.string(),
-      custId: z.number(),
+      custId: z.optional(z.number()),
       description: z.string(),
       groupName: z.string(),
       hasPdf: z.boolean(),

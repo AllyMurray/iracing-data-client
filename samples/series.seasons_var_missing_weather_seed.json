@@ -1,0 +1,4058 @@
+[
+  {
+    "season_id": 5382,
+    "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+    "active": true,
+    "allowed_season_members": null,
+    "car_class_ids": [
+      93
+    ],
+    "car_switching": false,
+    "car_types": [
+      {
+        "car_type": "dirt"
+      },
+      {
+        "car_type": "dirtoval"
+      },
+      {
+        "car_type": "wingedsprintcar"
+      }
+    ],
+    "caution_laps_do_not_count": false,
+    "complete": false,
+    "connection_black_flag": true,
+    "consec_caution_within_nlaps": 2,
+    "consec_cautions_single_file": false,
+    "cross_license": false,
+    "distributed_matchmaking": false,
+    "driver_change_rule": 0,
+    "driver_changes": false,
+    "drops": 6,
+    "enable_pitlane_collisions": false,
+    "fixed_setup": true,
+    "green_white_checkered_limit": 0,
+    "grid_by_class": false,
+    "hardcore_level": 1,
+    "has_supersessions": false,
+    "heat_ses_info": {
+      "consolation_delta_max_field_size": 0,
+      "consolation_delta_session_laps": 0,
+      "consolation_delta_session_length_minutes": 0,
+      "consolation_first_max_field_size": 9,
+      "consolation_first_session_laps": 10,
+      "consolation_first_session_length_minutes": 10,
+      "consolation_num_position_to_invert": 0,
+      "consolation_num_to_consolation": 0,
+      "consolation_num_to_main": 1,
+      "consolation_run_always": false,
+      "consolation_scores_champ_points": false,
+      "created": "2025-01-06T17:38:41Z",
+      "cust_id": 0,
+      "description": "30 Entries - 5 Minute Practice\r\n2 Lap, 2 Minute Qualifying \r\n3, 10 lap heat races\r\n1, 10 lap consolation race\r\nFeature - 24 Cars Cautions DNC",
+      "heat_caution_type": 0,
+      "heat_info_id": 180238,
+      "heat_info_name": "2025 Dirt Sprint Car Tour",
+      "heat_laps": 10,
+      "heat_length_minutes": 10,
+      "heat_max_field_size": 10,
+      "heat_num_from_each_to_main": 7,
+      "heat_num_position_to_invert": 0,
+      "heat_scores_champ_points": true,
+      "heat_session_minutes_estimate": 120,
+      "hidden": false,
+      "main_laps": 35,
+      "main_length_minutes": 60,
+      "main_max_field_size": 24,
+      "main_num_position_to_invert": 0,
+      "max_entrants": 30,
+      "open_practice": true,
+      "pre_main_practice_length_minutes": 0,
+      "pre_qual_num_to_main": 0,
+      "pre_qual_practice_length_minutes": 5,
+      "qual_caution_type": 0,
+      "qual_laps": 2,
+      "qual_length_minutes": 2,
+      "qual_num_to_main": 0,
+      "qual_open_delay_seconds": 0,
+      "qual_scores_champ_points": true,
+      "qual_scoring": 0,
+      "qual_style": 1,
+      "race_style": 1
+    },
+    "ignore_license_for_practice": true,
+    "incident_limit": 12,
+    "incident_warn_mode": 0,
+    "incident_warn_param1": 0,
+    "incident_warn_param2": 0,
+    "is_heat_racing": true,
+    "license_group": 3,
+    "license_group_types": [
+      {
+        "license_group_type": 3
+      }
+    ],
+    "lucky_dog": false,
+    "max_team_drivers": 1,
+    "max_weeks": 37,
+    "min_team_drivers": 1,
+    "multiclass": false,
+    "must_use_diff_tire_types_in_race": false,
+    "next_race_session": null,
+    "num_fast_tows": 0,
+    "num_opt_laps": 0,
+    "official": true,
+    "op_duration": 120,
+    "open_practice_session_type_id": 170,
+    "qualifier_must_start_race": false,
+    "race_week": 29,
+    "race_week_to_make_divisions": 0,
+    "reg_user_count": 0,
+    "region_competition": true,
+    "restrict_by_member": false,
+    "restrict_to_car": false,
+    "restrict_viewing": false,
+    "schedule_description": "Four timeslots per race week",
+    "schedules": [
+      {
+        "season_id": 5382,
+        "race_week_num": 0,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 253733,
+            "race_setup_id": 253738,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 69,
+            "session_times": [
+              "2025-02-05T02:00:00Z",
+              "2025-02-05T22:00:00Z",
+              "2025-02-07T02:00:00Z",
+              "2025-02-09T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 2 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-02-05",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 279,
+          "track_name": "Volusia Speedway Park"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -128300799248869,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 24,
+          "simulated_start_time": "2025-02-08T16:50:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 79,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 3,
+            "temp_high": 21.6,
+            "temp_low": 20.8,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 13.2,
+            "wind_low": 10.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 1
+        },
+        "week_end_time": "2025-02-09T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 1,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 253735,
+            "race_setup_id": 253734,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-02-12T02:00:00Z",
+              "2025-02-12T22:00:00Z",
+              "2025-02-14T02:00:00Z",
+              "2025-02-16T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 2 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-02-12",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 303,
+          "track_name": "Limaland Motorsports Park"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -103300879507955,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 78,
+          "simulated_start_time": "2025-04-01T19:35:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 19.6,
+            "temp_low": 19,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 7.5,
+            "wind_low": 5.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-02-16T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 2,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 253737,
+            "race_setup_id": 253736,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 61,
+            "session_times": [
+              "2025-02-19T02:00:00Z",
+              "2025-02-19T22:00:00Z",
+              "2025-02-21T02:00:00Z",
+              "2025-02-23T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 2 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-02-19",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 387,
+          "track_name": "Cedar Lake Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -7448200940528,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 71,
+          "simulated_start_time": "2025-04-01T13:40:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 67,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 18.7,
+            "temp_low": 18.7,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 15.5,
+            "wind_low": 14.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-02-23T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 3,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 253733,
+            "race_setup_id": 253738,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 69,
+            "session_times": [
+              "2025-02-26T02:00:00Z",
+              "2025-02-26T22:00:00Z",
+              "2025-02-28T02:00:00Z",
+              "2025-03-02T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 2 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-02-26",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 279,
+          "track_name": "Volusia Speedway Park"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 95165085348233,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 70,
+          "simulated_start_time": "2025-03-01T17:45:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 77,
+          "time_of_day": 4,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 3,
+            "temp_high": 21.7,
+            "temp_low": 21,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 10.4,
+            "wind_low": 10.3,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-03-02T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 4,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 253740,
+            "race_setup_id": 253739,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 67,
+            "session_times": [
+              "2025-03-05T02:00:00Z",
+              "2025-03-05T22:00:00Z",
+              "2025-03-07T02:00:00Z",
+              "2025-03-09T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 2 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-03-05",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 314,
+          "track_name": "The Dirt Track at Charlotte"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 54767816341238,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 59,
+          "simulated_start_time": "2025-03-08T17:05:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 70,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 2,
+            "temp_high": 19.2,
+            "temp_low": 18.8,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 22,
+            "wind_low": 18.1,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 1,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-03-09T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 5,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257454,
+            "race_setup_id": 257453,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 62,
+            "session_times": [
+              "2025-03-19T01:00:00Z",
+              "2025-03-19T21:00:00Z",
+              "2025-03-21T01:00:00Z",
+              "2025-03-23T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-03-19",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "config_name": "Dirt Track",
+          "track_id": 494,
+          "track_name": "Kevin Harvick's Kern Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 47203529480527,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 41,
+          "simulated_start_time": "2025-03-15T18:15:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 68,
+          "time_of_day": 4,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 20.1,
+            "temp_low": 19.6,
+            "temp_units": 1,
+            "wind_dir": 0,
+            "wind_high": 18,
+            "wind_low": 12,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 11
+        },
+        "week_end_time": "2025-03-23T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 6,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257460,
+            "race_setup_id": 257459,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-03-26T01:00:00Z",
+              "2025-03-26T21:00:00Z",
+              "2025-03-28T01:00:00Z",
+              "2025-03-30T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-03-26",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "config_name": "Tires in",
+          "track_id": 320,
+          "track_name": "Kokomo Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 103703454081328,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 62,
+          "simulated_start_time": "2025-04-01T18:45:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 1,
+            "temp_high": 18.9,
+            "temp_low": 18.7,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 20.6,
+            "wind_low": 18.3,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 10
+        },
+        "week_end_time": "2025-03-30T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 7,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257466,
+            "race_setup_id": 257465,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 67,
+            "session_times": [
+              "2025-04-02T01:00:00Z",
+              "2025-04-02T21:00:00Z",
+              "2025-04-04T01:00:00Z",
+              "2025-04-06T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-02",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 351,
+          "track_name": "Lernerville Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -46004396806263,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 52,
+          "simulated_start_time": "2025-04-05T19:45:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 3,
+            "temp_high": 18.7,
+            "temp_low": 18.8,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 11.6,
+            "wind_low": 10.2,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-04-06T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 8,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257476,
+            "race_setup_id": 257475,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-04-09T01:00:00Z",
+              "2025-04-09T21:00:00Z",
+              "2025-04-11T01:00:00Z",
+              "2025-04-13T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-09",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 438,
+          "track_name": "Federated Auto Parts Raceway at I-55"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -71075712055963,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 60,
+          "simulated_start_time": "2025-04-12T18:50:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 66,
+          "time_of_day": 4,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 18.4,
+            "temp_low": 18.4,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 30.4,
+            "wind_low": 26.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-04-13T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 9,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257458,
+            "race_setup_id": 257457,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 76,
+            "session_times": [
+              "2025-04-16T01:00:00Z",
+              "2025-04-16T21:00:00Z",
+              "2025-04-18T01:00:00Z",
+              "2025-04-20T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-16",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 305,
+          "track_name": "Knoxville Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -134384546387590,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 57,
+          "simulated_start_time": "2025-04-19T18:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 68,
+          "time_of_day": 4,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 2,
+            "temp_high": 18.6,
+            "temp_low": 18.6,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 30,
+            "wind_low": 24.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 3,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-04-20T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 10,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257478,
+            "race_setup_id": 257477,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 78,
+            "session_times": [
+              "2025-04-23T01:00:00Z",
+              "2025-04-23T21:00:00Z",
+              "2025-04-25T01:00:00Z",
+              "2025-04-27T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-23",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 446,
+          "track_name": "Port Royal Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": true,
+          "forecast_options": {
+            "allow_fog": true,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -101156073060567,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 43,
+          "simulated_start_time": "2025-04-26T12:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 66,
+          "time_of_day": 9,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 20.4,
+            "temp_low": 19.7,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 25.4,
+            "wind_low": 19.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-04-27T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 11,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257448,
+            "race_setup_id": 257447,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 68,
+            "session_times": [
+              "2025-04-30T01:00:00Z",
+              "2025-04-30T21:00:00Z",
+              "2025-05-02T01:00:00Z",
+              "2025-05-04T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-04-30",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 273,
+          "track_name": "Eldora Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 68,
+          "simulated_start_time": "2025-05-03T15:10:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 24.6,
+            "temp_low": 23.7,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 12.6,
+            "wind_low": 10.2,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 14
+        },
+        "week_end_time": "2025-05-04T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 12,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257486,
+            "race_setup_id": 257485,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 81,
+            "session_times": [
+              "2025-05-07T01:00:00Z",
+              "2025-05-07T21:00:00Z",
+              "2025-05-09T01:00:00Z",
+              "2025-05-11T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-05-07",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 274,
+          "track_name": "Williams Grove Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 94,
+          "simulated_start_time": "2025-05-10T20:10:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 68,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 22.6,
+            "temp_low": 20.8,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 11.1,
+            "wind_low": 10.1,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 10
+        },
+        "week_end_time": "2025-05-11T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 13,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257470,
+            "race_setup_id": 257469,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 67,
+            "session_times": [
+              "2025-05-14T01:00:00Z",
+              "2025-05-14T21:00:00Z",
+              "2025-05-16T01:00:00Z",
+              "2025-05-18T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-05-14",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 462,
+          "track_name": "Lincoln Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 99,
+          "simulated_start_time": "2025-05-17T14:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 1,
+            "temp_high": 22.7,
+            "temp_low": 20.3,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 19.8,
+            "wind_low": 17.9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 14
+        },
+        "week_end_time": "2025-05-18T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 14,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257450,
+            "race_setup_id": 257449,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-05-21T01:00:00Z",
+              "2025-05-21T21:00:00Z",
+              "2025-05-23T01:00:00Z",
+              "2025-05-25T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-05-21",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 344,
+          "track_name": "Fairbury Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -1173425710094905,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 41,
+          "simulated_start_time": "2025-05-24T12:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 9,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 27,
+            "temp_low": 25.9,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 15.2,
+            "wind_low": 13.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2025-05-25T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 15,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257482,
+            "race_setup_id": 257481,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 64,
+            "session_times": [
+              "2025-05-28T01:00:00Z",
+              "2025-05-28T21:00:00Z",
+              "2025-05-30T01:00:00Z",
+              "2025-06-01T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-05-28",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 373,
+          "track_name": "Weedsport Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 4981872422010138,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 99,
+          "simulated_start_time": "2025-05-31T21:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 66,
+          "time_of_day": 3,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 3,
+            "temp_high": 18.8,
+            "temp_low": 18.8,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 19.8,
+            "wind_low": 18.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 12
+        },
+        "week_end_time": "2025-06-01T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 16,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257458,
+            "race_setup_id": 257457,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 76,
+            "session_times": [
+              "2025-06-04T01:00:00Z",
+              "2025-06-04T21:00:00Z",
+              "2025-06-06T01:00:00Z",
+              "2025-06-08T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-06-04",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 305,
+          "track_name": "Knoxville Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -1107134677075904,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 100,
+          "simulated_start_time": "2025-06-07T15:15:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 2,
+          "temp_units": 0,
+          "temp_value": 70,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 0,
+            "temp_high": 21.4,
+            "temp_low": 20.9,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 27.1,
+            "wind_low": 25.3,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 16
+        },
+        "week_end_time": "2025-06-08T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 17,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257452,
+            "race_setup_id": 257451,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-06-18T01:00:00Z",
+              "2025-06-18T21:00:00Z",
+              "2025-06-20T01:00:00Z",
+              "2025-06-22T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-06-18",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 531,
+          "track_name": "Huset's Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 856896916100900,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 23,
+          "simulated_start_time": "2025-06-21T15:30:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 86,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 29.9,
+            "temp_low": 29.8,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 10.2,
+            "wind_low": 9.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-06-22T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 18,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257442,
+            "race_setup_id": 257441,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 61,
+            "session_times": [
+              "2025-06-25T01:00:00Z",
+              "2025-06-25T21:00:00Z",
+              "2025-06-27T01:00:00Z",
+              "2025-06-29T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-06-25",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 387,
+          "track_name": "Cedar Lake Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -2667328466453773,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 98,
+          "simulated_start_time": "2025-06-28T21:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 20.6,
+            "temp_low": 20,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 14.9,
+            "wind_low": 14.2,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 9
+        },
+        "week_end_time": "2025-06-29T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 19,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257484,
+            "race_setup_id": 257483,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 66,
+            "session_times": [
+              "2025-07-02T01:00:00Z",
+              "2025-07-02T21:00:00Z",
+              "2025-07-04T01:00:00Z",
+              "2025-07-06T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-02",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 452,
+          "track_name": "Lucas Oil Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -3660063716922874,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 99,
+          "simulated_start_time": "2025-07-05T20:40:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 74,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 23.3,
+            "temp_low": 21.9,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 11.6,
+            "wind_low": 10.6,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 3,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-07-06T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 20,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257460,
+            "race_setup_id": 257459,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-07-09T01:00:00Z",
+              "2025-07-09T21:00:00Z",
+              "2025-07-11T01:00:00Z",
+              "2025-07-13T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-09",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "config_name": "Tires out",
+          "track_id": 514,
+          "track_name": "Kokomo Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 5244040875563048,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 81,
+          "simulated_start_time": "2025-07-12T08:20:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 72,
+          "time_of_day": 1,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 25.1,
+            "temp_low": 22.1,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 15.1,
+            "wind_low": 11.3,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-07-13T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 21,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257448,
+            "race_setup_id": 257447,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 68,
+            "session_times": [
+              "2025-07-16T01:00:00Z",
+              "2025-07-16T21:00:00Z",
+              "2025-07-18T01:00:00Z",
+              "2025-07-20T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-16",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 273,
+          "track_name": "Eldora Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 8582374954801535,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 100,
+          "simulated_start_time": "2025-07-19T21:05:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 70,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 21,
+            "temp_low": 19.9,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 12.3,
+            "wind_low": 11.6,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-07-20T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 22,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257486,
+            "race_setup_id": 257485,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 81,
+            "session_times": [
+              "2025-07-23T01:00:00Z",
+              "2025-07-23T21:00:00Z",
+              "2025-07-25T01:00:00Z",
+              "2025-07-27T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-23",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 274,
+          "track_name": "Williams Grove Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -8596649032612217,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 74,
+          "simulated_start_time": "2025-07-26T15:05:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 1,
+            "temp_high": 25.7,
+            "temp_low": 25,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 20.2,
+            "wind_low": 19,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 11
+        },
+        "week_end_time": "2025-07-27T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 23,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257476,
+            "race_setup_id": 257475,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-07-30T01:00:00Z",
+              "2025-07-30T21:00:00Z",
+              "2025-08-01T01:00:00Z",
+              "2025-08-03T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-07-30",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 438,
+          "track_name": "Federated Auto Parts Raceway at I-55"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 8112599149990542,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 33,
+          "simulated_start_time": "2025-08-02T15:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 86,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 30.2,
+            "temp_low": 29.7,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 10.3,
+            "wind_low": 9.9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2025-08-03T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 24,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257458,
+            "race_setup_id": 257457,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 76,
+            "session_times": [
+              "2025-08-06T01:00:00Z",
+              "2025-08-06T21:00:00Z",
+              "2025-08-08T01:00:00Z",
+              "2025-08-10T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-08-06",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 305,
+          "track_name": "Knoxville Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 4278590922809191,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 51,
+          "simulated_start_time": "2025-08-09T14:45:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 81,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 27.7,
+            "temp_low": 27.2,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 13.1,
+            "wind_low": 12.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-08-10T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 25,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257474,
+            "race_setup_id": 257473,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 74,
+            "session_times": [
+              "2025-08-13T01:00:00Z",
+              "2025-08-13T21:00:00Z",
+              "2025-08-15T01:00:00Z",
+              "2025-08-17T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-08-13",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "config_name": "Dirt",
+          "track_id": 520,
+          "track_name": "Oswego Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 4176961151830904,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 33,
+          "simulated_start_time": "2025-08-16T12:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 81,
+          "time_of_day": 9,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 0,
+            "temp_high": 27.8,
+            "temp_low": 27.3,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 7,
+            "wind_low": 6.1,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 3
+        },
+        "week_end_time": "2025-08-17T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 26,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257450,
+            "race_setup_id": 257449,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-08-20T01:00:00Z",
+              "2025-08-20T21:00:00Z",
+              "2025-08-22T01:00:00Z",
+              "2025-08-24T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-08-20",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 344,
+          "track_name": "Fairbury Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -2119423939029684,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 54,
+          "simulated_start_time": "2025-08-23T13:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 2,
+          "temp_units": 0,
+          "temp_value": 80,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 0,
+            "temp_high": 27.2,
+            "temp_low": 26.8,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 11.7,
+            "wind_low": 10.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 7
+        },
+        "week_end_time": "2025-08-24T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 27,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257452,
+            "race_setup_id": 257451,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 59,
+            "session_times": [
+              "2025-08-27T01:00:00Z",
+              "2025-08-27T21:00:00Z",
+              "2025-08-29T01:00:00Z",
+              "2025-08-31T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-08-27",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 531,
+          "track_name": "Huset's Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -3133336443779721,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 93,
+          "simulated_start_time": "2025-08-30T21:10:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 3,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 20.8,
+            "temp_low": 20.2,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 19.1,
+            "wind_low": 18.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 11
+        },
+        "week_end_time": "2025-08-31T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 28,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257454,
+            "race_setup_id": 257453,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 62,
+            "session_times": [
+              "2025-09-03T01:00:00Z",
+              "2025-09-03T21:00:00Z",
+              "2025-09-05T01:00:00Z",
+              "2025-09-07T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-09-03",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "config_name": "Dirt Track",
+          "track_id": 494,
+          "track_name": "Kevin Harvick's Kern Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -3073226231531272,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 54,
+          "simulated_start_time": "2025-09-06T19:15:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 76,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 24.2,
+            "temp_low": 22.1,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 26,
+            "wind_low": 24.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 16
+        },
+        "week_end_time": "2025-09-07T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 29,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257448,
+            "race_setup_id": 257447,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 68,
+            "session_times": [
+              "2025-09-17T01:00:00Z",
+              "2025-09-17T21:00:00Z",
+              "2025-09-19T01:00:00Z",
+              "2025-09-21T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-09-17",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 273,
+          "track_name": "Eldora Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -6970536375545836,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 27,
+          "simulated_start_time": "2025-09-20T14:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 79,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 0,
+            "temp_high": 27.5,
+            "temp_low": 26.1,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 9.9,
+            "wind_low": 7.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 4
+        },
+        "week_end_time": "2025-09-21T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 30,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257478,
+            "race_setup_id": 257477,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 78,
+            "session_times": [
+              "2025-09-24T01:00:00Z",
+              "2025-09-24T21:00:00Z",
+              "2025-09-26T01:00:00Z",
+              "2025-09-28T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-09-24",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 446,
+          "track_name": "Port Royal Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -7916447874689797,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 52,
+          "simulated_start_time": "2025-09-27T19:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 71,
+          "time_of_day": 3,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 21.7,
+            "temp_low": 20.6,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 9.3,
+            "wind_low": 7.9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-09-28T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 31,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257486,
+            "race_setup_id": 257485,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 81,
+            "session_times": [
+              "2025-10-01T01:00:00Z",
+              "2025-10-01T21:00:00Z",
+              "2025-10-03T01:00:00Z",
+              "2025-10-05T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-01",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 274,
+          "track_name": "Williams Grove Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 8364544437080885,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 54,
+          "simulated_start_time": "2025-10-04T18:45:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 71,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 21.9,
+            "temp_low": 20,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 9.3,
+            "wind_low": 8.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-10-05T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 32,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257470,
+            "race_setup_id": 257469,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 67,
+            "session_times": [
+              "2025-10-08T01:00:00Z",
+              "2025-10-08T21:00:00Z",
+              "2025-10-10T01:00:00Z",
+              "2025-10-12T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-08",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 462,
+          "track_name": "Lincoln Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -965621076372049,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 52,
+          "simulated_start_time": "2025-10-11T17:35:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 20.7,
+            "temp_low": 20.4,
+            "temp_units": 1,
+            "wind_dir": 4,
+            "wind_high": 9.5,
+            "wind_low": 7.6,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-10-12T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 33,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257484,
+            "race_setup_id": 257483,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 66,
+            "session_times": [
+              "2025-10-15T01:00:00Z",
+              "2025-10-15T21:00:00Z",
+              "2025-10-17T01:00:00Z",
+              "2025-10-19T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-15",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 452,
+          "track_name": "Lucas Oil Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 8545758673190739,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 19,
+          "simulated_start_time": "2025-10-18T12:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 2,
+          "temp_units": 0,
+          "temp_value": 76,
+          "time_of_day": 9,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 0,
+            "temp_high": 27.8,
+            "temp_low": 24.3,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 7.3,
+            "wind_low": 6.7,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 4
+        },
+        "week_end_time": "2025-10-19T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 34,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257466,
+            "race_setup_id": 257465,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 35,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 67,
+            "session_times": [
+              "2025-10-22T01:00:00Z",
+              "2025-10-22T21:00:00Z",
+              "2025-10-24T01:00:00Z",
+              "2025-10-26T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-22",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 351,
+          "track_name": "Lernerville Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -3967537241721656,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 100,
+          "simulated_start_time": "2025-10-25T09:45:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 1,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 18.4,
+            "temp_low": 18.4,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 25.9,
+            "wind_low": 20.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 3,
+          "wind_units": 0,
+          "wind_value": 12
+        },
+        "week_end_time": "2025-10-26T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 35,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257480,
+            "race_setup_id": 257479,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 69,
+            "session_times": [
+              "2025-10-29T01:00:00Z",
+              "2025-10-29T21:00:00Z",
+              "2025-10-31T01:00:00Z",
+              "2025-11-02T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 1 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-10-29",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 279,
+          "track_name": "Volusia Speedway Park"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -6429707348453317,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 88,
+          "simulated_start_time": "2025-11-01T13:25:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 75,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 0,
+            "temp_high": 23.9,
+            "temp_low": 23.3,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 22.4,
+            "wind_low": 21.4,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 7,
+          "wind_units": 0,
+          "wind_value": 13
+        },
+        "week_end_time": "2025-11-02T10:00:00Z"
+      },
+      {
+        "season_id": 5382,
+        "race_week_num": 36,
+        "car_restrictions": [
+          {
+            "car_id": 86,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "qual_setup_id": 257444,
+            "race_setup_id": 257443,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "dirt_oval",
+        "category_id": 3,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": true,
+        "qual_attached": true,
+        "race_lap_limit": 40,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 67,
+            "session_times": [
+              "2025-11-05T02:00:00Z",
+              "2025-11-05T22:00:00Z",
+              "2025-11-07T02:00:00Z",
+              "2025-11-09T10:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 60,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "Dirt Sprint Car Tour 2 GMT",
+        "season_name": "Dirt 410 Sprint Car Tour - 2025 Season Fixed",
+        "series_id": 501,
+        "series_name": "Dirt 410 Sprint Car Tour",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-11-05",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "dirt_oval",
+          "category_id": 3,
+          "track_id": 314,
+          "track_name": "The Dirt Track at Charlotte"
+        },
+        "track_state": {
+          "leave_marbles": false,
+          "practice_rubber": 0
+        },
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -3057722513286360,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 28,
+          "simulated_start_time": "2025-11-08T17:20:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            30,
+            85,
+            110
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 8,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 0,
+            "skies_low": 0,
+            "temp_high": 21,
+            "temp_low": 19.7,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 6.9,
+            "wind_low": 6.1,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 4
+        },
+        "week_end_time": "2025-11-09T10:00:00Z"
+      }
+    ],
+    "season_quarter": 1,
+    "season_short_name": "2025 Season",
+    "season_year": 2025,
+    "send_to_open_practice": true,
+    "series_id": 501,
+    "short_parade_lap": false,
+    "start_date": "2025-02-04T00:00:00Z",
+    "start_on_qual_tire": false,
+    "start_zone": false,
+    "track_types": [
+      {
+        "track_type": "dirt_oval"
+      }
+    ],
+    "unsport_conduct_rule_mode": 0
+  }
+]

@@ -254,7 +254,7 @@ const SeriesSeasons = z.array(
           categoryId: z.number(),
           trackId: z.number(),
           trackName: z.string(),
-          configName: z.optional(z.string()),
+          configName: z.optional(z.nullable(z.string())),
         }),
         trackState: z.object({
           leaveMarbles: z.boolean(),
@@ -277,7 +277,7 @@ const SeriesSeasons = z.array(
               skies: z.number(),
               stopPrecip: z.number(),
               temperature: z.number(),
-              weatherSeed: z.number(),
+              weatherSeed: z.optional(z.number()),
               windDir: z.number(),
               windSpeed: z.number(),
             }),

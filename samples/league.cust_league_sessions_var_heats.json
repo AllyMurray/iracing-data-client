@@ -1,0 +1,669 @@
+{
+  "mine": false,
+  "subscribed": false,
+  "sequence": 17178,
+  "sessions": [
+    {
+      "num_drivers": 11,
+      "num_spotters": 0,
+      "num_spectators": 0,
+      "num_broadcasters": 0,
+      "available_reserved_broadcaster_slots": 20,
+      "num_spectator_slots": 55,
+      "available_spectator_slots": 55,
+      "can_broadcast": false,
+      "can_watch": true,
+      "can_spot": true,
+      "elig": {
+        "session_full": true,
+        "can_spot": true,
+        "can_watch": true,
+        "can_drive": false,
+        "has_sess_password": false,
+        "needs_purchase": false,
+        "own_car": true,
+        "own_track": true,
+        "purchase_skus": [],
+        "registered": false
+      },
+      "driver_changes": false,
+      "restrict_viewing": false,
+      "max_users": 495,
+      "private_session_id": 4708744,
+      "session_id": 285744227,
+      "subsession_id": 79770067,
+      "password_protected": false,
+      "session_name": "Sample session",
+      "open_reg_expires": "2025-09-09T10:52:24Z",
+      "launch_at": "2025-09-09T09:55:00Z",
+      "full_course_cautions": false,
+      "num_fast_tows": -1,
+      "rolling_starts": true,
+      "restarts": 2,
+      "multiclass_type": 0,
+      "pits_in_use": 0,
+      "cars_left": 0,
+      "max_drivers": 26,
+      "hardcore_level": 0,
+      "practice_length": 55,
+      "lone_qualify": true,
+      "qualify_laps": 5,
+      "qualify_length": 15,
+      "warmup_length": 5,
+      "race_laps": 28,
+      "race_length": 20,
+      "time_limit": 120,
+      "restrict_results": false,
+      "incident_limit": 0,
+      "incident_warn_mode": 0,
+      "incident_warn_param1": 0,
+      "incident_warn_param2": 0,
+      "unsport_conduct_rule_mode": 0,
+      "connection_black_flag": true,
+      "lucky_dog": false,
+      "min_team_drivers": 1,
+      "max_team_drivers": 1,
+      "qualifier_must_start_race": false,
+      "driver_change_rule": 0,
+      "fixed_setup": true,
+      "entry_count": 11,
+      "league_id": 10429,
+      "league_name": "Sample League 7",
+      "league_season_id": 123200,
+      "league_season_name": "Sample league season",
+      "session_type": 5,
+      "order_id": 44089707,
+      "min_license_level": 1,
+      "max_license_level": 28,
+      "status": 2,
+      "pace_car_id": null,
+      "pace_car_class_id": null,
+      "num_opt_laps": 0,
+      "damage_model": 0,
+      "do_not_paint_cars": false,
+      "green_white_checkered_limit": 0,
+      "do_not_count_caution_laps": false,
+      "consec_cautions_single_file": false,
+      "consec_caution_within_nlaps": 2,
+      "no_lapper_wave_arounds": false,
+      "short_parade_lap": false,
+      "start_on_qual_tire": false,
+      "telemetry_restriction": 0,
+      "telemetry_force_to_disk": 0,
+      "max_ai_drivers": 0,
+      "ai_avoid_players": false,
+      "adaptive_ai_enabled": false,
+      "adaptive_ai_difficulty": 4,
+      "must_use_diff_tire_types_in_race": false,
+      "start_zone": false,
+      "enable_pitlane_collisions": false,
+      "disallow_virtual_mirror": false,
+      "max_visor_tearoffs": -1,
+      "category_id": 5,
+      "category": "sports_car",
+      "session_full": true,
+      "host": {
+        "cust_id": -1,
+        "display_name": "Driver 1",
+        "helmet": {
+          "pattern": 25,
+          "color1": "ffffff",
+          "color2": "fce65d",
+          "color3": "c5140e",
+          "face_type": 0,
+          "helmet_type": 0
+        }
+      },
+      "track": {
+        "category_id": 5,
+        "track_id": 144,
+        "track_name": "Canadian Tire Motorsports Park"
+      },
+      "weather": {
+        "allow_fog": false,
+        "forecast_options": {
+          "forecast_type": 1,
+          "precipitation": 3,
+          "skies": 0,
+          "stop_precip": 0,
+          "temperature": 0,
+          "weather_seed": 3822672413786347,
+          "wind_dir": 0,
+          "wind_speed": 0
+        },
+        "precip_option": 8,
+        "rel_humidity": 45,
+        "simulated_start_time": "2025-07-13T10:00:00",
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          65,
+          90,
+          120,
+          135
+        ],
+        "skies": 1,
+        "temp_units": 1,
+        "temp_value": 26,
+        "time_of_day": 4,
+        "track_water": 0,
+        "version": 1,
+        "weather_summary": {
+          "max_precip_rate": 2.6,
+          "max_precip_rate_desc": "Light",
+          "precip_chance": 65,
+          "skies_high": 3,
+          "skies_low": 0,
+          "temp_high": 20.3,
+          "temp_low": 20.3,
+          "temp_units": 1,
+          "wind_dir": 6,
+          "wind_high": 22.2,
+          "wind_low": 19.3,
+          "wind_units": 1
+        },
+        "weather_url": "https://example.invalid/",
+        "wind_dir": 0,
+        "wind_units": 1,
+        "wind_value": 3
+      },
+      "track_state": {
+        "leave_marbles": false,
+        "practice_rubber": -1,
+        "qualify_rubber": -1,
+        "race_rubber": -1,
+        "warmup_rubber": -1
+      },
+      "farm": {
+        "farm_id": 9,
+        "display_name": "AU-Syd",
+        "image_path": "/member_images/flags/au.png",
+        "displayed": true
+      },
+      "admins": [
+        {
+          "cust_id": -2,
+          "display_name": "Driver 2",
+          "helmet": {
+            "pattern": 59,
+            "color1": "e01e3a",
+            "color2": "000000",
+            "color3": "000000",
+            "face_type": 0,
+            "helmet_type": 0
+          }
+        },
+        {
+          "cust_id": -1,
+          "display_name": "Driver 1",
+          "helmet": {
+            "pattern": 25,
+            "color1": "ffffff",
+            "color2": "fce65d",
+            "color3": "c5140e",
+            "face_type": 0,
+            "helmet_type": 0
+          }
+        },
+        {
+          "cust_id": -3,
+          "display_name": "Driver 3",
+          "helmet": {
+            "pattern": 68,
+            "color1": "111111",
+            "color2": "fc0706",
+            "color3": "ffffff",
+            "face_type": 8,
+            "helmet_type": 0
+          }
+        }
+      ],
+      "allowed_teams": [],
+      "allowed_leagues": [
+        10429
+      ],
+      "cars": [
+        {
+          "car_id": 67,
+          "car_name": "Global Mazda MX-5 Cup",
+          "car_class_id": 0,
+          "car_class_name": "Hosted All Cars Class",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "qual_setup_id": 261206,
+          "qual_setup_filename": "sample-qualifying.sto",
+          "race_setup_id": 261206,
+          "race_setup_filename": "sample-race.sto",
+          "package_id": 182
+        }
+      ],
+      "heat_ses_info": {
+        "consolation_delta_max_field_size": 0,
+        "consolation_delta_session_laps": 0,
+        "consolation_delta_session_length_minutes": 0,
+        "consolation_first_max_field_size": 0,
+        "consolation_first_session_laps": 0,
+        "consolation_first_session_length_minutes": 0,
+        "consolation_num_position_to_invert": 0,
+        "consolation_num_to_consolation": 0,
+        "consolation_num_to_main": 0,
+        "consolation_run_always": false,
+        "consolation_scores_champ_points": false,
+        "created": "2025-04-24T03:50:57Z",
+        "cust_id": -1,
+        "description": "Sample heat description",
+        "heat_caution_type": 2,
+        "heat_info_id": 190491,
+        "heat_info_name": "Sample heat",
+        "heat_laps": 19,
+        "heat_length_minutes": 15,
+        "heat_max_field_size": 26,
+        "heat_num_from_each_to_main": 0,
+        "heat_num_position_to_invert": 0,
+        "heat_scores_champ_points": true,
+        "heat_session_minutes_estimate": 117,
+        "hidden": false,
+        "main_laps": 28,
+        "main_length_minutes": 20,
+        "main_max_field_size": 26,
+        "main_num_position_to_invert": 0,
+        "max_entrants": 26,
+        "open_practice": true,
+        "pre_main_practice_length_minutes": 5,
+        "pre_qual_num_to_main": 0,
+        "pre_qual_practice_length_minutes": 55,
+        "qual_caution_type": 2,
+        "qual_laps": 5,
+        "qual_length_minutes": 15,
+        "qual_num_to_main": 0,
+        "qual_open_delay_seconds": 0,
+        "qual_scores_champ_points": true,
+        "qual_scoring": 0,
+        "qual_style": 1,
+        "race_style": 1
+      },
+      "count_by_car_id": {
+        "67": 11
+      },
+      "count_by_car_class_id": {
+        "0": 11
+      },
+      "car_types": [
+        {
+          "car_type": "miata"
+        },
+        {
+          "car_type": "mx5"
+        },
+        {
+          "car_type": "road"
+        },
+        {
+          "car_type": "sportscar"
+        }
+      ],
+      "track_types": [
+        {
+          "track_type": "road"
+        }
+      ],
+      "license_group_types": [
+        {
+          "license_group_type": 1
+        },
+        {
+          "license_group_type": 2
+        },
+        {
+          "license_group_type": 3
+        },
+        {
+          "license_group_type": 4
+        },
+        {
+          "license_group_type": 5
+        },
+        {
+          "license_group_type": 6
+        },
+        {
+          "license_group_type": 7
+        }
+      ],
+      "event_types": [
+        {
+          "event_type": 5
+        }
+      ],
+      "session_types": [
+        {
+          "session_type": 5
+        }
+      ],
+      "can_join": false,
+      "image": {
+        "small_logo": "https://members-leagueimages.iracing.com/10429/mazdamx5motorsportchaptersmall.jpeg",
+        "large_logo": "https://members-leagueimages.iracing.com/10429/mazdamx5clubvictas.png"
+      },
+      "owner": false,
+      "admin": false,
+      "friends": [],
+      "watched": [],
+      "end_time": "2025-09-09T11:55:00Z",
+      "populated": true,
+      "team_entry_count": 0,
+      "is_heat_racing": true,
+      "broadcaster": false,
+      "min_ir": -1,
+      "max_ir": -1
+    },
+    {
+      "num_drivers": 0,
+      "num_spotters": 0,
+      "num_spectators": 0,
+      "num_broadcasters": 0,
+      "available_reserved_broadcaster_slots": 0,
+      "num_spectator_slots": 0,
+      "available_spectator_slots": 0,
+      "can_broadcast": false,
+      "can_watch": false,
+      "can_spot": false,
+      "elig": {
+        "session_full": false,
+        "can_spot": false,
+        "can_watch": false,
+        "can_drive": false,
+        "has_sess_password": false,
+        "needs_purchase": false,
+        "own_car": true,
+        "own_track": true,
+        "purchase_skus": [],
+        "registered": false
+      },
+      "driver_changes": false,
+      "restrict_viewing": false,
+      "max_users": 0,
+      "private_session_id": 4707108,
+      "password_protected": false,
+      "session_name": "Sample session",
+      "launch_at": "2025-09-18T18:00:00Z",
+      "full_course_cautions": false,
+      "num_fast_tows": -1,
+      "rolling_starts": true,
+      "restarts": 2,
+      "multiclass_type": 0,
+      "max_drivers": 30,
+      "hardcore_level": 0,
+      "practice_length": 15,
+      "lone_qualify": false,
+      "qualify_laps": 0,
+      "qualify_length": 15,
+      "warmup_length": 15,
+      "race_laps": 0,
+      "race_length": 15,
+      "time_limit": 180,
+      "restrict_results": false,
+      "incident_limit": 0,
+      "incident_warn_mode": 0,
+      "incident_warn_param1": 0,
+      "incident_warn_param2": 0,
+      "unsport_conduct_rule_mode": 0,
+      "connection_black_flag": false,
+      "lucky_dog": false,
+      "min_team_drivers": 1,
+      "max_team_drivers": 1,
+      "qualifier_must_start_race": false,
+      "driver_change_rule": 0,
+      "fixed_setup": false,
+      "entry_count": 0,
+      "league_id": 7058,
+      "league_name": "Sample League 8",
+      "league_season_id": 124867,
+      "league_season_name": "Sample league season",
+      "session_type": 5,
+      "race_length_type": 2,
+      "order_id": 44074840,
+      "min_license_level": 1,
+      "max_license_level": 28,
+      "status": 1,
+      "pace_car_id": null,
+      "pace_car_class_id": null,
+      "num_opt_laps": 0,
+      "damage_model": 0,
+      "do_not_paint_cars": false,
+      "green_white_checkered_limit": 0,
+      "do_not_count_caution_laps": false,
+      "consec_cautions_single_file": false,
+      "consec_caution_within_nlaps": 2,
+      "no_lapper_wave_arounds": false,
+      "short_parade_lap": false,
+      "start_on_qual_tire": false,
+      "telemetry_restriction": 0,
+      "telemetry_force_to_disk": 0,
+      "max_ai_drivers": 0,
+      "ai_avoid_players": false,
+      "adaptive_ai_enabled": false,
+      "adaptive_ai_difficulty": 4,
+      "must_use_diff_tire_types_in_race": false,
+      "start_zone": false,
+      "enable_pitlane_collisions": false,
+      "disallow_virtual_mirror": false,
+      "max_visor_tearoffs": -1,
+      "category_id": 1,
+      "category": "oval",
+      "host": {
+        "cust_id": -4,
+        "display_name": "Driver 4",
+        "helmet": {
+          "pattern": 37,
+          "color1": "ff4747",
+          "color2": "001e6b",
+          "color3": "ffffff",
+          "face_type": 0,
+          "helmet_type": 0
+        }
+      },
+      "track": {
+        "category_id": 1,
+        "config_name": "National",
+        "track_id": 343,
+        "track_name": "Silverstone Circuit"
+      },
+      "weather": {
+        "allow_fog": false,
+        "fog": 0,
+        "precip_option": 0,
+        "rel_humidity": 45,
+        "simulated_start_time": "2025-05-15T13:39:00",
+        "simulated_time_multiplier": 0,
+        "simulated_time_offsets": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 1,
+        "temp_value": 26,
+        "time_of_day": 0,
+        "track_water": 0,
+        "type": 0,
+        "version": 2,
+        "wind_dir": 0,
+        "wind_units": 1,
+        "wind_value": 3
+      },
+      "track_state": {
+        "leave_marbles": true,
+        "practice_rubber": -1,
+        "qualify_rubber": -1,
+        "race_rubber": -1,
+        "warmup_rubber": -1
+      },
+      "farm": {
+        "farm_id": 11,
+        "display_name": "DE-Fra",
+        "image_path": "/member_images/flags/de.png",
+        "displayed": true
+      },
+      "admins": [
+        {
+          "cust_id": -4,
+          "display_name": "Driver 4",
+          "helmet": {
+            "pattern": 37,
+            "color1": "ff4747",
+            "color2": "001e6b",
+            "color3": "ffffff",
+            "face_type": 0,
+            "helmet_type": 0
+          }
+        },
+        {
+          "cust_id": -5,
+          "display_name": "Driver 5",
+          "helmet": {
+            "pattern": 28,
+            "color1": "000000",
+            "color2": "ff0000",
+            "color3": "000000",
+            "face_type": 0,
+            "helmet_type": 0
+          }
+        },
+        {
+          "cust_id": -6,
+          "display_name": "Driver 6",
+          "helmet": {
+            "pattern": 41,
+            "color1": "ffffff",
+            "color2": "000000",
+            "color3": "0500f0",
+            "face_type": 5,
+            "helmet_type": 0
+          }
+        }
+      ],
+      "allowed_teams": [],
+      "allowed_leagues": [
+        7058
+      ],
+      "cars": [
+        {
+          "car_id": 5,
+          "car_name": "Legends Ford '34 Coupe",
+          "car_class_id": 0,
+          "car_class_name": "Hosted All Cars Class",
+          "max_pct_fuel_fill": 100,
+          "weight_penalty_kg": 0,
+          "power_adjust_pct": 0,
+          "max_dry_tire_sets": 0,
+          "package_id": 22
+        }
+      ],
+      "heat_ses_info": {
+        "consolation_delta_max_field_size": 0,
+        "consolation_delta_session_laps": 0,
+        "consolation_delta_session_length_minutes": 0,
+        "consolation_first_max_field_size": 30,
+        "consolation_first_session_laps": 20,
+        "consolation_first_session_length_minutes": 15,
+        "consolation_num_position_to_invert": 6,
+        "consolation_num_to_consolation": 0,
+        "consolation_num_to_main": 1,
+        "consolation_run_always": true,
+        "consolation_scores_champ_points": true,
+        "created": "2025-09-07T09:31:32Z",
+        "cust_id": -4,
+        "heat_caution_type": 0,
+        "heat_info_id": 200338,
+        "heat_info_name": "Sample heat",
+        "heat_laps": 20,
+        "heat_length_minutes": 15,
+        "heat_max_field_size": 30,
+        "heat_num_from_each_to_main": 0,
+        "heat_num_position_to_invert": 6,
+        "heat_scores_champ_points": true,
+        "heat_session_minutes_estimate": 129,
+        "hidden": false,
+        "main_laps": 20,
+        "main_length_minutes": 15,
+        "main_max_field_size": 30,
+        "main_num_position_to_invert": 0,
+        "max_entrants": 30,
+        "open_practice": true,
+        "pre_main_practice_length_minutes": 5,
+        "pre_qual_num_to_main": 0,
+        "pre_qual_practice_length_minutes": 60,
+        "qual_caution_type": 0,
+        "qual_laps": 3,
+        "qual_length_minutes": 10,
+        "qual_num_to_main": 0,
+        "qual_open_delay_seconds": 0,
+        "qual_scores_champ_points": false,
+        "qual_scoring": 0,
+        "qual_style": 2,
+        "race_style": 1
+      },
+      "car_types": [
+        {
+          "car_type": "legends"
+        },
+        {
+          "car_type": "oval"
+        }
+      ],
+      "track_types": [
+        {
+          "track_type": "road"
+        }
+      ],
+      "license_group_types": [
+        {
+          "license_group_type": 1
+        },
+        {
+          "license_group_type": 2
+        },
+        {
+          "license_group_type": 3
+        },
+        {
+          "license_group_type": 4
+        },
+        {
+          "license_group_type": 5
+        },
+        {
+          "license_group_type": 6
+        },
+        {
+          "license_group_type": 7
+        }
+      ],
+      "event_types": [
+        {
+          "event_type": 5
+        }
+      ],
+      "session_types": [
+        {
+          "session_type": 5
+        }
+      ],
+      "can_join": false,
+      "owner": false,
+      "admin": false,
+      "end_time": "2025-09-18T21:00:00Z",
+      "populated": false,
+      "team_entry_count": 0,
+      "is_heat_racing": true,
+      "broadcaster": false,
+      "min_ir": -1,
+      "max_ir": -1
+    }
+  ],
+  "success": true
+}

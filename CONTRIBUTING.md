@@ -358,7 +358,9 @@ criteria. If neither has a match, it reports the failure and leaves that
 endpoint's samples intact. League sessions and standings use a season from
 the chosen league. Keep the named league session examples for scheduled and
 completed events, partial winner profiles, heats, different weather summaries
-and missing track configurations or league images.
+and missing track configurations or league images. Named hosted and league
+examples also preserve qualifying setups, heat descriptions and pre-session
+weather when the latest capture omits them.
 
 For `session.reg_drivers_list`, the scraper tries up to two active spectator
 sessions because a session can have an empty driver list. Set
