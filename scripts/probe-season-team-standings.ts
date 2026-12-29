@@ -2,9 +2,10 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { requestPasswordLimitedToken } from '../src/auth/flows/password-limited';
-import { writeSample } from './sample-data';
+import { sampleEndpoint, writeSample } from './sample-data';
+import { officialSeries, preferActiveSeries, type OfficialSeries } from './sample-series';
 
-type Pair = { seasonId: number; carClassId: number; source: string };
+type Pair = { seasonId: number; carClassId: number };
 
 const DOCS_ENDPOINT = 'https://members-ng.iracing.com/data/stats/season_team_standings';
 const DEFAULT_SAMPLE_PATH = 'samples/stats.season_team_standings.json';
@@ -37,111 +38,48 @@ function hasFlag(name: string): boolean {
   return args.includes(`--${name}`);
 }
 
-function addPair(
-  pairs: Pair[],
-  seen: Set<string>,
-  seasonId: unknown,
-  carClassId: unknown,
-  source: string,
-): void {
-  if (typeof seasonId !== 'number' || typeof carClassId !== 'number') return;
-  if (!Number.isFinite(seasonId) || !Number.isFinite(carClassId)) return;
-  if (seasonId <= 0 || carClassId <= 0) return;
-
-  const key = `${seasonId}|${carClassId}`;
-  if (seen.has(key)) return;
-
-  seen.add(key);
-  pairs.push({ seasonId, carClassId, source });
-}
-
-function collectPairsFromValue(
-  value: unknown,
-  pairs: Pair[],
-  seen: Set<string>,
-  source: string,
-  inheritedSeasonId?: number,
-): void {
-  if (value === null || value === undefined) return;
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      collectPairsFromValue(item, pairs, seen, source, inheritedSeasonId);
-    }
-    return;
-  }
-  if (typeof value !== 'object') return;
-
-  const record = value as Record<string, unknown>;
-  const seasonId = typeof record.season_id === 'number' ? record.season_id : inheritedSeasonId;
-
-  if (seasonId !== undefined) {
-    if (typeof record.car_class_id === 'number') {
-      addPair(pairs, seen, seasonId, record.car_class_id, source);
-    }
-    if (Array.isArray(record.car_class_ids)) {
-      for (const carClassId of record.car_class_ids) {
-        addPair(pairs, seen, seasonId, carClassId, source);
-      }
-    }
-    if (Array.isArray(record.race_week_car_class_ids)) {
-      for (const carClassId of record.race_week_car_class_ids) {
-        addPair(pairs, seen, seasonId, carClassId, source);
-      }
-    }
+function candidatePairs(samplesDir: string, seasonIds: number[], carClassIds: number[]): Pair[] {
+  const pairs = new Map<string, Pair>();
+  function add(seasonId: number, carClassId: number) {
+    if (
+      !Number.isSafeInteger(seasonId) ||
+      seasonId <= 0 ||
+      !Number.isSafeInteger(carClassId) ||
+      carClassId <= 0
+    )
+      return;
+    pairs.set(`${seasonId}|${carClassId}`, { seasonId, carClassId });
   }
 
-  for (const nested of Object.values(record)) {
-    collectPairsFromValue(nested, pairs, seen, source, seasonId);
+  if (seasonIds.length && carClassIds.length) {
+    for (const seasonId of seasonIds) {
+      for (const carClassId of carClassIds) add(seasonId, carClassId);
+    }
+    return [...pairs.values()];
   }
-}
 
-function collectPairsFromSamples(samplesDir: string): Pair[] {
-  const pairs: Pair[] = [];
-  const seen = new Set<string>();
-  if (!fs.existsSync(samplesDir)) return pairs;
-
-  const files = fs.readdirSync(samplesDir).filter((file) => file.endsWith('.json'));
-  for (const file of files) {
-    const fullPath = path.join(samplesDir, file);
+  if (!fs.existsSync(samplesDir)) return [];
+  const series: OfficialSeries[] = [];
+  for (const file of fs.readdirSync(samplesDir)) {
+    if (
+      !file.endsWith('.json') ||
+      !['series.seasons', 'series.season_list'].includes(sampleEndpoint(file))
+    )
+      continue;
     try {
-      const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
-      collectPairsFromValue(parsed, pairs, seen, file);
+      const response = JSON.parse(fs.readFileSync(path.join(samplesDir, file), 'utf8'));
+      series.push(...officialSeries(response));
     } catch {
-      // Ignore malformed sample files
+      // Ignore malformed sample files.
     }
   }
-
-  return pairs;
-}
-
-function rankPairs(pairs: Pair[]): Pair[] {
-  const counts = new Map<
-    string,
-    { seasonId: number; carClassId: number; count: number; source: string }
-  >();
-
-  for (const pair of pairs) {
-    const key = `${pair.seasonId}|${pair.carClassId}`;
-    const existing = counts.get(key);
-    if (existing) {
-      existing.count += 1;
-    } else {
-      counts.set(key, {
-        seasonId: pair.seasonId,
-        carClassId: pair.carClassId,
-        count: 1,
-        source: pair.source,
-      });
+  for (const season of series.sort(preferActiveSeries)) {
+    if (!season.team || (seasonIds.length && !seasonIds.includes(season.seasonId))) continue;
+    for (const classId of season.classIds) {
+      if (!carClassIds.length || carClassIds.includes(classId)) add(season.seasonId, classId);
     }
   }
-
-  return [...counts.values()]
-    .sort((a, b) => b.count - a.count || b.seasonId - a.seasonId)
-    .map((item) => ({
-      seasonId: item.seasonId,
-      carClassId: item.carClassId,
-      source: `${item.source} (x${item.count})`,
-    }));
+  return [...pairs.values()];
 }
 
 function summarizePayload(payload: unknown): string {
@@ -210,18 +148,10 @@ async function main(): Promise<void> {
   const saveSample = hasFlag('save-sample');
   const outputPath = getArg('output') || DEFAULT_SAMPLE_PATH;
 
-  const explicitPairs: Pair[] = [];
-  const explicitSeen = new Set<string>();
-  if (seasonIds.length > 0 && carClassIds.length > 0) {
-    for (const seasonId of seasonIds) {
-      for (const carClassId of carClassIds) {
-        addPair(explicitPairs, explicitSeen, seasonId, carClassId, 'cli');
-      }
-    }
-  }
-
-  const samplePairs = rankPairs(collectPairsFromSamples(samplesDir));
-  const probePairs = [...explicitPairs, ...samplePairs].slice(0, Math.max(1, limit));
+  const probePairs = candidatePairs(samplesDir, seasonIds, carClassIds).slice(
+    0,
+    Math.max(1, limit),
+  );
   if (probePairs.length === 0) {
     throw new Error(
       'No candidate season/car_class pairs found. Pass --season-ids and --car-class-ids.',

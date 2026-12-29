@@ -35,6 +35,7 @@ import { requestPasswordLimitedToken } from '../src/auth/flows/password-limited'
 import { TokenManager } from '../src/auth/token-manager';
 import { catalogueEntries, type ParamDef, type Root } from './generate-sdk/types';
 import { sampleEndpoint, SampleError, writeSample } from './sample-data';
+import { officialSeries, preferActiveSeries, type OfficialSeries } from './sample-series';
 
 /** ---- CLI args ---- */
 const { positionals, values } = parseArgs({
@@ -286,13 +287,7 @@ type ScrapeContext = {
   custIds: number[];
   currentSeason: { season_year: number; season_quarter: number };
   leagueSeasonId?: number;
-  officialSeries: Array<{
-    seasonId: number;
-    classIds: number[];
-    registrations: number;
-    team: boolean;
-    supersession: boolean;
-  }>;
+  officialSeries: OfficialSeries[];
   scheduleExamples: {
     rotatingCars?: number;
     qualifying?: number;
@@ -432,23 +427,10 @@ async function bootstrapContext(
           response.seasons.find((s: { active?: boolean }) => s.active) ?? response.seasons[0];
         context.leagueSeasonId = season?.season_id;
       }
-      if (name === 'series.seasons' && Array.isArray(response)) {
-        const candidates: ScrapeContext['officialSeries'] = [];
-        for (const season of response) {
-          if ((!season.active && !historical) || !season.official || !season.car_class_ids?.length)
-            continue;
-          candidates.push({
-            seasonId: season.season_id,
-            classIds: season.car_class_ids,
-            registrations: season.reg_user_count ?? 0,
-            team: season.max_team_drivers > 1,
-            supersession: !!season.has_supersessions,
-          });
-        }
+      if (name === 'series.seasons') {
         // Sort within the quarter so current series always come first.
-        context.officialSeries.push(
-          ...candidates.sort((a, b) => b.registrations - a.registrations),
-        );
+        const candidates = officialSeries(response).filter((s) => historical || s.active);
+        context.officialSeries.push(...candidates.sort(preferActiveSeries));
       }
       if (name === 'season.spectator_subsessionids' && Array.isArray(response?.subsession_ids)) {
         for (const id of response.subsession_ids) addUnique(context.spectatorSubsessionIds, id);

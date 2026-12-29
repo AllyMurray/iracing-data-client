@@ -370,12 +370,18 @@ A targeted lap-data refresh can fetch `results.get` even when its fixture
 already exists. Set `IRACING_SUBSESSION_ID` or `IRACING_TEAM_ID` to restrict
 lap requests to a specific session or team. If participant lookup
 fails, an explicit team ID requests the team's laps for the main event.
+
 Set `IRACING_SEASON_ID` and `IRACING_CAR_CLASS_ID` to request a specific official
 standings pair. With just one ID set, the scraper looks for a matching pair
 in live data. League requests ignore both overrides.
-Without a season override, it samples up to four discovered seasons for
-`series.season_schedule` because some seasons have no car restrictions or
+Without a season override, the scraper samples up to four discovered seasons
+for `series.season_schedule` because some seasons have no car restrictions or
 qualifying sessions.
+
+The standalone `probe:season-team-standings` command selects official team
+series from saved `series.seasons` and `series.season_list` captures, preferring
+active seasons. Pass `--season-ids` and `--car-class-ids` together to probe
+specific pairs without using the saved catalogue.
 
 [iRacing's third-party guidance](https://support.iracing.com/support/solutions/articles/31000179757-third-party-development-please-review-the-iracing-terms)
 requires explicit, affirmative, revocable consent to publish a member's display

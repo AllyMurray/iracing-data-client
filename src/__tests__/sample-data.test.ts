@@ -1033,6 +1033,47 @@ describe('API sample sanitisation', () => {
     }
   });
 
+  it('probes only official team classes from the series catalogue unless both IDs are supplied', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
+    const probe = (...flags: string[]) =>
+      run('probe-season-team-standings', ['--samples-dir', dir, ...flags]);
+    try {
+      const series = {
+        season_id: 5001,
+        car_class_ids: [123],
+        official: true,
+        active: true,
+        max_team_drivers: 8,
+      };
+      writeFileSync(
+        join(dir, 'league.season_sessions_var_weather.json'),
+        JSON.stringify({ season_id: 9701, sessions: [{ cars: [{ car_class_id: 456 }] }] }),
+      );
+      expect(probe('--season-ids=5001', '--car-class-ids=123')).toContain('PASS');
+      run('probe-season-team-standings', ['--samples-dir', dir], 1);
+      writeFileSync(
+        join(dir, 'series.seasons.json'),
+        JSON.stringify([
+          { ...series, season_id: 9000, max_team_drivers: 1 },
+          { ...series, season_id: 9001, official: false },
+          { ...series, season_id: 9100, active: false },
+          series,
+        ]),
+      );
+      writeFileSync(
+        join(dir, 'series.season_list_var2.json'),
+        JSON.stringify({ seasons: [series] }),
+      );
+      const report = probe();
+      expect(report).toContain('Trying 2 season/car_class pair(s)');
+      expect(report).toContain('PASS  [200] season_id=5001, car_class_id=123');
+      expect(report).not.toMatch(/FAIL|ERROR/);
+      expect(probe('--season-ids=5001')).toContain('Trying 1 season/car_class pair(s)');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('refreshes from live participants when the saved results are skipped or excluded', () => {
     const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
     const read = (name: string) => readFileSync(join(dir, name), 'utf8');
@@ -1055,6 +1096,8 @@ describe('API sample sanitisation', () => {
       run('probe-season-team-standings', [
         '--samples-dir',
         dir,
+        '--season-ids=5001',
+        '--car-class-ids=123',
         '--save-sample',
         '--output',
         output,
