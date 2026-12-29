@@ -390,8 +390,10 @@ the API's values.
 The six driver-stat CSV fixtures keep the source columns and one synthetic row
 instead of storing millions of driver records. If a previously populated list
 comes back empty, including inside a nested object or array, the scraper keeps
-the populated example so the generator can infer the item type. Other shape
-changes, such as a removed field, take precedence and save the new response.
+the populated example so the generator can infer the item type. This includes
+empty season standings and results pages where the download URL also becomes
+null. Other shape changes, such as a removed field, take precedence and save
+the new response.
 
 Keep raw responses out of Git. `bun run samples:sanitise` converts existing
 fixtures in place without network access. `bun run samples:check` reports

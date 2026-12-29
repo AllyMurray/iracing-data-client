@@ -307,9 +307,26 @@ function sampleShape(
   return shape;
 }
 
-// Retain the whole example only if arrays becoming empty are the only shape
-// change. Never merge fields from an old API response into a new one.
-function preferPopulatedExample(previous: unknown, incoming: unknown): boolean {
+// Compare shapes only. Never merge fields from two real responses.
+function preferPopulatedExample(endpoint: string, previous: unknown, incoming: unknown): boolean {
+  const previousShape = sampleShape(previous);
+  const incomingShape = sampleShape(incoming);
+  if (endpoint.startsWith('stats.season_')) {
+    // An empty standings or results page has no download URL. Treat that
+    // paired change as part of the empty list, keeping all other checks.
+    const before = previousShape.fields.get('chunk_info')?.fields;
+    const after = incomingShape.fields.get('chunk_info')?.fields;
+    const url = before?.get('base_download_url');
+    if (
+      before?.get('chunk_file_names')?.items &&
+      !after?.get('chunk_file_names')?.items &&
+      url?.kinds.has('string') &&
+      after?.get('base_download_url')?.kinds.has('null')
+    ) {
+      after.set('base_download_url', url);
+    }
+  }
+
   let lostItems = false;
   function compatible(before: Shape, after: Shape): boolean {
     if (!isDeepStrictEqual(before.kinds, after.kinds)) return false;
@@ -321,7 +338,7 @@ function preferPopulatedExample(previous: unknown, incoming: unknown): boolean {
     }
     return true;
   }
-  return compatible(sampleShape(previous), sampleShape(incoming)) && lostItems;
+  return compatible(previousShape, incomingShape) && lostItems;
 }
 
 export function writeSample(
@@ -339,7 +356,7 @@ export function writeSample(
       // Allow a new response to repair a truncated fixture.
       if (!(error instanceof SyntaxError)) throw error;
     }
-    if (preferPopulatedExample(previous, sample)) {
+    if (preferPopulatedExample(endpoint, previous, sample)) {
       writeFileSync(file, JSON.stringify(previous, null, 2), 'utf8');
       return 'retained';
     }

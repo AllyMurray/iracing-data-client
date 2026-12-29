@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { generateZodSchemaFromSample } from '../../scripts/generate-sdk/schema-generator';
 import { generateSectionTypes } from '../../scripts/generate-sdk/section-types-generator';
+import { toCamelCase } from '../../scripts/generate-sdk/utils';
 import { sanitiseSample, writeSample } from '../../scripts/sample-data';
 import { IRacingClient } from '../client';
 
@@ -627,6 +628,55 @@ describe('API sample sanitisation', () => {
         const next = { session_results: [session] };
         expect(writeSample(file, endpoint, next)).toBe('saved');
         expect(read()).toEqual(next);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it.each([
+    'season_qualify_results',
+    'season_supersession_standings',
+    'season_tt_results',
+    'season_tt_standings',
+  ])('keeps the download types when stats.%s returns an empty page', async (name) => {
+    const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
+    try {
+      const endpoint = `stats.${name}`;
+      const file = join(dir, `${endpoint}.json`);
+      const fixture = (suffix: string) =>
+        JSON.parse(
+          readFileSync(join(import.meta.dir, '../../samples', `${endpoint}${suffix}.json`), 'utf8'),
+        );
+      const populated = fixture('');
+      const empty = fixture('_var_empty');
+      writeSample(file, endpoint, populated);
+      writeSample(join(dir, `${endpoint}_var_empty.json`), endpoint, empty);
+      expect(writeSample(file, endpoint, empty)).toBe('retained');
+      expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(populated);
+      const types = await generateSectionTypes('stats', [
+        {
+          section: 'stats',
+          name,
+          method: toCamelCase(endpoint),
+          params: {},
+          url: '',
+          samplePath: file,
+        },
+      ]);
+      expect(types).toContain('baseDownloadUrl: z.nullable(z.string())');
+      expect(types).toContain('chunkFileNames: z.array(z.string())');
+
+      // A real change, even within chunk_info, must still reach the generator.
+      for (const chunk of [
+        { ...empty.chunk_info, chunk_size: null },
+        { ...empty.chunk_info, new_field: true },
+        { ...empty.chunk_info, chunk_file_names: ['new.json'] },
+      ]) {
+        writeSample(file, endpoint, populated);
+        const changed = { ...empty, chunk_info: chunk };
+        expect(writeSample(file, endpoint, changed)).toBe('saved');
+        expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(changed);
       }
     } finally {
       rmSync(dir, { recursive: true, force: true });
