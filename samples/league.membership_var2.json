@@ -1,7 +1,7 @@
 [
   {
     "league_id": 6296,
-    "league_name": "UK SimRacing Community - GT3 League",
+    "league_name": "Sample League 531",
     "owner": false,
     "admin": false,
     "league_mail_opt_out": false,
@@ -11,7 +11,7 @@
     "league": {
       "league_id": 6296,
       "owner_id": -1,
-      "league_name": "UK SimRacing Community - GT3 League",
+      "league_name": "Sample League 531",
       "created": "2021-01-13T13:32:54Z",
       "hidden": false,
       "message": "Sample message",
@@ -1337,7 +1337,7 @@
   },
   {
     "league_id": 7891,
-    "league_name": "UK SimRacing Community - MX5 League Season 8",
+    "league_name": "Sample League 532",
     "owner": false,
     "admin": false,
     "league_mail_opt_out": false,
@@ -1347,7 +1347,7 @@
     "league": {
       "league_id": 7891,
       "owner_id": -1,
-      "league_name": "UK SimRacing Community - MX5 League Season 8",
+      "league_name": "Sample League 532",
       "created": "2021-12-20T17:08:28Z",
       "hidden": false,
       "message": "Sample message",
@@ -1813,7 +1813,7 @@
   },
   {
     "league_id": 6871,
-    "league_name": "UK SimRacing Community - Weekly Practice Sessions",
+    "league_name": "Sample League 533",
     "owner": false,
     "admin": false,
     "league_mail_opt_out": false,
@@ -1823,7 +1823,7 @@
     "league": {
       "league_id": 6871,
       "owner_id": -1,
-      "league_name": "UK SimRacing Community - Weekly Practice Sessions",
+      "league_name": "Sample League 533",
       "created": "2021-04-30T14:10:30Z",
       "hidden": false,
       "message": "Sample message",
@@ -10953,7 +10953,7 @@
   },
   {
     "league_id": 7058,
-    "league_name": "WTEC Championship",
+    "league_name": "Sample League 534",
     "owner": false,
     "admin": false,
     "league_mail_opt_out": false,
@@ -10963,7 +10963,7 @@
     "league": {
       "league_id": 7058,
       "owner_id": -109,
-      "league_name": "WTEC Championship",
+      "league_name": "Sample League 534",
       "created": "2021-06-10T18:24:57Z",
       "hidden": false,
       "message": "Sample message",

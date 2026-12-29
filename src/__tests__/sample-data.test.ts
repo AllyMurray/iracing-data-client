@@ -130,13 +130,13 @@ describe('API sample sanitisation', () => {
 
   it('assigns aliases from member records before replacing references in text and URLs', () => {
     const sample = sanitiseSample('team.get', {
-      team_name: 'Club 923456',
+      description: 'Club 923456',
       image_url: 'https://example.org/avatar/7005/',
       members: [{ cust_id: 812345 }, { cust_id: 923456 }],
       member_map: { '7005': { points: 25 } },
     });
     expect(sample).toEqual({
-      team_name: 'Club -2',
+      description: 'Club -2',
       image_url: 'https://example.invalid/',
       members: [{ cust_id: -1 }, { cust_id: -2 }],
       member_map: { [Number.MAX_SAFE_INTEGER - 3]: { points: 25 } },
@@ -241,29 +241,57 @@ describe('API sample sanitisation', () => {
     });
   });
 
-  it('handles names embedded in league and automatic team names', () => {
+  it('aliases league and team titles even when they name unlisted members', () => {
     const sample = sanitiseSample('league.directory', {
       about: 'Contact Another Driver for registration',
       message: 'Contact 812345',
-      league_name: 'https://example.org/ Hidden NAME League',
+      league_name: 'https://example.org/ Hidden NAME and Unlisted Driver League',
       owner: { display_name: 'Hidden Name', cust_id: 812345 },
     });
     expect(sample).toEqual({
       about: 'Sample description',
       message: 'Sample message',
-      league_name: 'https://example.org/ Driver 1 League',
+      league_name: 'Sample League 2',
       owner: { display_name: 'Driver 1', cust_id: -1 },
     });
     expect(sanitiseSample('league.directory', sample)).toEqual(sample);
     expect(
       sanitiseSample('team.membership', [
         { team_name: 'Team Hidden Name', team_id: -45, default_team: true },
-        { team_name: 'Team North', team_id: -56, default_team: false },
+        { team_name: 'Unlisted Driver 923456', team_id: -56, default_team: false },
       ]),
     ).toEqual([
       { team_name: 'Team Driver 1', team_id: -45, default_team: true },
-      { team_name: 'Team North', team_id: -56, default_team: false },
+      { team_name: 'Sample Team 2', team_id: -56, default_team: false },
     ]);
+  });
+
+  it('masks custom scoring text and season summaries while preserving official definitions', () => {
+    const official = { iracing_system: true, name: 'Standard', description: 'Official points' };
+    const custom = { iracing_system: false, name: 'Hidden Name', description: 'Contact 923456' };
+    const sample = sanitiseSample('league.get_points_systems', {
+      points_systems: [official, custom],
+    });
+    expect(sample).toEqual({
+      points_systems: [
+        official,
+        {
+          iracing_system: false,
+          name: 'Sample points system',
+          description: 'Sample scoring rules',
+        },
+      ],
+    });
+    expect(sanitiseSample('league.get_points_systems', sample)).toEqual(sample);
+    expect(
+      sanitiseSample('league.seasons', {
+        seasons: [{ points_system_name: custom.name, points_system_desc: custom.description }],
+      }),
+    ).toEqual({
+      seasons: [
+        { points_system_name: 'Sample points system', points_system_desc: 'Sample scoring rules' },
+      ],
+    });
   });
 
   it('removes member references from heat settings, season names and nested setup filenames', () => {

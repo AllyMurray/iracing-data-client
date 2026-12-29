@@ -8,21 +8,21 @@
   },
   {
     "team_id": -318499,
-    "team_name": "WTEC Tide",
+    "team_name": "Sample Team 2",
     "owner": false,
     "admin": false,
     "default_team": false
   },
   {
     "team_id": -322598,
-    "team_name": "Team Driver 2",
+    "team_name": "Team Driver 3",
     "owner": false,
     "admin": true,
     "default_team": true
   },
   {
     "team_id": -301167,
-    "team_name": "BH / SCK Motorsport",
+    "team_name": "Sample Team 4",
     "owner": false,
     "admin": false,
     "default_team": true

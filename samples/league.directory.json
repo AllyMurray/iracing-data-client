@@ -3,7 +3,7 @@
     {
       "league_id": 7058,
       "owner_id": -1,
-      "league_name": "WTEC Championship",
+      "league_name": "Sample League 31",
       "created": "2021-06-10T18:24:57Z",
       "about": "Sample description",
       "roster_count": 20,
@@ -30,7 +30,7 @@
     {
       "league_id": 6871,
       "owner_id": -2,
-      "league_name": "UK SimRacing Community - Weekly Practice Sessions",
+      "league_name": "Sample League 32",
       "created": "2021-04-30T14:10:30Z",
       "about": "Sample description",
       "url": "https://uksimracing.co.uk",
@@ -58,7 +58,7 @@
     {
       "league_id": 6296,
       "owner_id": -2,
-      "league_name": "UK SimRacing Community - GT3 League",
+      "league_name": "Sample League 33",
       "created": "2021-01-13T13:32:54Z",
       "about": "Sample description",
       "url": "None",
@@ -86,7 +86,7 @@
     {
       "league_id": 7891,
       "owner_id": -2,
-      "league_name": "UK SimRacing Community - MX5 League Season 8",
+      "league_name": "Sample League 34",
       "created": "2021-12-20T17:08:28Z",
       "about": "Sample description",
       "url": "https://uksimracing.co.uk",
@@ -114,7 +114,7 @@
     {
       "league_id": 4170,
       "owner_id": -3,
-      "league_name": "#0   Kangaroo Cup",
+      "league_name": "Sample League 35",
       "created": "2020-04-01T00:22:17Z",
       "about": "Sample description",
       "url": "http://DiscBrakeAustraliaUSA",
@@ -142,7 +142,7 @@
     {
       "league_id": 3668,
       "owner_id": -4,
-      "league_name": "#0 (ISCC) IRacing Stock Car Challenge",
+      "league_name": "Sample League 36",
       "created": "2019-09-30T08:34:26Z",
       "about": "Sample description",
       "url": "None",
@@ -170,7 +170,7 @@
     {
       "league_id": 5752,
       "owner_id": -5,
-      "league_name": "#0 American Sports Car Championship",
+      "league_name": "Sample League 37",
       "created": "2020-10-15T10:29:18Z",
       "about": "Sample description",
       "url": "None",
@@ -198,7 +198,7 @@
     {
       "league_id": 6980,
       "owner_id": -6,
-      "league_name": "#0 Circle Sports League",
+      "league_name": "Sample League 38",
       "created": "2021-05-22T16:24:29Z",
       "about": "Sample description",
       "url": "https://discord.gg/pN6CDuTr74",
@@ -226,7 +226,7 @@
     {
       "league_id": 12364,
       "owner_id": -7,
-      "league_name": "#0 Clean Racing League Arca Series",
+      "league_name": "Sample League 39",
       "created": "2025-03-15T00:23:59Z",
       "about": "Sample description",
       "url": "www.cleanracingleague.com",
@@ -254,7 +254,7 @@
     {
       "league_id": 13009,
       "owner_id": -7,
-      "league_name": "#0 Clean Racing League Elite Series",
+      "league_name": "Sample League 40",
       "created": "2025-08-02T18:26:00Z",
       "about": "Sample description",
       "url": "www.cleanracingleague.com",
@@ -282,7 +282,7 @@
     {
       "league_id": 4861,
       "owner_id": -7,
-      "league_name": "#0 Clean Racing League Monday Truck Fix Setup",
+      "league_name": "Sample League 41",
       "created": "2020-05-18T02:49:24Z",
       "about": "Sample description",
       "url": "http://www.cleanracingleague.com",
@@ -310,7 +310,7 @@
     {
       "league_id": 9144,
       "owner_id": -8,
-      "league_name": "#0 Clean Racing League Thursday Cup Series",
+      "league_name": "Sample League 42",
       "created": "2022-11-15T19:43:02Z",
       "about": "Sample description",
       "url": "http://www.cleanracingleague.com",
@@ -338,7 +338,7 @@
     {
       "league_id": 6649,
       "owner_id": -9,
-      "league_name": "#0 Dad's League",
+      "league_name": "Sample League 43",
       "created": "2021-03-16T21:41:56Z",
       "about": "Sample description",
       "url": "None",
@@ -366,7 +366,7 @@
     {
       "league_id": 8935,
       "owner_id": -10,
-      "league_name": "#0 Donut Box Cup Series",
+      "league_name": "Sample League 44",
       "created": "2022-09-08T23:44:21Z",
       "about": "Sample description",
       "url": "https://discord.gg/92sFzVKaFp",
@@ -394,7 +394,7 @@
     {
       "league_id": 8942,
       "owner_id": -10,
-      "league_name": "#0 Donut Box Late Model Series",
+      "league_name": "Sample League 45",
       "created": "2022-09-10T22:40:35Z",
       "about": "Sample description",
       "url": "https://discord.gg/ATtepUuaTW",
@@ -422,7 +422,7 @@
     {
       "league_id": 8558,
       "owner_id": -10,
-      "league_name": "#0 Donut Box Truck Series",
+      "league_name": "Sample League 46",
       "created": "2022-05-26T22:38:58Z",
       "about": "Sample description",
       "url": "https://discord.gg/UqYJbQHte3",
@@ -450,7 +450,7 @@
     {
       "league_id": 9591,
       "owner_id": -10,
-      "league_name": "#0 Donut Box Xfinity Series",
+      "league_name": "Sample League 47",
       "created": "2023-03-19T13:47:31Z",
       "about": "Sample description",
       "url": "https://discord.gg/ATtepUuaTW",
@@ -478,7 +478,7 @@
     {
       "league_id": 5544,
       "owner_id": -11,
-      "league_name": "#0 Excel Sim Racing",
+      "league_name": "Sample League 48",
       "created": "2020-08-30T18:42:55Z",
       "about": "Sample description",
       "url": "None",
@@ -506,7 +506,7 @@
     {
       "league_id": 4947,
       "owner_id": -12,
-      "league_name": "#0 Fixed Pro Late Series",
+      "league_name": "Sample League 49",
       "created": "2020-05-26T23:59:16Z",
       "roster_count": 56,
       "recruiting": true,
@@ -532,7 +532,7 @@
     {
       "league_id": 6000,
       "owner_id": -13,
-      "league_name": "#0 Great Lakes Midget Series",
+      "league_name": "Sample League 50",
       "created": "2020-12-01T04:05:51Z",
       "about": "Sample description",
       "url": "greatlakesracing.com",
@@ -560,7 +560,7 @@
     {
       "league_id": 9487,
       "owner_id": -14,
-      "league_name": "0 HOX Championship Racing League",
+      "league_name": "Sample League 51",
       "created": "2023-02-23T05:42:03Z",
       "about": "Sample description",
       "url": "http://discord.gg/hox",
@@ -588,7 +588,7 @@
     {
       "league_id": 6786,
       "owner_id": -15,
-      "league_name": "#0 Midwest-Motorsports.com - Cup Series",
+      "league_name": "Sample League 52",
       "created": "2021-04-10T18:17:23Z",
       "about": "Sample description",
       "url": "http://www.midwest-motorsports.com",
@@ -616,7 +616,7 @@
     {
       "league_id": 8325,
       "owner_id": -15,
-      "league_name": "#0 Midwest-Motorsports.com - Stock Car Series",
+      "league_name": "Sample League 53",
       "created": "2022-03-27T14:21:02Z",
       "about": "Sample description",
       "url": "http://www.midwest-motorsports.com",
@@ -644,7 +644,7 @@
     {
       "league_id": 8878,
       "owner_id": -15,
-      "league_name": "#0 Midwest-Motorsports.com - Truck Series",
+      "league_name": "Sample League 54",
       "created": "2022-08-26T01:17:12Z",
       "about": "Sample description",
       "url": "http://www.midwest-motorsports.com",
@@ -672,7 +672,7 @@
     {
       "league_id": 8054,
       "owner_id": -15,
-      "league_name": "#0 Midwest-Motorsports.com Road Series Championship",
+      "league_name": "Sample League 55",
       "created": "2022-01-21T01:44:59Z",
       "about": "Sample description",
       "url": "http://www.midwest-motorsports.com",
@@ -700,7 +700,7 @@
     {
       "league_id": 4281,
       "owner_id": -16,
-      "league_name": "#0 NAS (North America Simsport)",
+      "league_name": "Sample League 56",
       "created": "2020-04-07T22:29:08Z",
       "about": "Sample description",
       "url": "https://www.youtube.com/channel/UCIljDEsD_FSXiNbCNvovvjQ?view_as=subscriber",
@@ -728,7 +728,7 @@
     {
       "league_id": 12028,
       "owner_id": -17,
-      "league_name": "#0 ORCA Cup Series",
+      "league_name": "Sample League 57",
       "created": "2025-01-05T05:09:04Z",
       "about": "Sample description",
       "url": "https://discord.gg/87CeKBAz",
@@ -756,7 +756,7 @@
     {
       "league_id": 4113,
       "owner_id": -18,
-      "league_name": "#0.. TRD Racing League",
+      "league_name": "Sample League 58",
       "created": "2020-03-26T22:36:41Z",
       "about": "Sample description",
       "url": "None",
@@ -784,7 +784,7 @@
     {
       "league_id": 3781,
       "owner_id": -19,
-      "league_name": "#0.0 REKLES Racing is Back",
+      "league_name": "Sample League 59",
       "created": "2019-12-06T19:12:40Z",
       "about": "Sample description",
       "url": "https://www.youtube.com/channel/UCRgsux0Fe4WNcQrwinibBZA?view_as=subscriber",
@@ -812,7 +812,7 @@
     {
       "league_id": 9595,
       "owner_id": -20,
-      "league_name": "#00 Slippin n Slidin",
+      "league_name": "Sample League 60",
       "created": "2023-03-20T01:41:15Z",
       "about": "Sample description",
       "url": "None",
@@ -840,7 +840,7 @@
     {
       "league_id": 3539,
       "owner_id": -21,
-      "league_name": "#00001 RagTagRacingLeague",
+      "league_name": "Sample League 61",
       "created": "2019-07-31T07:05:55Z",
       "about": "Sample description",
       "url": "None",
@@ -868,7 +868,7 @@
     {
       "league_id": 9987,
       "owner_id": -22,
-      "league_name": "#001 FurEver Fans Stock Car Racing Club",
+      "league_name": "Sample League 62",
       "created": "2023-07-15T02:33:57Z",
       "about": "Sample description",
       "url": "https://discord.gg/h2Jb2eqn",
@@ -896,7 +896,7 @@
     {
       "league_id": 2673,
       "owner_id": -23,
-      "league_name": "#001 iPunting Motorsport Variations",
+      "league_name": "Sample League 63",
       "created": "2018-02-05T15:50:07Z",
       "about": "Sample description",
       "url": "None",
@@ -924,7 +924,7 @@
     {
       "league_id": 1539,
       "owner_id": -24,
-      "league_name": "#001 World Figure 8 Championship!",
+      "league_name": "Sample League 64",
       "created": "2015-05-25T20:39:53Z",
       "roster_count": 11,
       "recruiting": true,
@@ -950,7 +950,7 @@
     {
       "league_id": 2767,
       "owner_id": -25,
-      "league_name": "#003 AOD Free Content Leauge",
+      "league_name": "Sample League 65",
       "created": "2018-04-13T05:08:30Z",
       "about": "Sample description",
       "url": "None",
@@ -978,7 +978,7 @@
     {
       "league_id": 5209,
       "owner_id": -26,
-      "league_name": "007 Racing Bandits",
+      "league_name": "Sample League 66",
       "created": "2020-07-05T01:36:45Z",
       "about": "Sample description",
       "url": "None",
@@ -1006,7 +1006,7 @@
     {
       "league_id": 3279,
       "owner_id": -27,
-      "league_name": "#01 patriot racing league",
+      "league_name": "Sample League 67",
       "created": "2019-03-15T04:55:23Z",
       "about": "Sample description",
       "url": "None",
@@ -1034,7 +1034,7 @@
     {
       "league_id": 501,
       "owner_id": -28,
-      "league_name": "#01 Racing On The Web",
+      "league_name": "Sample League 68",
       "created": "2013-01-18T07:39:06Z",
       "url": "None",
       "roster_count": 9,
@@ -1061,7 +1061,7 @@
     {
       "league_id": 1494,
       "owner_id": -29,
-      "league_name": "#01 Road Racing league",
+      "league_name": "Sample League 69",
       "created": "2015-04-09T23:28:54Z",
       "about": "Sample description",
       "url": "None",
@@ -1089,7 +1089,7 @@
     {
       "league_id": 701,
       "owner_id": -30,
-      "league_name": "#01 TEAM EOR GT3 CUP 2020",
+      "league_name": "Sample League 70",
       "created": "2013-07-01T09:19:29Z",
       "about": "Sample description",
       "url": "https://www.facebook.com/teameor",

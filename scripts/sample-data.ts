@@ -101,6 +101,11 @@ export function sanitiseSample(endpoint: string, response: unknown): unknown {
     return aliases.get(key)!;
   }
 
+  function titleAlias(kind: 'league' | 'team', id: unknown, title: string): number {
+    const key = typeof id === 'number' || typeof id === 'string' ? id : title;
+    return alias(`${kind}:${key}`);
+  }
+
   // The SDK's camel-case conversion removes leading hyphens from object
   // keys. Use high positive synthetic IDs for members who are also keys so
   // dictionary lookups survive both schema generation and SDK replay.
@@ -204,14 +209,22 @@ export function sanitiseSample(endpoint: string, response: unknown): unknown {
 
     if (isMemberKey(parent, key)) return `Driver ${alias(key)}`;
     if (Object.hasOwn(memberText, field)) return memberText[field];
-    if (field === 'seasonname' && endpoint.startsWith('league.'))
-      return memberText.leagueseasonname;
+    if (endpoint.startsWith('league.')) {
+      if (field === 'seasonname') return memberText.leagueseasonname;
+      if (field === 'rules') return 'Sample league rules';
+      // Season summaries omit the flag that distinguishes custom systems.
+      const custom =
+        parent === 'pointssystems' && (record.iracing_system ?? record.iracingSystem) !== true;
+      if (field === 'pointssystemname' || (custom && field === 'name'))
+        return 'Sample points system';
+      if (field === 'pointssystemdesc' || (custom && field === 'description'))
+        return 'Sample scoring rules';
+    }
     // Official series also have heat names and descriptions supplied by iRacing.
     if (parent === 'heatsesinfo' && /^(?:hosted|league)\./.test(endpoint)) {
       if (field === 'heatinfoname') return 'Sample heat';
       if (field === 'description') return 'Sample heat description';
     }
-    if (field === 'rules' && endpoint.startsWith('league.')) return 'Sample league rules';
     if (signedLink.test(value)) return field === 'chunkfilenames' ? 'chunk.json' : placeholderUrl;
     // This path can contain a driver ID even if neither ID is returned separately.
     if (endpoint === 'results.lap_data' && field === 'basedownloadurl') return placeholderUrl;
@@ -247,19 +260,22 @@ export function sanitiseSample(endpoint: string, response: unknown): unknown {
       return `Driver ${number}`;
     }
 
-    // A registration can name a team owner who isn't on this driver list.
-    if (endpoint === 'session.reg_drivers_list' && field === 'teamname') {
-      return `Sample Team ${alias('team:' + String(record.team_id))}`;
+    // League and team titles can name someone absent from the member list.
+    if (field === 'leaguename') {
+      return `Sample League ${titleAlias('league', record.league_id ?? record.leagueId, value)}`;
     }
     // team.membership omits the owner but includes auto-generated team names.
     if (field === 'teamname' && record.default_team && /^Team /i.test(value)) {
-      return `Team Driver ${alias('team:' + String(record.team_id))}`;
+      return `Team Driver ${titleAlias('team', record.team_id ?? record.teamId, value)}`;
+    }
+    if (field === 'teamname' && /^(?:team|session|results|league)\./.test(endpoint)) {
+      return `Sample Team ${titleAlias('team', record.team_id ?? record.teamId, value)}`;
     }
     if (/(?:url|link)$/.test(field) || /^https?:\/\//i.test(value)) {
       if (/[?&](?:host_)?cust(?:omer)?_?ids?=/i.test(value)) return placeholderUrl;
       if (value.match(/\d+/g)?.some((id) => aliases.has(id))) return placeholderUrl;
     }
-    if (/^(?:description|teamname|leaguename)$/.test(field)) {
+    if (field === 'description' || field === 'teamname') {
       let text = value.replace(/\b\d+\b/g, (id) => (aliases.has(id) ? String(sampleId(id)) : id));
       for (const [name, id] of names) {
         if (text.toLowerCase().includes(name.toLowerCase())) {

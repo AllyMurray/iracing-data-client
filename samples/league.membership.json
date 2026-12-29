@@ -1,7 +1,7 @@
 [
   {
     "league_id": 6296,
-    "league_name": "UK SimRacing Community - GT3 League",
+    "league_name": "Sample League 1",
     "owner": false,
     "admin": false,
     "league_mail_opt_out": false,
@@ -11,7 +11,7 @@
   },
   {
     "league_id": 7891,
-    "league_name": "UK SimRacing Community - MX5 League Season 8",
+    "league_name": "Sample League 2",
     "owner": false,
     "admin": false,
     "league_mail_opt_out": false,
@@ -21,7 +21,7 @@
   },
   {
     "league_id": 6871,
-    "league_name": "UK SimRacing Community - Weekly Practice Sessions",
+    "league_name": "Sample League 3",
     "owner": false,
     "admin": false,
     "league_mail_opt_out": false,
@@ -31,7 +31,7 @@
   },
   {
     "league_id": 7058,
-    "league_name": "WTEC Championship",
+    "league_name": "Sample League 4",
     "owner": false,
     "admin": false,
     "league_mail_opt_out": false,

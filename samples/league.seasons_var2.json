@@ -44,8 +44,8 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     },
     {
       "league_id": 7058,
@@ -90,8 +90,8 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     },
     {
       "league_id": 7058,
@@ -176,8 +176,8 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     },
     {
       "league_id": 7058,
@@ -222,8 +222,8 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     },
     {
       "league_id": 7058,
@@ -316,8 +316,8 @@
           ]
         }
       ],
-      "points_system_name": "None",
-      "points_system_desc": "No points will be awarded.  The league administrator will assign points at a later date."
+      "points_system_name": "Sample points system",
+      "points_system_desc": "Sample scoring rules"
     }
   ],
   "success": true,
