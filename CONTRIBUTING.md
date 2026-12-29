@@ -343,7 +343,7 @@ that is difficult to request reliably. Both kinds contribute to the generated
 schema. A forced refresh leaves named variants intact. Review them separately
 when an endpoint changes, and remove cases that no longer need support.
 
-Keep the main capture complete. For large season or track lists, a named
+Keep the main capture complete. For large session, season or track lists, a named
 variant can contain a subset of complete records from a single sanitised
 response. Keep each record's original fields and nested data together. Run
 `bun test src/__tests__/sample-responses.test.ts` after generation to check
@@ -353,7 +353,9 @@ The scraper uses `lookup.current_season` for the year and quarter. It requests
 expanded details for active series and samples the preceding quarter for
 historical schedules. Standings use active official series, with separate
 choices for team events and supersessions. League sessions use a season from
-the chosen league.
+the chosen league. Keep the named league session examples for scheduled and
+completed events, partial winner profiles, heats, different weather summaries
+and missing track configurations or league images.
 
 For `session.reg_drivers_list`, the scraper tries up to two active spectator
 sessions because a session can have an empty driver list. Set

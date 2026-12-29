@@ -221,6 +221,8 @@ Get sessions for a league season. The iRacing catalogue lists a 60-second expiry
     - `resultsOnly?: boolean` - Only return sessions with results
 
     **Description:** Returns all scheduled and completed sessions for a league season.
+    Scheduled sessions can omit session IDs, entry counts and winner details.
+    Even with `resultsOnly: true`, winner profiles and heat settings can be incomplete or absent.
   </TabItem>
   <TabItem label="Example">
     ```typescript
@@ -230,7 +232,9 @@ Get sessions for a league season. The iRacing catalogue lists a 60-second expiry
       resultsOnly: true
     });
 
-    console.log('Sessions with results', sessions.length);
+    for (const session of sessions) {
+      console.log(session.track.trackName, session.winner?.name ?? 'Winner unavailable');
+    }
     ```
   </TabItem>
 </Tabs>
@@ -279,6 +283,7 @@ Get the authenticated member's league sessions. The iRacing catalogue lists a 60
     - `packageId?: number` - Filter by content package
 
     **Description:** Returns league sessions relevant to the authenticated member.
+    A track can omit `configName`. Check `session.image?.largeLogo` before using a league logo.
   </TabItem>
   <TabItem label="Example">
     ```typescript

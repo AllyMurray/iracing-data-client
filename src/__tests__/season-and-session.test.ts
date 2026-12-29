@@ -1,5 +1,8 @@
 import { describe, expect, it, mock } from 'bun:test';
 import { deepStrictEqual, rejects } from 'node:assert/strict';
+import customerSessions from '../../samples/league.cust_league_sessions_var_missing_images.json';
+import leagueSessions from '../../samples/league.season_sessions_var_mixed.json';
+import leagueWeather from '../../samples/league.season_sessions_var_weather.json';
 import season from '../../samples/lookup.current_season.json';
 import singleDriver from '../../samples/session.reg_drivers_list.json';
 import drivers from '../../samples/session.reg_drivers_list_var2.json';
@@ -32,6 +35,41 @@ function camelCaseSample(value: unknown): unknown {
     Object.entries(value).map(([key, item]) => [toCamelCase(key), camelCaseSample(item)]),
   );
 }
+
+describe('League sessions with default validation', () => {
+  it('preserves scheduled sessions, non-heat results and winners with an ID only', async () => {
+    const { client } = withResponse(leagueSessions);
+    const result = await client.league.seasonSessions({
+      leagueId: leagueSessions.league_id,
+      seasonId: leagueSessions.season_id,
+    });
+    deepStrictEqual(result, camelCaseSample(leagueSessions));
+    expect(result.sessions.some((s) => !s.hasResults && !s.sessionId && !s.winner)).toBeTrue();
+    expect(result.sessions.some((s) => s.hasResults && !s.heatSesInfo)).toBeTrue();
+    expect(result.sessions.some((s) => s.winner && !s.winner.name)).toBeTrue();
+  });
+
+  it('preserves short weather summaries and precipitation before a session', async () => {
+    const { client } = withResponse(leagueWeather);
+    const result = await client.league.seasonSessions({
+      leagueId: leagueWeather.league_id,
+      seasonId: leagueWeather.season_id,
+    });
+    deepStrictEqual(result, camelCaseSample(leagueWeather));
+    const summaries = result.sessions.map((s) => s.weather.weatherSummary);
+    expect(summaries.some((s) => s && s.tempHigh === undefined)).toBeTrue();
+    expect(summaries.some((s) => s?.precipChanceBeforeSession !== undefined)).toBeTrue();
+  });
+
+  it('accepts missing track configurations, absent images and null large logos', async () => {
+    const { client } = withResponse(customerSessions);
+    const result = await client.league.custLeagueSessions();
+    deepStrictEqual(result, camelCaseSample(customerSessions));
+    expect(result.sessions.some((s) => s.track.configName === undefined)).toBeTrue();
+    expect(result.sessions.some((s) => !s.image)).toBeTrue();
+    expect(result.sessions.some((s) => s.image?.largeLogo === null)).toBeTrue();
+  });
+});
 
 describe('Current season and driver registrations with default validation', () => {
   it('returns the year and quarter lookup values as strings', async () => {

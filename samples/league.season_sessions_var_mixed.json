@@ -1,0 +1,267 @@
+{
+  "success": true,
+  "subscribed": false,
+  "league_id": 12027,
+  "season_id": 118758,
+  "sessions": [
+    {
+      "private_session_id": 5253041,
+      "subsession_id": 86454205,
+      "session_id": 312405256,
+      "lone_qualify": false,
+      "practice_length": 20,
+      "qualify_length": 20,
+      "qualify_laps": 0,
+      "warmup_length": 0,
+      "race_length": 20,
+      "race_laps": 0,
+      "time_limit": 120,
+      "launch_at": "2026-06-14T23:00:00Z",
+      "status": 4,
+      "league_id": 12027,
+      "league_season_id": 118758,
+      "driver_changes": false,
+      "max_drivers": 12,
+      "has_results": true,
+      "entry_count": 13,
+      "winner": {
+        "id": -1
+      },
+      "track": {
+        "track_id": 351,
+        "track_name": "Lernerville Speedway"
+      },
+      "weather": {
+        "allow_fog": false,
+        "fog": 0,
+        "precip_option": 0,
+        "rel_humidity": 45,
+        "skies": 2,
+        "temp_units": 0,
+        "temp_value": 78,
+        "track_water": 0,
+        "type": 0,
+        "version": 2,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "track_state": {
+        "leave_marbles": true,
+        "practice_grip_compound": -1,
+        "practice_rubber": 20,
+        "qualify_grip_compound": -1,
+        "qualify_rubber": 30,
+        "race_grip_compound": -1,
+        "race_rubber": 35,
+        "warmup_grip_compound": -1,
+        "warmup_rubber": -1
+      },
+      "heat_ses_info": {
+        "consolation_delta_max_field_size": 0,
+        "consolation_delta_session_laps": 0,
+        "consolation_delta_session_length_minutes": 0,
+        "consolation_first_max_field_size": 10,
+        "consolation_first_session_laps": 0,
+        "consolation_first_session_length_minutes": 0,
+        "consolation_num_position_to_invert": 0,
+        "consolation_num_to_consolation": 0,
+        "consolation_num_to_main": 0,
+        "consolation_run_always": false,
+        "consolation_scores_champ_points": false,
+        "created": "2026-06-13T21:38:57Z",
+        "cust_id": -2,
+        "description": "Sample heat description",
+        "heat_caution_type": 0,
+        "heat_info_id": 225237,
+        "heat_info_name": "Sample heat",
+        "heat_laps": 6,
+        "heat_length_minutes": 5,
+        "heat_max_field_size": 4,
+        "heat_num_from_each_to_main": 4,
+        "heat_num_position_to_invert": 0,
+        "heat_scores_champ_points": false,
+        "heat_session_minutes_estimate": 78,
+        "hidden": true,
+        "main_laps": 30,
+        "main_length_minutes": 25,
+        "main_max_field_size": 12,
+        "main_num_position_to_invert": 4,
+        "max_entrants": 12,
+        "open_practice": true,
+        "pre_main_practice_length_minutes": 0,
+        "pre_qual_num_to_main": 0,
+        "pre_qual_practice_length_minutes": 12,
+        "qual_caution_type": 0,
+        "qual_laps": 2,
+        "qual_length_minutes": 15,
+        "qual_num_to_main": 0,
+        "qual_open_delay_seconds": 0,
+        "qual_scores_champ_points": false,
+        "qual_scoring": 0,
+        "qual_style": 1,
+        "race_style": 1
+      },
+      "cars": [
+        {
+          "car_id": 79,
+          "car_name": "Dirt Street Stock",
+          "car_class_id": 0,
+          "car_class_name": "Hosted All Cars Class"
+        }
+      ],
+      "winner_id": -1
+    },
+    {
+      "private_session_id": 4891195,
+      "subsession_id": 82024388,
+      "session_id": 294973844,
+      "lone_qualify": false,
+      "practice_length": 60,
+      "qualify_length": 0,
+      "qualify_laps": 0,
+      "warmup_length": 0,
+      "race_length": 0,
+      "race_laps": 0,
+      "time_limit": 60,
+      "launch_at": "2025-12-20T00:29:52Z",
+      "status": 4,
+      "league_id": 12027,
+      "league_season_id": 118758,
+      "driver_changes": false,
+      "max_drivers": 12,
+      "has_results": true,
+      "entry_count": 3,
+      "winner": {
+        "id": -3,
+        "name": "Driver 3",
+        "flair_id": 223,
+        "flair_name": "United States",
+        "flair_shortname": "USA",
+        "helmet": {
+          "pattern": 17,
+          "color1": "060606",
+          "color2": "f9f3f1",
+          "color3": "ee5f0e",
+          "face_type": 0,
+          "helmet_type": 0
+        }
+      },
+      "track": {
+        "track_id": 531,
+        "track_name": "Huset's Speedway"
+      },
+      "weather": {
+        "allow_fog": false,
+        "fog": 0,
+        "precip_option": 0,
+        "rel_humidity": 55,
+        "skies": 2,
+        "temp_units": 0,
+        "temp_value": 68,
+        "track_water": 0,
+        "type": 0,
+        "version": 2,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 1
+      },
+      "track_state": {
+        "leave_marbles": true,
+        "practice_grip_compound": -1,
+        "practice_rubber": 20,
+        "qualify_grip_compound": -1,
+        "qualify_rubber": -1,
+        "race_grip_compound": -1,
+        "race_rubber": -1,
+        "warmup_grip_compound": -1,
+        "warmup_rubber": -1
+      },
+      "cars": [
+        {
+          "car_id": 207,
+          "car_name": "FIA Cross Car",
+          "car_class_id": 0,
+          "car_class_name": "Hosted All Cars Class"
+        }
+      ],
+      "winner_id": -3,
+      "winner_name": "Driver 3"
+    },
+    {
+      "private_session_id": 5625475,
+      "lone_qualify": true,
+      "practice_length": 15,
+      "qualify_length": 5,
+      "qualify_laps": 2,
+      "warmup_length": 0,
+      "race_length": 40,
+      "race_laps": 32,
+      "time_limit": 60,
+      "launch_at": "2026-12-30T00:00:00Z",
+      "status": 1,
+      "league_id": 12027,
+      "league_season_id": 118758,
+      "driver_changes": false,
+      "max_drivers": 25,
+      "has_results": false,
+      "track": {
+        "config_name": "Open Wheel Oval",
+        "track_id": 453,
+        "track_name": "Indianapolis Motor Speedway"
+      },
+      "weather": {
+        "allow_fog": false,
+        "fog": 0,
+        "precip_option": 0,
+        "rel_humidity": 55,
+        "skies": 2,
+        "temp_units": 0,
+        "temp_value": 78,
+        "track_water": 0,
+        "type": 0,
+        "version": 2,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 1
+      },
+      "track_state": {
+        "leave_marbles": true,
+        "practice_grip_compound": -1,
+        "practice_rubber": 20,
+        "qualify_grip_compound": -1,
+        "qualify_rubber": 20,
+        "race_grip_compound": -1,
+        "race_rubber": 20,
+        "warmup_grip_compound": -1,
+        "warmup_rubber": -1
+      },
+      "cars": [
+        {
+          "car_id": 198,
+          "car_name": "ARCA Chevrolet SS",
+          "car_class_id": 0,
+          "car_class_name": "Hosted All Cars Class"
+        },
+        {
+          "car_id": 200,
+          "car_name": "ARCA Toyota Camry",
+          "car_class_id": 0,
+          "car_class_name": "Hosted All Cars Class"
+        },
+        {
+          "car_id": 199,
+          "car_name": "ARCA Ford Mustang",
+          "car_class_id": 0,
+          "car_class_name": "Hosted All Cars Class"
+        }
+      ]
+    }
+  ]
+}
