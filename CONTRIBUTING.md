@@ -133,6 +133,7 @@ After rotating, update the `DOTENV_PRIVATE_KEY` and `DOTENV_ENV_FILE` GitHub rep
 - `bun run test:integration` - Run integration tests against the live API
 - `bun run typecheck` - Run native Bun source typechecking
 - `bun run sdk:generate` - Generate the client from API documentation
+- `bun run sdk:check-catalogue` - Compare the checked-in API catalogue with iRacing
 - `bun run sdk:test` - Test the client with live API calls
 - `bun run credentials:keepalive` - Make one authenticated Data API request per enabled OAuth client pair
 
@@ -294,6 +295,30 @@ linting and formatting.
 The packed consumer TypeScript fixture is formatted here but typechecked only
 after installation into its temporary project, so `bun run check` also works before
 the first library build.
+
+### Checking the API catalogue
+
+Run `bun run sdk:check-catalogue` with the same local credentials as the sample
+scraper. It compares the authenticated `GET /data/doc` response with
+`docs/api/index.json` in memory. To compare a saved catalogue offline, run
+`bun run sdk:check-catalogue --file /path/to/index.json`.
+
+The check reports added and removed endpoints and parameters. It also flags
+changes to types, required flags, links, expiry times and notes. It ignores JSON key
+order and treats an omitted `required` flag as `false`. Exit code `0` means
+the catalogues match, `1` indicates differences and `2` means the comparison
+could not run. The command leaves the catalogue, samples and SDK untouched.
+
+The weekly `iRacing Credential Keepalive` workflow runs the check once after
+exercising the enabled clients. It reuses a successful login and writes the
+report to the Actions job summary. The job fails on differences or errors.
+To run it manually, start that workflow with `integration_tests` unchecked.
+Pull request CI uses offline examples.
+
+Review reported changes against `/data/doc` before updating `docs/api/index.json`.
+Collect real samples for new or changed endpoints, then run `bun run sdk:generate`
+and `bun run test`. The catalogue describes request parameters and metadata.
+Response fields can change independently, so refresh samples periodically too.
 
 ### Refreshing samples
 
@@ -523,7 +548,9 @@ To update `DOTENV_ENV_FILE`, copy the content of your local `.env` and paste it 
 
 ### Credential keepalive
 
-The weekly `iRacing Credential Keepalive` workflow runs `bun run credentials:keepalive` to prevent unused OAuth credentials from expiring.
+The weekly [iRacing Credential Keepalive](.github/workflows/iracing-credential-keepalive.yml)
+workflow exercises the configured clients and [checks the API catalogue](#checking-the-api-catalogue).
+Run `bun run credentials:keepalive` locally for just the credential checks.
 
 Add shared account credentials and keepalive client pairs to the encrypted `.env` file:
 

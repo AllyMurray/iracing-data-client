@@ -23,6 +23,7 @@
     "dev": "tsdown --watch",
     "prepublishOnly": "bun run build",
     "sdk:generate": "tsx scripts/generate-sdk.ts",
+    "sdk:check-catalogue": "dotenvx run --ignore=MISSING_ENV_FILE -- tsx scripts/check-api-catalogue.ts",
     "sdk:check-no-unknown": "tsx scripts/check-no-unknown-service-returns.ts",
     "sdk:test": "dotenvx run -- tsx test-sdk.ts",
     "samples:scrape": "dotenvx run -- tsx scripts/scrape-api-samples.ts",

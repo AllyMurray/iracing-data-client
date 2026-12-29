@@ -33,14 +33,8 @@ import * as path from 'node:path';
 import { parseArgs } from 'node:util';
 import { requestPasswordLimitedToken } from '../src/auth/flows/password-limited';
 import { TokenManager } from '../src/auth/token-manager';
+import { catalogueEntries, type ParamDef, type Root } from './generate-sdk/types';
 import { sampleEndpoint, SampleError, writeSample } from './sample-data';
-
-/** ---- Input types (from your index JSON) ---- */
-type ParamType = 'string' | 'number' | 'boolean' | 'numbers';
-type ParamDef = { type: ParamType; required?: boolean; note?: string };
-type Endpoint = { link: string; parameters?: Record<string, ParamDef> };
-type Section = Record<string, Endpoint | Record<string, Endpoint>>;
-type Root = Record<string, Section>;
 
 /** ---- CLI args ---- */
 const { positionals, values } = parseArgs({
@@ -605,40 +599,14 @@ async function fetchWithRetry(
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
-function isEndpoint(x: any): x is Endpoint {
-  return x && typeof x === 'object' && typeof x.link === 'string';
-}
-
 function flattenEndpoints(root: Root): FlatEndpoint[] {
-  const endpoints: FlatEndpoint[] = [];
-
-  for (const [sectionName, section] of Object.entries(root)) {
-    for (const [key, val] of Object.entries(section)) {
-      if (isEndpoint(val)) {
-        endpoints.push({
-          section: sectionName,
-          name: key,
-          fullName: `${sectionName}.${key}`,
-          url: val.link,
-          params: val.parameters || {},
-        });
-      } else if (val && typeof val === 'object') {
-        for (const [k2, v2] of Object.entries(val)) {
-          if (isEndpoint(v2)) {
-            endpoints.push({
-              section: sectionName,
-              name: `${key}.${k2}`,
-              fullName: `${sectionName}.${key}.${k2}`,
-              url: v2.link,
-              params: v2.parameters || {},
-            });
-          }
-        }
-      }
-    }
-  }
-
-  return endpoints;
+  return Array.from(catalogueEntries(root), ({ section, name, endpoint }) => ({
+    section,
+    name,
+    fullName: `${section}.${name}`,
+    url: endpoint.link,
+    params: endpoint.parameters ?? {},
+  }));
 }
 
 function addUnique(target: number[], value: unknown): void {
