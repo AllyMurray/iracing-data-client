@@ -282,6 +282,86 @@ describe('API sample sanitisation', () => {
     });
   });
 
+  it('keeps nested winners and team aliases consistent without changing unrelated IDs', () => {
+    const league = sanitiseSample('league.season_sessions', {
+      sessions: [
+        {
+          winner: { id: 923456, name: 'Hidden Name', helmet: { id: 32 } },
+          winner_id: 923456,
+          winner_name: 'Hidden Name',
+        },
+      ],
+    });
+    expect(league).toEqual({
+      sessions: [
+        {
+          winner: { id: -1, name: 'Driver 1', helmet: { id: 32 } },
+          winner_id: -1,
+          winner_name: 'Driver 1',
+        },
+      ],
+    });
+    expect(sanitiseSample('league.season_sessions', league)).toEqual(league);
+
+    const teams = sanitiseSample('results.get', [
+      {
+        team_id: -40,
+        display_name: 'Hidden Owner',
+        driver_results: [{ team_id: -40, cust_id: 812345, display_name: 'Hidden Name' }],
+      },
+      { team_id: -41, display_name: 'Another Owner' },
+      { team_id: -40, display_name: 'Hidden Owner' },
+    ]);
+    expect(teams).toEqual([
+      {
+        team_id: -40,
+        display_name: 'Sample Team 2',
+        driver_results: [{ team_id: -40, cust_id: -1, display_name: 'Driver 1' }],
+      },
+      { team_id: -41, display_name: 'Sample Team 3' },
+      { team_id: -40, display_name: 'Sample Team 2' },
+    ]);
+    expect(sanitiseSample('results.get', teams)).toEqual(teams);
+    expect(
+      sanitiseSample('league.membership', {
+        rules: 'Ask Hidden Name',
+        ai_roster_name: 'Hidden Owner',
+      }),
+    ).toEqual({
+      rules: 'Sample league rules',
+      ai_roster_name: 'Sample AI roster',
+    });
+  });
+
+  it('infers typed numeric dictionaries and arrays populated only in later rows', () => {
+    const source = generateZodSchemaFromSample(
+      {
+        sessions: [
+          { count_by_car_id: {}, car_classes: {}, race_week_car_class_ids: [], pace_car_id: null },
+          {
+            count_by_car_id: { 12: 2 },
+            car_classes: { 13: { car_class_id: 13 } },
+            race_week_car_class_ids: [13],
+            pace_car_id: null,
+          },
+          {
+            count_by_car_id: { 14: 1 },
+            car_classes: { 15: { car_class_id: 15, short_name: 'GT' } },
+            race_week_car_class_ids: [],
+            pace_car_id: null,
+          },
+        ],
+      },
+      'Test',
+    );
+    expect(source).toContain('countByCarId: z.record(z.string(), z.number())');
+    expect(source).toContain('carClasses: z.record(z.string(), z.object(');
+    expect(source).toContain('shortName: z.optional(z.string())');
+    expect(source).toContain('raceWeekCarClassIds: z.array(z.number())');
+    expect(source).toContain('paceCarId: z.nullable(z.number())');
+    expect(source).not.toMatch(/\b(?:12|13|14|15):/);
+  });
+
   it('masks the lap driver, group and download path independently of cust_id', () => {
     const lap = {
       name: 'Hidden Name',
@@ -348,14 +428,21 @@ describe('API sample sanitisation', () => {
     const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
     try {
       const file = join(dir, 'member.get_var2.json');
+      const named = join(dir, 'league.season_sessions_var_winner.json');
       const input = JSON.stringify({ cust_id: 923456, display_name: 'Hidden Name' });
       writeFileSync(file, input);
-      expect(run('sanitise-samples', ['--check', dir], 1)).toContain('member.get_var2.json');
+      writeFileSync(named, JSON.stringify({ winner: { id: 923456, name: 'Hidden Name' } }));
+      const report = run('sanitise-samples', ['--check', dir], 1);
+      expect(report).toContain('member.get_var2.json');
+      expect(report).toContain('league.season_sessions_var_winner.json');
       expect(readFileSync(file, 'utf8')).toBe(input);
       run('sanitise-samples', [dir]);
       expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({
         cust_id: -1,
         display_name: 'Driver 1',
+      });
+      expect(JSON.parse(readFileSync(named, 'utf8'))).toEqual({
+        winner: { id: -1, name: 'Driver 1' },
       });
       run('sanitise-samples', ['--check', dir]);
     } finally {
@@ -499,11 +586,11 @@ describe('API sample sanitisation', () => {
       });
       // Routine captures must leave the less common response shapes in place.
       const special = { success: true, subsession_id: 87654321, entries: [] };
-      writeFileSync(join(dir, `${endpoint}_var3.json`), JSON.stringify(special));
+      writeFileSync(join(dir, `${endpoint}_var_empty.json`), JSON.stringify(special));
       run('scrape-api-samples', ['docs/api/index.json', dir, '--force', `--only=${endpoint}`], 0, {
         ACTIVE_SESSIONS: '1',
       });
-      expect(read(dir, '_var3')).toEqual(special);
+      expect(read(dir, '_var_empty')).toEqual(special);
       const target = join(dir, 'override');
       run('scrape-api-samples', ['docs/api/index.json', target, `--only=${endpoint}`], 0, {
         IRACING_SUBSESSION_ID: '98765432',
@@ -562,6 +649,59 @@ describe('API sample sanitisation', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   }, 15000);
+
+  it('uses active series and league seasons, including the first quarter rollover', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));
+    const endpoints = [
+      'season.list',
+      'series.seasons',
+      'league.season_sessions',
+      'member.get',
+      'stats.season_driver_standings',
+      'stats.season_team_standings',
+      'stats.season_supersession_standings',
+      'stats.season_tt_results',
+      'stats.world_records',
+    ];
+    const read = (name: string) => JSON.parse(readFileSync(join(dir, name + '.json'), 'utf8'));
+    try {
+      const log = run(
+        'scrape-api-samples',
+        ['docs/api/index.json', dir, '--only', endpoints.join(',')],
+        0,
+        { SEASON_VARIANTS: '1' },
+      );
+      expect(log).not.toMatch(/Variant \d+ failed/);
+      expect(read('season.list')).toEqual({ season_year: '2030', season_quarter: '1' });
+      expect(read('stats.world_records_var2')).toMatchObject({
+        season_year: '2030',
+        season_quarter: '1',
+      });
+      expect(read('series.seasons')).toEqual({ include_series: 'true' });
+      expect(read('series.seasons_var2')).toEqual({ season_year: '2029', season_quarter: '4' });
+      expect(read('member.get').expanded).toBeFalse();
+      expect(read('member.get_var2').expanded).toBeTrue();
+      expect(read('league.season_sessions').sessions[0].winner).toEqual({
+        id: -1,
+        name: 'Driver 1',
+      });
+      expect(read('stats.season_driver_standings')).toEqual({
+        season_id: '5003',
+        car_class_id: '345',
+      });
+      expect(read('stats.season_supersession_standings')).toEqual({
+        season_id: '5002',
+        car_class_id: '234',
+      });
+      expect(read('stats.season_tt_results')).toEqual({
+        season_id: '5003',
+        car_class_id: '345',
+        race_week_num: '0',
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 
   it('uses populated discovery results and several real schedules on the first refresh', () => {
     const dir = mkdtempSync(join(tmpdir(), 'iracing-samples-'));

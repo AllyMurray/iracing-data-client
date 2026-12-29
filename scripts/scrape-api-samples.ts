@@ -33,7 +33,7 @@ import * as path from 'node:path';
 import { parseArgs } from 'node:util';
 import { requestPasswordLimitedToken } from '../src/auth/flows/password-limited';
 import { TokenManager } from '../src/auth/token-manager';
-import { SampleError, writeSample } from './sample-data';
+import { sampleEndpoint, SampleError, writeSample } from './sample-data';
 
 /** ---- Input types (from your index JSON) ---- */
 type ParamType = 'string' | 'number' | 'boolean' | 'numbers';
@@ -55,6 +55,7 @@ const { positionals, values } = parseArgs({
 const INPUT = positionals[0] ?? 'docs/api/index.json';
 const SAMPLES_DIR = positionals[1] ?? 'samples';
 const FORCE_REFRESH = values.force;
+const SAMPLE_LEAGUE_ID = 7058;
 const MISSING_ONLY = values['missing-only'];
 const ONLY_ENDPOINTS = new Set(values.only?.split(',').map((name) => name.trim()));
 
@@ -72,13 +73,9 @@ function defaultLogFilePath(samplesDir: string): string {
 
 function hasAnySampleForEndpoint(samplesDir: string, fullName: string): boolean {
   if (!fs.existsSync(samplesDir)) return false;
-  const base = `${fullName}.json`;
-  const variationPrefix = `${fullName}_var`;
-  for (const file of fs.readdirSync(samplesDir)) {
-    if (file === base) return true;
-    if (file.startsWith(variationPrefix) && file.endsWith('.json')) return true;
-  }
-  return false;
+  return fs
+    .readdirSync(samplesDir)
+    .some((file) => file.endsWith('.json') && sampleEndpoint(file) === fullName);
 }
 
 function stringifyLogArg(arg: unknown): string {
@@ -288,7 +285,6 @@ type ScrapeContext = {
   requestedCarClassId?: number;
   recentRaces?: unknown;
   seasonIds: number[];
-  raceWeekNums: number[];
   subsessionIds: number[];
   spectatorSubsessionIds: number[];
   simsessionNumbers: number[];
@@ -296,7 +292,21 @@ type ScrapeContext = {
   teamIds: number[];
   custIds: number[];
   seasonCarClassPairs: Array<{ seasonId: number; carClassId: number }>;
-  teamSeasonCarClassPairs: Array<{ seasonId: number; carClassId: number }>;
+  currentSeason: { season_year: number; season_quarter: number };
+  leagueSeasonId?: number;
+  activeSeries: Array<{
+    seasonId: number;
+    classIds: number[];
+    registrations: number;
+    team: boolean;
+    supersession: boolean;
+  }>;
+  scheduleExamples: {
+    rotatingCars?: number;
+    qualifying?: number;
+    missingSetup?: number;
+    historical?: number;
+  };
   lapDataCandidates: Array<{
     subsessionId: number;
     simsessionNumber: number;
@@ -318,10 +328,25 @@ function addSeasonCarClassPair(
 
 function choosePreferredSeasonCarClassPair(
   context: ScrapeContext,
+  endpoint: string,
 ): { seasonId: number; carClassId: number } | undefined {
   const { requestedSeasonId, requestedCarClassId } = context;
   if (requestedSeasonId !== undefined && requestedCarClassId !== undefined) {
     return { seasonId: requestedSeasonId, carClassId: requestedCarClassId };
+  }
+  // Counting occurrences across every response can favour an unrelated
+  // championship or a historical schedule. Prefer active official series.
+  const team = endpoint === 'stats.season_team_standings';
+  const supersession = endpoint === 'stats.season_supersession_standings';
+  const active = context.activeSeries.find(
+    (series) =>
+      (requestedSeasonId === undefined || requestedSeasonId === series.seasonId) &&
+      (requestedCarClassId === undefined || series.classIds.includes(requestedCarClassId)) &&
+      series.team === team &&
+      (!supersession || series.supersession),
+  );
+  if (active) {
+    return { seasonId: active.seasonId, carClassId: requestedCarClassId ?? active.classIds[0] };
   }
   const candidates = context.seasonCarClassPairs.filter(
     (pair) =>
@@ -348,56 +373,6 @@ function choosePreferredSeasonCarClassPair(
 
   const top = ranked[0];
   return top ? { seasonId: top.seasonId, carClassId: top.carClassId } : undefined;
-}
-
-function choosePreferredTeamSeasonCarClassPair(
-  context: ScrapeContext,
-): { seasonId: number; carClassId: number } | undefined {
-  const candidates = context.teamSeasonCarClassPairs.filter(
-    (pair) => pair.seasonId > 100 && pair.seasonId < 20000 && pair.carClassId > 0,
-  );
-  if (candidates.length === 0) return undefined;
-
-  const counts = new Map<string, number>();
-  for (const pair of candidates) {
-    const key = `${pair.seasonId}|${pair.carClassId}`;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-
-  const ranked = [...counts.entries()]
-    .map(([key, count]) => {
-      const [seasonId, carClassId] = key.split('|').map(Number);
-      return { seasonId, carClassId, count };
-    })
-    .sort((a, b) => b.count - a.count || b.seasonId - a.seasonId);
-
-  const top = ranked[0];
-  return top ? { seasonId: top.seasonId, carClassId: top.carClassId } : undefined;
-}
-
-function topTeamSeasonCarClassPairs(
-  context: ScrapeContext,
-  limit: number,
-): Array<{ seasonId: number; carClassId: number }> {
-  const candidates = context.teamSeasonCarClassPairs.filter(
-    (pair) => pair.seasonId > 100 && pair.seasonId < 20000 && pair.carClassId > 0,
-  );
-  if (candidates.length === 0) return [];
-
-  const counts = new Map<string, number>();
-  for (const pair of candidates) {
-    const key = `${pair.seasonId}|${pair.carClassId}`;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-
-  return [...counts.entries()]
-    .map(([key, count]) => {
-      const [seasonId, carClassId] = key.split('|').map(Number);
-      return { seasonId, carClassId, count };
-    })
-    .sort((a, b) => b.count - a.count || b.seasonId - a.seasonId)
-    .slice(0, limit)
-    .map((item) => ({ seasonId: item.seasonId, carClassId: item.carClassId }));
 }
 
 function candidateSubsessions(context: ScrapeContext): number[] {
@@ -446,16 +421,15 @@ function applyContextToParams(
   const seasonId = choosePreferredId(context.seasonIds, 'season');
   const subsessionId = candidateSubsessions(context)[0];
   const carClassId = choosePreferredId(context.carClassIds, 'carClass');
-  const seasonCarClassPair = choosePreferredSeasonCarClassPair(context);
   const teamId = context.requestedTeamId ?? choosePreferredId(context.teamIds, 'team');
-  const raceWeekNum = context.raceWeekNums[0] ?? 0;
 
-  if (seasonCarClassPair && mapped.season_id !== undefined && mapped.car_class_id !== undefined) {
-    mapped.season_id = seasonCarClassPair.seasonId;
-    mapped.car_class_id = seasonCarClassPair.carClassId;
-  }
-
-  if (endpoint.params.season_id) {
+  if (endpoint.section === 'league' && endpoint.params.season_id) {
+    mapped.season_id = context.requestedSeasonId ?? context.leagueSeasonId;
+  } else if (endpoint.section === 'stats' && endpoint.params.car_class_id) {
+    const pair = choosePreferredSeasonCarClassPair(context, endpoint.fullName);
+    mapped.season_id = pair?.seasonId ?? context.requestedSeasonId ?? seasonId;
+    mapped.car_class_id = pair?.carClassId ?? context.requestedCarClassId ?? carClassId;
+  } else if (endpoint.params.season_id) {
     mapped.season_id = context.requestedSeasonId ?? mapped.season_id ?? seasonId;
   }
   if (
@@ -465,14 +439,11 @@ function applyContextToParams(
   ) {
     mapped.subsession_id = subsessionId;
   }
-  if (endpoint.params.car_class_id) {
-    mapped.car_class_id = context.requestedCarClassId ?? mapped.car_class_id ?? carClassId;
+  if (endpoint.params.car_class_id && context.requestedCarClassId !== undefined) {
+    mapped.car_class_id = context.requestedCarClassId;
   }
   if (mapped.team_id === undefined && endpoint.params.team_id?.required && teamId !== undefined) {
     mapped.team_id = teamId;
-  }
-  if (mapped.race_week_num === undefined && endpoint.params.race_week_num) {
-    mapped.race_week_num = raceWeekNum;
   }
 
   return mapped;
@@ -488,6 +459,33 @@ async function bootstrapContext(
     try {
       const response = await client.fetchEndpoint(`/data/${name.replace('.', '/')}`, params);
       collectContextFromValue(response, context);
+      if (name === 'lookup.current_season' && Array.isArray(response)) {
+        const lookup = (tag: string) =>
+          Number(response.find((row) => row.tag === tag)?.lookups?.[0]?.lookup_values?.[0]?.value);
+        const year = lookup('year');
+        const quarter = lookup('quarter');
+        if (Number.isInteger(year) && year > 0 && [1, 2, 3, 4].includes(quarter)) {
+          context.currentSeason = { season_year: year, season_quarter: quarter };
+        }
+      }
+      if (name === 'league.seasons' && Array.isArray(response?.seasons)) {
+        const season =
+          response.seasons.find((s: { active?: boolean }) => s.active) ?? response.seasons[0];
+        context.leagueSeasonId = season?.season_id;
+      }
+      if (name === 'series.seasons' && Array.isArray(response)) {
+        for (const season of response) {
+          if (!season.active || !season.official || !season.car_class_ids?.length) continue;
+          context.activeSeries.push({
+            seasonId: season.season_id,
+            classIds: season.car_class_ids,
+            registrations: season.reg_user_count ?? 0,
+            team: season.max_team_drivers > 1,
+            supersession: !!season.has_supersessions,
+          });
+        }
+        context.activeSeries.sort((a, b) => b.registrations - a.registrations);
+      }
       if (name === 'season.spectator_subsessionids' && Array.isArray(response?.subsession_ids)) {
         for (const id of response.subsession_ids) addUnique(context.spectatorSubsessionIds, id);
       }
@@ -522,30 +520,22 @@ async function bootstrapContext(
     }
   }
   if (needs('team_id') && context.requestedTeamId === undefined) await seed('team.membership');
-  if (needs('season_id') || needs('car_class_id')) {
-    await seed('season.list', {
-      season_year: new Date().getFullYear(),
-      season_quarter: Math.ceil((new Date().getMonth() + 1) / 3),
-    });
+  const needsSeries = endpoints.some((ep) => ep.section !== 'league' && ep.params.season_id);
+  if (needsSeries || needs('season_year')) await seed('lookup.current_season');
+  if (needsSeries) {
+    await seed('season.list', context.currentSeason);
     await seed('series.seasons');
+  }
+  if (
+    context.requestedSeasonId === undefined &&
+    endpoints.some((ep) => ep.section === 'league' && ep.params.season_id)
+  ) {
+    await seed('league.seasons', { league_id: SAMPLE_LEAGUE_ID });
   }
 
   console.log(
     `   • seasonIds=${context.seasonIds.length}, subsessionIds=${context.subsessionIds.length}, carClassIds=${context.carClassIds.length}, teamIds=${context.teamIds.length}, seasonCarClassPairs=${context.seasonCarClassPairs.length}`,
   );
-
-  const preferredPair = choosePreferredSeasonCarClassPair(context);
-  if (preferredPair) {
-    console.log(
-      `   • preferred season/class pair: ${preferredPair.seasonId}/${preferredPair.carClassId}`,
-    );
-  }
-  const preferredTeamPair = choosePreferredTeamSeasonCarClassPair(context);
-  if (preferredTeamPair) {
-    console.log(
-      `   • preferred TEAM season/class pair: ${preferredTeamPair.seasonId}/${preferredTeamPair.carClassId}`,
-    );
-  }
 }
 
 function sortEndpointsForDependencies(endpoints: FlatEndpoint[]): FlatEndpoint[] {
@@ -732,29 +722,14 @@ function collectContextFromValue(
     }
   }
 
-  if (
-    currentSeasonId !== undefined &&
-    typeof record.max_team_drivers === 'number' &&
-    record.max_team_drivers > 1
-  ) {
-    if (typeof record.car_class_id === 'number') {
-      context.teamSeasonCarClassPairs.push({
-        seasonId: currentSeasonId,
-        carClassId: record.car_class_id,
-      });
-    }
-    if (Array.isArray(record.car_class_ids)) {
-      for (const carClassId of record.car_class_ids) {
-        if (typeof carClassId === 'number') {
-          context.teamSeasonCarClassPairs.push({ seasonId: currentSeasonId, carClassId });
-        }
-      }
-    }
-    if (Array.isArray(record.race_week_car_class_ids)) {
-      for (const carClassId of record.race_week_car_class_ids) {
-        if (typeof carClassId === 'number') {
-          context.teamSeasonCarClassPairs.push({ seasonId: currentSeasonId, carClassId });
-        }
+  if (currentSeasonId !== undefined && Array.isArray(record.schedules)) {
+    const examples = context.scheduleExamples;
+    for (const week of record.schedules) {
+      if (week.race_week_car_class_ids?.length) examples.rotatingCars ??= currentSeasonId;
+      if (week.qual_time_descriptors?.length) examples.qualifying ??= currentSeasonId;
+      if (week.race_week_car_classes?.length) examples.historical ??= currentSeasonId;
+      if (week.car_restrictions?.some((car: object) => !('race_setup_id' in car))) {
+        examples.missingSetup ??= currentSeasonId;
       }
     }
   }
@@ -762,7 +737,6 @@ function collectContextFromValue(
   for (const [key, field] of Object.entries(record)) {
     if (key === 'cust_id') addUnique(context.custIds, field);
     if (key === 'season_id') addUnique(context.seasonIds, field);
-    if (key === 'race_week_num') addUnique(context.raceWeekNums, field);
     if (key === 'subsession_id') addUnique(context.subsessionIds, field);
     if (key === 'simsession_number') addUnique(context.simsessionNumbers, field);
     if (key === 'car_class_id') addUnique(context.carClassIds, field);
@@ -789,13 +763,13 @@ function collectContextFromValue(
 // valid sources for request parameters, even on a partial or missing-only run.
 function createContext(): ScrapeContext {
   const team = Number(process.env.IRACING_TEAM_ID);
+  const now = new Date();
   return {
     requestedSubsessionId: positiveId(process.env.IRACING_SUBSESSION_ID),
     requestedSeasonId: positiveId(process.env.IRACING_SEASON_ID),
     requestedCarClassId: positiveId(process.env.IRACING_CAR_CLASS_ID),
     requestedTeamId: Number.isSafeInteger(team) && team !== -1 && team !== 0 ? team : undefined,
     seasonIds: [],
-    raceWeekNums: [],
     subsessionIds: [],
     spectatorSubsessionIds: [],
     simsessionNumbers: [0],
@@ -803,7 +777,12 @@ function createContext(): ScrapeContext {
     teamIds: [],
     custIds: [],
     seasonCarClassPairs: [],
-    teamSeasonCarClassPairs: [],
+    activeSeries: [],
+    scheduleExamples: {},
+    currentSeason: {
+      season_year: now.getUTCFullYear(),
+      season_quarter: Math.floor(now.getUTCMonth() / 3) + 1,
+    },
     lapDataCandidates: [],
   };
 }
@@ -827,6 +806,7 @@ async function seedLapParticipants(client: IRacingScraperClient, context: Scrape
 function generateSampleParams(
   params: Record<string, ParamDef>,
   custId: number | undefined,
+  currentSeason: ScrapeContext['currentSeason'],
   includeOptional: boolean = false,
 ): Record<string, any> {
   const sampleParams: Record<string, any> = {};
@@ -858,20 +838,18 @@ function generateSampleParams(
         } else if (paramName === 'series_id') {
           sampleParams[paramName] = includeOptional ? 39 : 306; // Different series
         } else if (paramName === 'league_id') {
-          sampleParams[paramName] = 7058; // Known active league
-        } else if (paramName === 'team_id' || paramName === 'subsession_id') {
+          sampleParams[paramName] = SAMPLE_LEAGUE_ID;
+        } else if (['team_id', 'subsession_id', 'season_id', 'car_class_id'].includes(paramName)) {
           // Filled from live context in applyContextToParams.
           continue;
         } else if (paramName === 'host_cust_id') {
           sampleParams[paramName] = custId;
-        } else if (paramName === 'simsession_number') {
+        } else if (paramName === 'simsession_number' || paramName === 'race_week_num') {
           sampleParams[paramName] = 0;
         } else if (paramName === 'event_type') {
           sampleParams[paramName] = includeOptional ? 4 : 5;
-        } else if (paramName === 'season_year') {
-          sampleParams[paramName] = new Date().getFullYear();
-        } else if (paramName === 'season_quarter') {
-          sampleParams[paramName] = Math.ceil((new Date().getMonth() + 1) / 3);
+        } else if (paramName === 'season_year' || paramName === 'season_quarter') {
+          sampleParams[paramName] = currentSeason[paramName];
         } else if (paramName === 'category_id') {
           // Use different categories: 1=Oval, 2=Road, etc.
           sampleParams[paramName] = includeOptional ? 2 : 1;
@@ -904,8 +882,9 @@ function generateSampleParams(
         break;
 
       case 'boolean':
-        // Try both true and false for richer data
-        sampleParams[paramName] = includeOptional ? false : true;
+        // Omitting include_* and explicitly passing false usually return
+        // the same shape. Capture the expanded response in the second variant.
+        sampleParams[paramName] = paramName.startsWith('include_') || !includeOptional;
         break;
 
       case 'numbers':
@@ -928,28 +907,26 @@ function generateParameterVariations(
   context: ScrapeContext,
 ): Record<string, any>[] {
   const params = endpoint.params;
-  const variations: Record<string, any>[] = [];
-
-  // Base case with only required params
-  variations.push(generateSampleParams(params, custId, false));
+  const required = generateSampleParams(params, custId, context.currentSeason);
+  const variations = [required];
 
   // Enhanced case with optional params
   const hasOptional = Object.values(params).some((p) => !p.required);
   if (hasOptional) {
-    variations.push(generateSampleParams(params, custId, true));
+    variations.push(generateSampleParams(params, custId, context.currentSeason, true));
   }
 
   // Special variations for specific parameter types
   if (params.car_id && !params.car_id.required) {
     // Try different car types for richer car data
-    variations.push({ ...generateSampleParams(params, custId, false), car_id: 3 }); // Solstice
-    variations.push({ ...generateSampleParams(params, custId, false), car_id: 23 }); // Skip Barber
+    variations.push({ ...required, car_id: 3 }); // Solstice
+    variations.push({ ...required, car_id: 23 }); // Skip Barber
   }
 
   if (params.category_id) {
     // Try different racing categories
     for (let catId = 1; catId <= 4; catId++) {
-      variations.push({ ...generateSampleParams(params, custId, false), category_id: catId });
+      variations.push({ ...required, category_id: catId });
     }
   }
 
@@ -962,21 +939,44 @@ function generateParameterVariations(
   ].slice(0, 3);
   if (!simsessionCandidates.includes(0)) simsessionCandidates.unshift(0);
   const teamId = context.requestedTeamId ?? choosePreferredId(context.teamIds, 'team');
-  const carClassId = choosePreferredId(context.carClassIds, 'carClass');
-  const seasonCarClassPair = choosePreferredSeasonCarClassPair(context);
-  const teamSeasonCarClassPair = choosePreferredTeamSeasonCarClassPair(context);
-  const teamSeasonCarClassCandidates = topTeamSeasonCarClassPairs(context, 6);
-  const raceWeekNum = context.raceWeekNums[0] ?? 0;
-  const currentQuarter = Math.ceil((new Date().getMonth() + 1) / 3);
-  const currentYear = new Date().getFullYear();
+  const { season_year: currentYear, season_quarter: currentQuarter } = context.currentSeason;
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
     .toISOString()
     .replace(/\.\d{3}Z$/, 'Z');
 
   switch (endpoint.fullName) {
+    case 'season.list':
+      return [context.currentSeason];
+    case 'series.season_list':
+    case 'series.seasons':
+      // Only an active season includes series details. Historical seasons
+      // have different schedule and registration fields.
+      return [
+        { include_series: true },
+        {
+          season_year: currentQuarter === 1 ? currentYear - 1 : currentYear,
+          season_quarter: currentQuarter === 1 ? 4 : currentQuarter - 1,
+        },
+      ];
+    case 'lookup.get':
+      // The API catalogue lists these lookup groups in the endpoint note.
+      return [
+        { weather: 'weather_wind_speed_units', licenselevels: 'licenselevels' },
+        { weather: 'weather_wind_speed_max' },
+      ];
+    case 'results.season_results': {
+      const active =
+        context.requestedSeasonId ??
+        context.activeSeries.find((s) => !s.team)?.seasonId ??
+        seasonId;
+      if (active === undefined) return [];
+      return [
+        { season_id: active, race_week_num: 0 },
+        { season_id: active, event_type: 5, race_week_num: 0 },
+      ];
+    }
     case 'session.reg_drivers_list': {
-      // A live session can be empty. Try two and reserve variants 3–5 for
-      // captured examples of missing flair, team registrations and an empty list.
+      // A live session can be empty. Try two to improve the chance of finding drivers.
       const ids =
         context.requestedSubsessionId !== undefined
           ? [context.requestedSubsessionId]
@@ -1062,13 +1062,14 @@ function generateParameterVariations(
     case 'series.season_schedule': {
       // Car restrictions and qualifying schedules can be empty for a whole
       // season. Sample several real seasons on a fresh checkout.
+      const candidates = [
+        ...Object.values(context.scheduleExamples),
+        ...context.seasonIds.slice().reverse(),
+      ];
       const seasons =
         context.requestedSeasonId !== undefined
           ? [context.requestedSeasonId]
-          : context.seasonIds
-              .filter((id) => id > 100 && id < 20000)
-              .slice(-4)
-              .reverse();
+          : [...new Set(candidates)].filter((id) => id > 100 && id < 20000).slice(0, 4);
       variations.length = 0;
       for (const season_id of seasons) variations.push({ season_id });
       break;
@@ -1082,65 +1083,11 @@ function generateParameterVariations(
     case 'stats.season_driver_standings':
     case 'stats.season_supersession_standings':
     case 'stats.season_team_standings':
-      for (const candidate of teamSeasonCarClassCandidates) {
-        variations.push({
-          season_id: candidate.seasonId,
-          car_class_id: candidate.carClassId,
-          race_week_num: raceWeekNum,
-        });
-        variations.push({ season_id: candidate.seasonId, car_class_id: candidate.carClassId });
-      }
-      if (teamSeasonCarClassPair) {
-        variations.push({
-          season_id: teamSeasonCarClassPair.seasonId,
-          car_class_id: teamSeasonCarClassPair.carClassId,
-          race_week_num: raceWeekNum,
-        });
-      }
-      if (seasonCarClassPair) {
-        variations.push({
-          season_id: seasonCarClassPair.seasonId,
-          car_class_id: seasonCarClassPair.carClassId,
-          race_week_num: raceWeekNum,
-        });
-      } else if (seasonId !== undefined && carClassId !== undefined) {
-        variations.push({
-          season_id: seasonId,
-          car_class_id: carClassId,
-          race_week_num: raceWeekNum,
-        });
-      }
-      break;
     case 'stats.season_tt_standings':
-      if (seasonCarClassPair) {
-        variations.push({
-          season_id: seasonCarClassPair.seasonId,
-          car_class_id: seasonCarClassPair.carClassId,
-          race_week_num: raceWeekNum,
-        });
-      } else if (seasonId !== undefined && carClassId !== undefined) {
-        variations.push({
-          season_id: seasonId,
-          car_class_id: carClassId,
-          race_week_num: raceWeekNum,
-        });
-      }
-      break;
     case 'stats.season_tt_results':
     case 'stats.season_qualify_results':
-      if (seasonCarClassPair) {
-        variations.push({
-          season_id: seasonCarClassPair.seasonId,
-          car_class_id: seasonCarClassPair.carClassId,
-          race_week_num: raceWeekNum,
-        });
-      } else if (seasonId !== undefined && carClassId !== undefined) {
-        variations.push({
-          season_id: seasonId,
-          car_class_id: carClassId,
-          race_week_num: raceWeekNum,
-        });
-      }
+      // Week zero is available even in the first week of a new season.
+      variations.push({ race_week_num: 0 });
       break;
     case 'team.get':
       if (teamId !== undefined) variations.push({ team_id: teamId, include_licenses: false });
@@ -1303,24 +1250,6 @@ async function scrapeApiSamples() {
         if (fs.existsSync(sampleFile) && !FORCE_REFRESH) {
           console.log(`   ⏭️  Skipping variant ${varIndex + 1} (already exists)`);
           continue;
-        }
-
-        // Some endpoints need special handling
-        if (
-          endpoint.fullName.includes('league') &&
-          endpoint.fullName !== 'league.get_points_systems'
-        ) {
-          // Most league endpoints need a valid league_id
-          const knownLeagueId = 7058; // Example league ID
-          if (params.league_id !== undefined) {
-            params.league_id = knownLeagueId;
-          }
-
-          // Skip if still no league_id required param
-          if (endpoint.params.league_id?.required && !params.league_id) {
-            console.log(`   ⚠️  Skipping variant ${varIndex + 1} - requires league_id`);
-            continue;
-          }
         }
 
         // Time attack might need specific season IDs

@@ -1,0 +1,246 @@
+{
+  "success": true,
+  "season_id": 6442,
+  "schedules": [
+    {
+      "season_id": 6442,
+      "race_week_num": 0,
+      "car_restrictions": [
+        {
+          "car_id": 132,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 96,
+          "power_adjust_pct": -0.5,
+          "weight_penalty_kg": 7
+        },
+        {
+          "car_id": 156,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 98,
+          "power_adjust_pct": -0.5,
+          "weight_penalty_kg": 3
+        },
+        {
+          "car_id": 159,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 98,
+          "power_adjust_pct": 0,
+          "weight_penalty_kg": -7
+        },
+        {
+          "car_id": 168,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 100,
+          "power_adjust_pct": -0.5,
+          "weight_penalty_kg": 2
+        },
+        {
+          "car_id": 169,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 98,
+          "power_adjust_pct": 0,
+          "weight_penalty_kg": -3
+        },
+        {
+          "car_id": 170,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 98,
+          "power_adjust_pct": 0,
+          "weight_penalty_kg": -8
+        },
+        {
+          "car_id": 173,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 96,
+          "power_adjust_pct": -0.75,
+          "weight_penalty_kg": 10
+        },
+        {
+          "car_id": 174,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 99,
+          "power_adjust_pct": 0,
+          "weight_penalty_kg": -8
+        },
+        {
+          "car_id": 184,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 98,
+          "power_adjust_pct": -0.25,
+          "weight_penalty_kg": 5
+        },
+        {
+          "car_id": 185,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 97,
+          "power_adjust_pct": -0.75,
+          "weight_penalty_kg": 5
+        },
+        {
+          "car_id": 188,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 96,
+          "power_adjust_pct": -0.75,
+          "weight_penalty_kg": 8
+        },
+        {
+          "car_id": 194,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 97,
+          "power_adjust_pct": -0.75,
+          "weight_penalty_kg": 5
+        },
+        {
+          "car_id": 196,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 100,
+          "power_adjust_pct": -0.25,
+          "weight_penalty_kg": -3
+        },
+        {
+          "car_id": 206,
+          "max_dry_tire_sets": 0,
+          "max_pct_fuel_fill": 98,
+          "power_adjust_pct": 0,
+          "weight_penalty_kg": 10
+        }
+      ],
+      "category": "sports_car",
+      "category_id": 5,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 0,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 30,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 8,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 32767,
+          "minutes": 360,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        }
+      ],
+      "full_course_cautions": false,
+      "practice_length": 30,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 8,
+      "race_lap_limit": null,
+      "race_time_descriptors": [
+        {
+          "repeating": false,
+          "session_minutes": 401,
+          "session_times": [
+            "2026-07-24T22:00:00Z",
+            "2026-07-25T07:00:00Z",
+            "2026-07-25T12:00:00Z",
+            "2026-07-25T16:00:00Z",
+            "2026-07-26T00:00:00Z"
+          ],
+          "super_session": false
+        }
+      ],
+      "race_time_limit": 360,
+      "race_week_car_classes": [],
+      "restart_type": "Single-file Maintain",
+      "schedule_name": "special event qual race - 22 gmt - 30 min warmup",
+      "season_name": "2026 6 Hours of Road America",
+      "series_id": 622,
+      "series_name": "6 Hours of Road America",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2026-07-24",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "road",
+        "category_id": 2,
+        "config_name": "[Retired] Full Course",
+        "track_id": 18,
+        "track_name": "[Retired] Road America"
+      },
+      "track_state": {
+        "leave_marbles": true
+      },
+      "warmup_length": 0,
+      "weather": {
+        "allow_fog": false,
+        "forecast_gen_option": 0,
+        "forecast_options": {
+          "allow_fog": false,
+          "forecast_type": 1,
+          "precipitation": 0,
+          "rain_high": 100,
+          "rain_low": 0,
+          "skies": 0,
+          "stop_precip": 0,
+          "temperature": 0,
+          "weather_seed": -406775924671671,
+          "wind_dir": 0,
+          "wind_speed": 0
+        },
+        "precip_option": 8,
+        "rel_humidity": 40,
+        "simulated_start_time": "2026-08-02T10:00:00",
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          40,
+          60
+        ],
+        "skies": 0,
+        "temp_units": 0,
+        "temp_value": 80,
+        "time_of_day": 4,
+        "track_water": 0,
+        "version": 1,
+        "weather_summary": {
+          "max_precip_rate": 0,
+          "max_precip_rate_desc": "None",
+          "precip_chance": 0,
+          "skies_high": 0,
+          "skies_low": 0,
+          "temp_high": 28.2,
+          "temp_low": 26.5,
+          "temp_units": 1,
+          "wind_dir": 6,
+          "wind_high": 10.7,
+          "wind_low": 7,
+          "wind_units": 1
+        },
+        "wind_dir": 7,
+        "wind_units": 0,
+        "wind_value": 4
+      },
+      "week_end_time": "2026-07-26T00:00:00Z"
+    }
+  ],
+  "unowned_track_package_ids": []
+}

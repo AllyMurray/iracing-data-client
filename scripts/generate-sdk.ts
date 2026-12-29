@@ -8,6 +8,7 @@ import { generateSectionService, generateSectionTest } from './generate-sdk/serv
 import { generateClientBase } from './generate-sdk/client-generator';
 import { generateSectionTypes } from './generate-sdk/section-types-generator';
 import { generateMainDataClient } from './generate-sdk/main-generator';
+import { sampleEndpoint } from './sample-data';
 
 /** ---- CLI args ---- */
 const INPUT = process.argv[2] ?? 'docs/api/index.json';
@@ -68,7 +69,7 @@ function resolveSamplePath(baseSamplePath: string): string | undefined {
 
   const variationFiles = fs
     .readdirSync(baseDir)
-    .filter((file) => file.startsWith(`${baseName}_var`) && file.endsWith('.json'))
+    .filter((file) => file.endsWith('.json') && sampleEndpoint(file) === baseName)
     .sort();
 
   if (variationFiles.length > 0) {

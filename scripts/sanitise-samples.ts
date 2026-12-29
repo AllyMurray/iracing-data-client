@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
-import { sanitiseSample } from './sample-data';
+import { sampleEndpoint, sanitiseSample } from './sample-data';
 
 const { values, positionals } = parseArgs({
   options: { check: { type: 'boolean' } },
@@ -16,14 +16,14 @@ let changed = 0;
 
 for (const file of files) {
   // An accidentally supplied project directory must not rewrite package.json,
-  // tsconfig.json, etc. Samples are named section.endpoint[_varN].json.
+  // tsconfig.json, etc. Samples are named section.endpoint with an optional variant.
   if (!/^[\w-]+(?:\.[\w-]+)+\.json$/.test(file)) {
     console.error(`Unexpected sample filename: ${file}`);
     process.exitCode = 1;
     continue;
   }
   const path = join(directory, file);
-  const endpoint = file.replace(/(?:_var\d+)?\.json$/, '');
+  const endpoint = sampleEndpoint(file);
   try {
     const original: unknown = JSON.parse(readFileSync(path, 'utf8'));
     const sample = sanitiseSample(endpoint, original);

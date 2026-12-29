@@ -12,6 +12,25 @@ globalThis.fetch = async (input) => {
       return Response.json({ access_token: 'test', token_type: 'Bearer', expires_in: 3600 });
     case '/data/member/info':
       return Response.json(process.env.OMIT_MEMBER_ID ? {} : { cust_id: 812345 });
+    case '/data/member/get':
+      return Response.json({ expanded: searchParams.get('include_licenses') === 'true' });
+    case '/data/lookup/current_season':
+      return Response.json(
+        ['year', 'quarter'].map((tag) => ({
+          tag,
+          lookups: [{ lookup_values: [{ value: tag === 'year' ? '2030' : '1' }] }],
+        })),
+      );
+    case '/data/league/seasons':
+      return Response.json({
+        seasons: [
+          { season_id: 7001, active: false },
+          { season_id: 7002, active: true },
+        ],
+      });
+    case '/data/league/season_sessions':
+      if (searchParams.get('season_id') !== '7002') break;
+      return Response.json({ sessions: [{ winner: { id: 812345, name: 'Hidden Name' } }] });
     case '/data/member/profile':
       if (searchParams.has('cust_id')) break;
       return Response.json({ success: true });
@@ -54,6 +73,27 @@ globalThis.fetch = async (input) => {
       return Response.json({ races: [{ subsession_id: 23456789 }] });
     case '/data/season/list':
     case '/data/series/seasons':
+      if (process.env.SEASON_VARIANTS) {
+        if (pathname === '/data/season/list')
+          return Response.json(Object.fromEntries(searchParams));
+        if (searchParams.has('season_year') || searchParams.has('include_series')) {
+          return Response.json(Object.fromEntries(searchParams));
+        }
+        const season = (season_id, carClass, count, extra) => ({
+          season_id,
+          car_class_ids: [carClass],
+          active: true,
+          official: true,
+          reg_user_count: count,
+          ...extra,
+        });
+        return Response.json([
+          season(5001, 123, 10, { max_team_drivers: 8 }),
+          season(5002, 234, 0, { has_supersessions: true }),
+          season(5003, 345, 18),
+          season(8000, 223, 300, { active: false }),
+        ]);
+      }
       return Response.json([
         { season_id: 8000, car_class_id: 223 },
         { season_id: 5001, car_class_id: 123 },
@@ -100,6 +140,11 @@ globalThis.fetch = async (input) => {
       }
       if (searchParams.get('cust_id') !== '923456' || searchParams.has('team_id')) break;
       return Response.json({ cust_id: 923456, name: 'Hidden Name' });
+    case '/data/stats/season_driver_standings':
+    case '/data/stats/season_supersession_standings':
+    case '/data/stats/season_tt_results':
+    case '/data/stats/world_records':
+      return Response.json(Object.fromEntries(searchParams));
     case '/data/stats/season_team_standings':
       if (searchParams.get('season_id') !== '5001' || searchParams.get('car_class_id') !== '123')
         break;

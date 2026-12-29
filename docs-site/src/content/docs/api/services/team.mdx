@@ -25,7 +25,8 @@ Get information about a specific team.
     - `teamId: number` **(required)** - The team ID
     - `includeLicenses?: boolean` - Include license information for team members
 
-    **Description:** Returns detailed information about a specific team including its roster and settings.
+    The team's `about` and `url` fields can be `null`. Request
+    `includeLicenses: true` for license details on roster entries.
   </TabItem>
   <TabItem label="Example">
     ```typescript
@@ -34,8 +35,12 @@ Get information about a specific team.
       includeLicenses: true
     });
 
-    console.log(`Team: ${team.teamName}`);
-    console.log(`Members: ${team.rosterCount}`);
+    console.log(team.teamName, team.url ?? 'No team website');
+    for (const member of team.roster) {
+      for (const license of member.licenses ?? []) {
+        console.log(license.categoryName, license.safetyRating);
+      }
+    }
     ```
   </TabItem>
 </Tabs>

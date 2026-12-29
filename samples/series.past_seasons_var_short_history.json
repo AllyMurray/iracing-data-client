@@ -1,0 +1,223 @@
+{
+  "success": true,
+  "series": {
+    "series_id": 638,
+    "series_name": "Winter iRacing NASCAR Gen 4 Cup",
+    "series_short_name": "Winter iRacing NASCAR Gen 4 Cup",
+    "category_id": 1,
+    "category": "oval",
+    "active": true,
+    "official": true,
+    "fixed_setup": true,
+    "logo": "seriesid_638.png",
+    "license_group": 3,
+    "license_group_types": [
+      {
+        "license_group_type": 3
+      }
+    ],
+    "allowed_licenses": [
+      {
+        "group_name": "Class D",
+        "license_group": 2,
+        "max_license_level": 8,
+        "min_license_level": 8,
+        "parent_id": 638
+      },
+      {
+        "group_name": "Class C",
+        "license_group": 3,
+        "max_license_level": 12,
+        "min_license_level": 9,
+        "parent_id": 638
+      },
+      {
+        "group_name": "Class B",
+        "license_group": 4,
+        "max_license_level": 16,
+        "min_license_level": 13,
+        "parent_id": 638
+      },
+      {
+        "group_name": "Class A",
+        "license_group": 5,
+        "max_license_level": 20,
+        "min_license_level": 17,
+        "parent_id": 638
+      },
+      {
+        "group_name": "Pro",
+        "license_group": 6,
+        "max_license_level": 24,
+        "min_license_level": 21,
+        "parent_id": 638
+      },
+      {
+        "group_name": "Pro/WC",
+        "license_group": 7,
+        "max_license_level": 28,
+        "min_license_level": 25,
+        "parent_id": 638
+      }
+    ],
+    "seasons": [
+      {
+        "season_id": 6766,
+        "series_id": 638,
+        "season_name": "Winter iRacing NASCAR Gen 4 Cup Series - 2026 Season",
+        "season_short_name": "2026 Season",
+        "season_year": 2026,
+        "season_quarter": 4,
+        "active": true,
+        "official": true,
+        "driver_changes": false,
+        "fixed_setup": true,
+        "license_group": 3,
+        "has_supersessions": false,
+        "car_switching": false,
+        "license_group_types": [
+          {
+            "license_group_type": 3
+          }
+        ],
+        "car_classes": [
+          {
+            "car_class_id": 4087,
+            "short_name": "NASCAR Gen 4",
+            "name": "NASCAR 2003 Gen 4",
+            "relative_speed": 80
+          }
+        ],
+        "race_weeks": [
+          {
+            "season_id": 6766,
+            "race_week_num": 0,
+            "track": {
+              "track_id": 124,
+              "track_name": "[Legacy] Michigan International Speedway - 2009"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 1,
+            "track": {
+              "config_name": "Oval",
+              "track_id": 104,
+              "track_name": "[Legacy] Phoenix Raceway - 2008"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 2,
+            "track": {
+              "track_id": 116,
+              "track_name": "Talladega Superspeedway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 3,
+            "track": {
+              "track_id": 115,
+              "track_name": "Darlington Raceway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 4,
+            "track": {
+              "config_name": "Oval",
+              "track_id": 103,
+              "track_name": "Las Vegas Motor Speedway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 5,
+            "track": {
+              "track_id": 123,
+              "track_name": "Chicagoland Speedway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 6,
+            "track": {
+              "config_name": "Oval",
+              "track_id": 121,
+              "track_name": "[Legacy] Texas Motor Speedway - 2009"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 7,
+            "track": {
+              "config_name": "Oval",
+              "track_id": 556,
+              "track_name": "Charlotte Motor Speedway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 8,
+            "track": {
+              "track_id": 33,
+              "track_name": "Martinsville Speedway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 9,
+            "track": {
+              "config_name": "Oval - 2008",
+              "track_id": 53,
+              "track_name": "EchoPark Speedway (Atlanta)"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 10,
+            "track": {
+              "config_name": "Single Pit Roads",
+              "track_id": 365,
+              "track_name": "Bristol Motor Speedway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 11,
+            "track": {
+              "config_name": "Oval",
+              "track_id": 20,
+              "track_name": "Homestead Miami Speedway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 12,
+            "track": {
+              "config_name": "Oval",
+              "track_id": 225,
+              "track_name": "Auto Club Speedway"
+            }
+          },
+          {
+            "season_id": 6766,
+            "race_week_num": 13,
+            "track": {
+              "config_name": "Oval - 2008",
+              "track_id": 27,
+              "track_name": "Daytona International Speedway"
+            }
+          }
+        ]
+      }
+    ],
+    "series_copy": "Go back in time with the 2003 NASCAR Cup Series Chevrolet Monte Carlo and Ford Taurus in this version of the Winter iRacing NASCAR Series! Featuring some of the sport's most iconic tracks of both the past and present, relive some of the sport's glory days and go wheel-to-wheel as we count down to Daytona.",
+    "first_season": {
+      "season_year": 2026,
+      "season_quarter": 4
+    }
+  },
+  "series_id": 638
+}

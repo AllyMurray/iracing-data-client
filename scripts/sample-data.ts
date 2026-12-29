@@ -17,15 +17,16 @@ const memberText: Record<string, string> = {
   message: 'Sample message',
   sessionname: 'Sample session',
   sessiondesc: 'Sample session description',
+  airostername: 'Sample AI roster',
 };
 
 function fieldName(key: string): string {
   return key.replace(/[_-]/g, '').toLowerCase();
 }
 
-// Keep the generator and sanitiser in agreement about which dictionaries
-// use customer IDs. Car assets and attendance by car class also have numeric keys.
-export function isMemberMap(key: string): boolean {
+// Only member dictionaries use customer IDs. Car assets and attendance
+// by car class also have numeric keys which must not be anonymised.
+function isMemberMap(key: string): boolean {
   const field = fieldName(key);
   return (
     /(?:member|cust(?:omer)?|driver|user)s?(?:names?)?(?:map|byid|idtoname)?$/.test(field) ||
@@ -53,6 +54,12 @@ function customerId(record: Record<string, unknown>): unknown {
 
 // Errors with locally constructed messages are safe for the scraper log.
 export class SampleError extends Error {}
+
+// The scraper writes numbered variants. Named variants keep captures that
+// cannot reliably be requested, such as a team race or an empty standings page.
+export function sampleEndpoint(filename: string): string {
+  return filename.replace(/(?:_var(?:\d+|_[\w-]+))?\.json$/, '');
+}
 
 function sampleCsv(csv: string): string {
   // Never copy any part of a driver row, including quoted and multiline cells.
@@ -106,7 +113,10 @@ export function sanitiseSample(endpoint: string, response: unknown): unknown {
       for (const item of value) collect(item, key);
     } else if (value && typeof value === 'object') {
       const fields = value as Record<string, unknown>;
-      const id = customerId(fields) ?? keyedMembers.get(fields);
+      // League sessions also nest the winning driver under winner.{id,name}.
+      const winner = endpoint === 'league.season_sessions' && key === 'winner';
+      const id = customerId(fields) ?? keyedMembers.get(fields) ?? (winner ? fields.id : undefined);
+      if (winner && id) alias(id);
       const displayName =
         fields.display_name ??
         fields.displayName ??
@@ -171,12 +181,14 @@ export function sanitiseSample(endpoint: string, response: unknown): unknown {
       return value;
     }
 
-    const custId = customerId(record) ?? keyedMembers.get(record);
+    const winner = endpoint === 'league.season_sessions' && parent === 'winner';
+    const custId =
+      customerId(record) ?? keyedMembers.get(record) ?? (winner ? record.id : undefined);
     const lap = endpoint === 'results.lap_data' && record === response;
     // A positive lap group identifies the driver even when cust_id is absent.
     // Negative group IDs can instead represent teams.
     const driverGroup = lap && field === 'groupid' && (Number(value) > 0 || value === custId);
-    if (memberIdField.test(field) || driverGroup) {
+    if (memberIdField.test(field) || driverGroup || (winner && field === 'id')) {
       if (typeof value === 'number') return value === 0 ? value : sampleId(value);
       if (typeof value === 'string') return value === '0' ? value : String(sampleId(value));
     }
@@ -184,13 +196,23 @@ export function sanitiseSample(endpoint: string, response: unknown): unknown {
 
     if (isMemberKey(parent, key)) return `Driver ${alias(key)}`;
     if (Object.hasOwn(memberText, field)) return memberText[field];
+    if (field === 'rules' && endpoint.startsWith('league.')) return 'Sample league rules';
     if (signedLink.test(value)) return field === 'chunkfilenames' ? 'chunk.json' : placeholderUrl;
     // This path can contain a driver ID even if neither ID is returned separately.
     if (endpoint === 'results.lap_data' && field === 'basedownloadurl') return placeholderUrl;
 
+    // A result can identify a team by display_name and list its drivers separately.
+    if (
+      endpoint === 'results.get' &&
+      field === 'displayname' &&
+      typeof record.team_id === 'number' &&
+      !custId
+    ) {
+      return `Sample Team ${alias('team:' + String(record.team_id))}`;
+    }
     // Server farms have display names, and awards on member profiles have
     // both a name and a cust_id. Neither name identifies the member.
-    const driverName = field === 'name' && (lap || custId) && !('award_id' in record);
+    const driverName = field === 'name' && (lap || custId || winner) && !('award_id' in record);
     if (parent !== 'farm' && (memberNameField.test(field) || driverName)) {
       let id = custId ?? (lap ? record.group_id : undefined);
       if (field === 'winnername')

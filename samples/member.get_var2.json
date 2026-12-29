@@ -1,13 +1,12 @@
 {
   "success": true,
   "cust_ids": [
-    -1,
-    -2
+    -1
   ],
   "members": [
     {
-      "cust_id": -2,
-      "display_name": "Driver 2",
+      "cust_id": -1,
+      "display_name": "Driver 1",
       "helmet": {
         "pattern": 12,
         "color1": "0018f0",
@@ -16,12 +15,96 @@
         "face_type": 0,
         "helmet_type": 0
       },
-      "last_login": "2026-02-10T20:20:49.588810297Z",
+      "last_login": "2026-12-01T20:32:16.541839302Z",
       "member_since": "2023-07-31",
       "flair_id": 237,
       "flair_name": "Scotland",
       "flair_shortname": "SCT",
-      "ai": false
+      "ai": false,
+      "licenses": [
+        {
+          "category_id": 1,
+          "category": "oval",
+          "category_name": "Oval",
+          "license_level": 2,
+          "safety_rating": 2.5,
+          "cpi": 10.10941,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 1,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 5,
+          "category": "sports_car",
+          "category_name": "Sports Car",
+          "license_level": 19,
+          "safety_rating": 3.09,
+          "cpi": 51.073196,
+          "irating": 1651,
+          "tt_rating": 1332,
+          "mpr_num_races": 5,
+          "color": "0153db",
+          "group_name": "Class A",
+          "group_id": 5,
+          "pro_promotable": false,
+          "seq": 2,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 6,
+          "category": "formula_car",
+          "category_name": "Formula Car",
+          "license_level": 11,
+          "safety_rating": 3.57,
+          "cpi": 33.461452,
+          "irating": 1254,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "feec04",
+          "group_name": "Class C",
+          "group_id": 3,
+          "pro_promotable": false,
+          "seq": 3,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 3,
+          "category": "dirt_oval",
+          "category_name": "Dirt Oval",
+          "license_level": 2,
+          "safety_rating": 2.5,
+          "cpi": 10.10941,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 4,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 4,
+          "category": "dirt_road",
+          "category_name": "Dirt Road",
+          "license_level": 2,
+          "safety_rating": 2.5,
+          "cpi": 10.10941,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 5,
+          "mpr_num_tts": 0
+        }
+      ]
     }
   ]
 }

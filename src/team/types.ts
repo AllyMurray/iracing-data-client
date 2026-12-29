@@ -8,9 +8,8 @@ const TeamGet = z.object({
   teamName: z.string(),
   created: z.string(),
   hidden: z.boolean(),
-  message: z.optional(z.string()),
-  about: z.string(),
-  url: z.string(),
+  about: z.nullable(z.string()),
+  url: z.nullable(z.string()),
   rosterCount: z.number(),
   recruiting: z.boolean(),
   privateWall: z.boolean(),
@@ -61,8 +60,30 @@ const TeamGet = z.object({
       }),
       owner: z.boolean(),
       admin: z.boolean(),
+      licenses: z.optional(
+        z.array(
+          z.object({
+            categoryId: z.number(),
+            category: z.string(),
+            categoryName: z.string(),
+            licenseLevel: z.number(),
+            safetyRating: z.number(),
+            cpi: z.number(),
+            irating: z.number(),
+            ttRating: z.number(),
+            mprNumRaces: z.number(),
+            color: z.string(),
+            groupName: z.string(),
+            groupId: z.number(),
+            proPromotable: z.boolean(),
+            seq: z.number(),
+            mprNumTts: z.number(),
+          }),
+        ),
+      ),
     }),
   ),
+  message: z.optional(z.string()),
 });
 const TeamMembership = z.array(
   z.object({

@@ -129,7 +129,7 @@ export class ResultsService {
   /**
    * lap_data
    * @see https://members-ng.iracing.com/data/results/lap_data
-   * @sample results.lap_data_var3.json
+   * @sample results.lap_data.json
    */
   async lapData(params: ResultsLapDataParams): Promise<ResultsLapDataResponse> {
     return this.client.get<ResultsLapDataResponse>(

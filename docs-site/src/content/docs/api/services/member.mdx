@@ -29,27 +29,14 @@ Get information about the authenticated member.
     ```typescript
     const info = await iracing.member.info();
     
-    console.log(info.displayName);     // "John Doe"
-    console.log(info.custId);          // 123456
-    console.log(info.memberSince);    // "2020-01-15"
-    console.log(info.licenses);       // Array of license objects
+    console.log(info.licenses.sportsCar.safetyRating);
+    console.log('Loaned car packages', info.loanedCarPackages?.length ?? 0);
     ```
   </TabItem>
   <TabItem label="Response">
-    ```typescript
-    interface MemberInfoResponse {
-      custId: number;
-      displayName: string;
-      firstName: string;
-      lastName: string;
-      memberSince: string;
-      clubs: Club[];
-      licenses: License[];
-      helmet: HelmetPattern;
-      suit: SuitPattern;
-      // ... more fields
-    }
-    ```
+    The `MemberInfoResponse` type includes a `licenses` object keyed by category.
+    The optional `loanedCarPackages` and `loanedTrackPackages` arrays may be
+    empty. Their item types are unknown because the captured lists were empty.
   </TabItem>
 </Tabs>
 
@@ -76,24 +63,17 @@ Get information about specific members by customer ID.
       includeLicenses: true
     });
     
-    members.members.forEach(member => {
-      console.log(`${member.displayName}: iR ${member.irating}`);
-    });
+    for (const member of members.members) {
+      for (const license of member.licenses ?? []) {
+        console.log(license.categoryName, license.irating ?? 'Unrated');
+      }
+    }
     ```
   </TabItem>
   <TabItem label="Response">
-    ```typescript
-    interface MemberGetResponse {
-      members: Array<{
-        custId: number;
-        displayName: string;
-        irating: number;
-        licenses: License[];
-        // ... more fields
-      }>;
-      success: boolean;
-    }
-    ```
+    Each entry in `members` has a `custId` and `displayName`. Request
+    `includeLicenses: true` for the optional `licenses` array. An iRating
+    belongs to a license category and may be absent.
   </TabItem>
 </Tabs>
 
@@ -126,28 +106,20 @@ Get public profile information for a member.
 
 ---
 
-### `awards(params)`
+### `awards(params?)`
 
-Get member's earned awards and achievements.
+Get an award count for a member. Omit `custId` to use the authenticated account.
 
 <Tabs>
   <TabItem label="Details">
-    **Returns:** `Promise<MemberAwardsResponse>`
-    
-    **Parameters:**
-    - `custId: number` - Customer ID
-    
-    **Description:** Lists all awards and achievements earned by the member.
+    The method returns `Promise<MemberAwardsResponse>`. Read the count from
+    `data.awardCount`. The API can omit `data.custId` even when a customer ID
+    was supplied, so keep the requested ID if you need it later.
   </TabItem>
   <TabItem label="Example">
     ```typescript
-    const awards = await iracing.member.awards({
-      custId: 123456
-    });
-    
-    awards.awards.forEach(award => {
-      console.log(`${award.awardName}: ${award.awardCount}x`);
-    });
+    const { data } = await iracing.member.awards();
+    console.log('Awards earned', data.awardCount);
     ```
   </TabItem>
 </Tabs>
@@ -256,7 +228,7 @@ async function getCompleteProfile(custId: number) {
   return {
     basic: member.members[0],
     profile: profile,
-    awards: awards.awards,
+    awardCount: awards.data.awardCount,
     recentRaces: recentRaces.races
   };
 }
@@ -288,15 +260,10 @@ async function checkLicenseProgress(custId: number) {
     includeLicenses: true
   });
   
-  member.members[0].licenses.forEach(license => {
-    const sr = license.safetyRating / 100;  // Convert to decimal
-    const nextLevel = Math.ceil(sr);
-    const progress = ((sr % 1) * 100).toFixed(0);
-    
-    console.log(`${license.categoryName}:`);
-    console.log(`  Class ${license.licenseLevel} - SR: ${sr.toFixed(2)}`);
-    console.log(`  Progress to Class ${String.fromCharCode(65 + nextLevel)}: ${progress}%`);
-  });
+  for (const license of member.members[0]?.licenses ?? []) {
+    console.log(license.categoryName, license.groupName, license.safetyRating);
+    console.log('Minimum participation races', license.mprNumRaces);
+  }
 }
 ```
 

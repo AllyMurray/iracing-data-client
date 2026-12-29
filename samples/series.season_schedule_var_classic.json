@@ -1,0 +1,1421 @@
+{
+  "success": true,
+  "season_id": 1929,
+  "schedules": [
+    {
+      "season_id": 1929,
+      "race_week_num": 0,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 29,
+          "start_date": "2017-09-12",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-09-12",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "config_name": "Dirt",
+        "track_id": 288,
+        "track_name": "Lanier National Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-09-18T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 1,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 39,
+          "start_date": "2017-09-19",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-09-19",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "config_name": "Dirt",
+        "track_id": 275,
+        "track_name": "USA International Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-09-25T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 2,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 32,
+          "start_date": "2017-09-26",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-09-26",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "track_id": 279,
+        "track_name": "Volusia Speedway Park"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-10-02T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 3,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 37,
+          "start_date": "2017-10-03",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-10-03",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "track_id": 274,
+        "track_name": "Williams Grove Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 3,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-10-09T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 4,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 32,
+          "start_date": "2017-10-10",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-10-10",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "track_id": 273,
+        "track_name": "Eldora Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-10-16T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 5,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 29,
+          "start_date": "2017-10-17",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-10-17",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "config_name": "Dirt",
+        "track_id": 288,
+        "track_name": "Lanier National Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-10-23T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 6,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 39,
+          "start_date": "2017-10-24",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-10-24",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "config_name": "Dirt",
+        "track_id": 275,
+        "track_name": "USA International Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-10-30T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 7,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 32,
+          "start_date": "2017-10-31",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-10-31",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "track_id": 279,
+        "track_name": "Volusia Speedway Park"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-11-06T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 8,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 37,
+          "start_date": "2017-11-07",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-11-07",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "track_id": 274,
+        "track_name": "Williams Grove Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-11-13T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 9,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 32,
+          "start_date": "2017-11-14",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-11-14",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "track_id": 273,
+        "track_name": "Eldora Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 3,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-11-20T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 10,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 29,
+          "start_date": "2017-11-21",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-11-21",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "config_name": "Dirt",
+        "track_id": 288,
+        "track_name": "Lanier National Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-11-27T23:58:00Z"
+    },
+    {
+      "season_id": 1929,
+      "race_week_num": 11,
+      "car_restrictions": [],
+      "category": "dirt_oval",
+      "category_id": 3,
+      "enable_pitlane_collisions": false,
+      "event_options": {
+        "allow_wave_arounds": true,
+        "cautions_enabled": true,
+        "qualify_scoring_type": 0,
+        "restart_type": 2,
+        "short_parade_lap": false,
+        "single_file_consec_cautions": false,
+        "standing_start": false,
+        "starting_grid_type": 1
+      },
+      "event_sessions": [
+        {
+          "laps": 32767,
+          "minutes": 3,
+          "start_time_offset": 0,
+          "type": 3,
+          "type_name": "Open Practice",
+          "unlimited_laps": true,
+          "unlimited_time": false
+        },
+        {
+          "laps": 2,
+          "minutes": 5,
+          "start_time_offset": 0,
+          "type": 4,
+          "type_name": "Lone Qualifying",
+          "unlimited_laps": false,
+          "unlimited_time": false
+        },
+        {
+          "laps": 35,
+          "minutes": 10080,
+          "start_time_offset": 0,
+          "type": 6,
+          "type_name": "Race",
+          "unlimited_laps": false,
+          "unlimited_time": true
+        }
+      ],
+      "full_course_cautions": true,
+      "practice_length": 3,
+      "qual_attached": true,
+      "qual_time_descriptors": [],
+      "qualify_laps": 2,
+      "qualify_length": 5,
+      "race_lap_limit": 35,
+      "race_time_descriptors": [
+        {
+          "day_offset": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end_offset_minutes": 1439,
+          "first_session_time": "00:30:00",
+          "repeat_minutes": 120,
+          "repeating": true,
+          "session_minutes": 39,
+          "start_date": "2017-11-28",
+          "super_session": false
+        }
+      ],
+      "race_time_limit": null,
+      "race_week_car_classes": [],
+      "restart_type": "Double-file Back",
+      "schedule_name": "dirt late pro- Races every 2 hours 30 past hour",
+      "season_name": "DIRTcar Pro Late Model Series - 2017 Season 4",
+      "series_id": 306,
+      "series_name": "DIRTcar Pro Late Model Series ",
+      "short_parade_lap": false,
+      "special_event_type": null,
+      "start_date": "2017-11-28",
+      "start_type": "Rolling",
+      "start_zone": false,
+      "track": {
+        "category": "dirt_oval",
+        "category_id": 3,
+        "config_name": "Dirt",
+        "track_id": 275,
+        "track_name": "USA International Speedway"
+      },
+      "track_state": {
+        "leave_marbles": false
+      },
+      "warmup_length": 0,
+      "weather": {
+        "fog": 0,
+        "rel_humidity": 55,
+        "simulated_time_multiplier": 1,
+        "simulated_time_offsets": [
+          0,
+          0
+        ],
+        "skies": 1,
+        "temp_units": 0,
+        "temp_value": 78,
+        "time_of_day": 0,
+        "type": 1,
+        "version": 0,
+        "weather_var_initial": 0,
+        "weather_var_ongoing": 0,
+        "wind_dir": 0,
+        "wind_units": 0,
+        "wind_value": 2
+      },
+      "week_end_time": "2017-12-04T23:58:00Z"
+    }
+  ],
+  "unowned_track_package_ids": [
+    213,
+    214,
+    233
+  ]
+}

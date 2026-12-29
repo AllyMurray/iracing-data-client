@@ -1,0 +1,706 @@
+[
+  {
+    "season_id": 5934,
+    "season_name": "IMSA Endurance Series - 2026 Season 1",
+    "active": true,
+    "allowed_season_members": null,
+    "car_class_ids": [
+      2523,
+      4011,
+      4029
+    ],
+    "car_switching": false,
+    "car_types": [
+      {
+        "car_type": "chevy"
+      },
+      {
+        "car_type": "gt3"
+      },
+      {
+        "car_type": "gtd"
+      },
+      {
+        "car_type": "gtp"
+      },
+      {
+        "car_type": "huracan"
+      },
+      {
+        "car_type": "lmdh"
+      },
+      {
+        "car_type": "lmp2"
+      },
+      {
+        "car_type": "p2"
+      },
+      {
+        "car_type": "prototype"
+      },
+      {
+        "car_type": "road"
+      },
+      {
+        "car_type": "sports"
+      },
+      {
+        "car_type": "sportscar"
+      }
+    ],
+    "caution_laps_do_not_count": false,
+    "complete": false,
+    "connection_black_flag": false,
+    "consec_caution_within_nlaps": 2,
+    "consec_cautions_single_file": false,
+    "cross_license": false,
+    "distributed_matchmaking": false,
+    "driver_change_rule": 2,
+    "driver_changes": true,
+    "drops": 2,
+    "enable_pitlane_collisions": false,
+    "fixed_setup": false,
+    "green_white_checkered_limit": 0,
+    "grid_by_class": true,
+    "hardcore_level": 0,
+    "has_supersessions": false,
+    "ignore_license_for_practice": true,
+    "incident_limit": 0,
+    "incident_warn_mode": 2,
+    "incident_warn_param1": 25,
+    "incident_warn_param2": 10,
+    "is_heat_racing": false,
+    "license_group": 4,
+    "license_group_types": [
+      {
+        "license_group_type": 4
+      }
+    ],
+    "lucky_dog": false,
+    "max_team_drivers": 16,
+    "max_weeks": 6,
+    "min_team_drivers": 1,
+    "multiclass": true,
+    "must_use_diff_tire_types_in_race": false,
+    "next_race_session": null,
+    "num_fast_tows": 0,
+    "num_opt_laps": 0,
+    "official": true,
+    "op_duration": 120,
+    "open_practice_session_type_id": 170,
+    "qualifier_must_start_race": false,
+    "race_week": 4,
+    "race_week_to_make_divisions": 0,
+    "reg_user_count": 8,
+    "region_competition": true,
+    "restrict_by_member": false,
+    "restrict_to_car": false,
+    "restrict_viewing": false,
+    "schedule_description": "Races every other Saturday at 2, 7, 18 GMT and Sunday at 14 GMT",
+    "schedules": [
+      {
+        "season_id": 5934,
+        "race_week_num": 0,
+        "car_restrictions": [],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 174,
+            "session_times": [
+              "2025-12-20T02:00:00Z",
+              "2025-12-20T07:00:00Z",
+              "2025-12-20T18:00:00Z",
+              "2025-12-21T14:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 160,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "lemans endurance - race 7 gmt",
+        "season_name": "IMSA Endurance Series - 2026 Season 1",
+        "series_id": 419,
+        "series_name": "IMSA Endurance Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2025-12-20",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Grand Prix",
+          "track_id": 572,
+          "track_name": "Autódromo Hermanos Rodríguez"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -3178596613105035,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 44,
+          "simulated_start_time": "2025-12-20T12:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 69,
+          "time_of_day": 9,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 22.2,
+            "temp_low": 20.8,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 12.5,
+            "wind_low": 9,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 5
+        },
+        "week_end_time": "2025-12-22T23:59:00Z"
+      },
+      {
+        "season_id": 5934,
+        "race_week_num": 1,
+        "car_restrictions": [],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 174,
+            "session_times": [
+              "2026-01-03T02:00:00Z",
+              "2026-01-03T07:00:00Z",
+              "2026-01-03T18:00:00Z",
+              "2026-01-04T14:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 160,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "lemans endurance - race 7 gmt",
+        "season_name": "IMSA Endurance Series - 2026 Season 1",
+        "series_id": 419,
+        "series_name": "IMSA Endurance Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2026-01-03",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "24 Heures du Mans",
+          "track_id": 268,
+          "track_name": "Circuit des 24 Heures du Mans"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 3454925275896107,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 61,
+          "simulated_start_time": "2026-03-01T17:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 18.7,
+            "temp_low": 18.7,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 16.7,
+            "wind_low": 12.1,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 5,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2026-01-05T23:59:00Z"
+      },
+      {
+        "season_id": 5934,
+        "race_week_num": 2,
+        "car_restrictions": [],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 174,
+            "session_times": [
+              "2026-01-17T02:00:00Z",
+              "2026-01-17T07:00:00Z",
+              "2026-01-17T18:00:00Z",
+              "2026-01-18T14:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 160,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "lemans endurance - race 7 gmt",
+        "season_name": "IMSA Endurance Series - 2026 Season 1",
+        "series_id": 419,
+        "series_name": "IMSA Endurance Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2026-01-17",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Grand Prix",
+          "track_id": 403,
+          "track_name": "Red Bull Ring"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 0,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -4417209953999135,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 8,
+          "rel_humidity": 47,
+          "simulated_start_time": "2026-04-01T08:45:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 66,
+          "time_of_day": 1,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 30,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 18.4,
+            "temp_low": 18.4,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 22.7,
+            "wind_low": 15.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 7,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2026-01-19T23:59:00Z"
+      },
+      {
+        "season_id": 5934,
+        "race_week_num": 3,
+        "car_restrictions": [],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 174,
+            "session_times": [
+              "2026-01-31T02:00:00Z",
+              "2026-01-31T07:00:00Z",
+              "2026-01-31T18:00:00Z",
+              "2026-02-01T14:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 160,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "lemans endurance - race 7 gmt",
+        "season_name": "IMSA Endurance Series - 2026 Season 1",
+        "series_id": 419,
+        "series_name": "IMSA Endurance Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2026-01-31",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Boot",
+          "track_id": 434,
+          "track_name": "Watkins Glen International"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -2587979206352357,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 73,
+          "simulated_start_time": "2026-05-01T14:20:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 0,
+            "temp_high": 19.8,
+            "temp_low": 19.1,
+            "temp_units": 1,
+            "wind_dir": 7,
+            "wind_high": 25.8,
+            "wind_low": 23.3,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2026-02-02T23:59:00Z"
+      },
+      {
+        "season_id": 5934,
+        "race_week_num": 4,
+        "car_restrictions": [],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 174,
+            "session_times": [
+              "2026-02-14T02:00:00Z",
+              "2026-02-14T07:00:00Z",
+              "2026-02-14T18:00:00Z",
+              "2026-02-15T14:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 160,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "lemans endurance - race 7 gmt",
+        "season_name": "IMSA Endurance Series - 2026 Season 1",
+        "series_id": 419,
+        "series_name": "IMSA Endurance Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2026-02-14",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Full Course",
+          "track_id": 18,
+          "track_name": "Road America"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 3066549649283039,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 60,
+          "simulated_start_time": "2026-04-01T17:50:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 2,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 18.5,
+            "temp_low": 18.5,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 19.4,
+            "wind_low": 12.8,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 13
+        },
+        "week_end_time": "2026-02-16T23:59:00Z"
+      },
+      {
+        "season_id": 5934,
+        "race_week_num": 5,
+        "car_restrictions": [],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 174,
+            "session_times": [
+              "2026-02-28T02:00:00Z",
+              "2026-02-28T07:00:00Z",
+              "2026-02-28T18:00:00Z",
+              "2026-03-01T14:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 160,
+        "race_week_car_class_ids": [],
+        "race_week_cars": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "lemans endurance - race 7 gmt",
+        "season_name": "IMSA Endurance Series - 2026 Season 1",
+        "series_id": 419,
+        "series_name": "IMSA Endurance Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2026-02-28",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Grand Prix",
+          "track_id": 239,
+          "track_name": "Autodromo Nazionale Monza"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 0,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 1610727955338279,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 8,
+          "rel_humidity": 73,
+          "simulated_start_time": "2026-04-01T14:05:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 25,
+            "skies_high": 2,
+            "skies_low": 2,
+            "temp_high": 19.2,
+            "temp_low": 19.1,
+            "temp_units": 1,
+            "wind_dir": 6,
+            "wind_high": 10.4,
+            "wind_low": 10,
+            "wind_units": 1
+          },
+          "weather_url": "https://example.invalid/",
+          "wind_dir": 1,
+          "wind_units": 0,
+          "wind_value": 4
+        },
+        "week_end_time": "2026-03-02T23:59:00Z"
+      }
+    ],
+    "season_quarter": 1,
+    "season_short_name": "2026 Season 1",
+    "season_year": 2026,
+    "send_to_open_practice": true,
+    "series_id": 419,
+    "short_parade_lap": false,
+    "start_date": "2025-12-16T00:00:00Z",
+    "start_on_qual_tire": false,
+    "start_zone": false,
+    "track_types": [
+      {
+        "track_type": "sports_car"
+      }
+    ],
+    "unsport_conduct_rule_mode": 4
+  }
+]

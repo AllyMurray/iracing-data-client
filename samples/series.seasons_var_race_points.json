@@ -1,0 +1,1088 @@
+[
+  {
+    "season_id": 4705,
+    "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+    "active": false,
+    "allowed_season_members": null,
+    "capture_anon_telem": false,
+    "car_class_ids": [
+      32
+    ],
+    "car_classes": {
+      "32": {
+        "car_class_id": 32,
+        "cars_in_class": [
+          {
+            "car_id": 34,
+            "package_id": 102
+          }
+        ],
+        "relative_speed": 33
+      }
+    },
+    "car_switching": false,
+    "car_types": [
+      {
+        "car_type": "miata"
+      },
+      {
+        "car_type": "mx5"
+      },
+      {
+        "car_type": "road"
+      },
+      {
+        "car_type": "sportscar"
+      }
+    ],
+    "caution_laps_do_not_count": false,
+    "complete": true,
+    "connection_black_flag": false,
+    "consec_caution_within_nlaps": 2,
+    "consec_cautions_single_file": false,
+    "distributed_matchmaking": false,
+    "driver_change_rule": 0,
+    "driver_changes": false,
+    "drops": 2,
+    "elig": {
+      "own_car": true,
+      "own_track": true
+    },
+    "enable_pitlane_collisions": false,
+    "equalize_fuel_fill_times": false,
+    "fixed_setup": true,
+    "forecast_gen_option": 0,
+    "green_white_checkered_limit": 0,
+    "grid_by_class": false,
+    "group_ids": [
+      1,
+      2,
+      11
+    ],
+    "hardcore_level": 1,
+    "has_mpr": false,
+    "has_supersessions": false,
+    "ignore_license_for_practice": true,
+    "incident_limit": 25,
+    "incident_warn_mode": 1,
+    "incident_warn_param1": 17,
+    "incident_warn_param2": 0,
+    "is_heat_racing": false,
+    "license_group": 1,
+    "license_group_types": [
+      {
+        "license_group_type": 1
+      }
+    ],
+    "lucky_dog": false,
+    "max_team_drivers": 1,
+    "max_weeks": 7,
+    "min_team_drivers": 1,
+    "multiclass": false,
+    "must_use_diff_tire_types_in_race": false,
+    "next_race_session": null,
+    "num_fast_tows": 1,
+    "num_opt_laps": 0,
+    "official": true,
+    "op_duration": 120,
+    "open_practice_session_type_id": 170,
+    "qualifier_must_start_race": false,
+    "race_points": 12,
+    "race_week": 6,
+    "race_week_to_make_divisions": 0,
+    "region_competition": false,
+    "restrict_by_member": true,
+    "restrict_to_car": false,
+    "restrict_viewing": false,
+    "schedule_description": "Races Friday at 21 GMT, Saturday and Sunday at 9, 16, 21 GMT ",
+    "schedules": [
+      {
+        "season_id": 4705,
+        "race_week_num": 0,
+        "car_restrictions": [
+          {
+            "car_id": 34,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "race_setup_id": 225154,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": true,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 3,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 2,
+            "minutes": 8,
+            "start_time_offset": 0,
+            "type": 4,
+            "type_name": "Lone Qualifying",
+            "unlimited_laps": false,
+            "unlimited_time": false
+          },
+          {
+            "laps": 32767,
+            "minutes": 20,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qual_time_descriptors": [],
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 34,
+            "session_times": [
+              "2024-02-16T20:00:00Z",
+              "2024-02-17T16:00:00Z",
+              "2024-02-17T17:00:00Z",
+              "2024-02-17T20:00:00Z",
+              "2024-02-18T16:00:00Z",
+              "2024-02-18T17:00:00Z",
+              "2024-02-18T20:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 20,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "Racing Prodigy - 21 GMT - Standing Start",
+        "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+        "series_id": 549,
+        "series_name": "Racing Prodigy Mazda Spec MX-5 Golden Ticket Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2024-02-16",
+        "start_type": "Standing",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "[Retired] Full Course",
+          "track_id": 47,
+          "track_name": "[Retired] WeatherTech Raceway at Laguna Seca"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 45,
+          "simulated_start_time": "2024-02-17T13:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0,
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2024-02-18T21:00:00Z"
+      },
+      {
+        "season_id": 4705,
+        "race_week_num": 1,
+        "car_restrictions": [
+          {
+            "car_id": 34,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "race_setup_id": 225154,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": true,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 3,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 2,
+            "minutes": 8,
+            "start_time_offset": 0,
+            "type": 4,
+            "type_name": "Lone Qualifying",
+            "unlimited_laps": false,
+            "unlimited_time": false
+          },
+          {
+            "laps": 32767,
+            "minutes": 20,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qual_time_descriptors": [],
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 34,
+            "session_times": [
+              "2024-02-23T20:00:00Z",
+              "2024-02-24T16:00:00Z",
+              "2024-02-24T17:00:00Z",
+              "2024-02-24T20:00:00Z",
+              "2024-02-25T16:00:00Z",
+              "2024-02-25T17:00:00Z",
+              "2024-02-25T20:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 20,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "Racing Prodigy - 21 GMT - Standing Start",
+        "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+        "series_id": 549,
+        "series_name": "Racing Prodigy Mazda Spec MX-5 Golden Ticket Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2024-02-23",
+        "start_type": "Standing",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "[Retired] Roval",
+          "track_id": 350,
+          "track_name": "[Retired] Charlotte Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 45,
+          "simulated_start_time": "2024-04-01T14:00:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0,
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2024-02-25T21:00:00Z"
+      },
+      {
+        "season_id": 4705,
+        "race_week_num": 2,
+        "car_restrictions": [
+          {
+            "car_id": 34,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "race_setup_id": 225154,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": true,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 3,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 2,
+            "minutes": 8,
+            "start_time_offset": 0,
+            "type": 4,
+            "type_name": "Lone Qualifying",
+            "unlimited_laps": false,
+            "unlimited_time": false
+          },
+          {
+            "laps": 32767,
+            "minutes": 20,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qual_time_descriptors": [],
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 34,
+            "session_times": [
+              "2024-03-01T20:00:00Z",
+              "2024-03-02T16:00:00Z",
+              "2024-03-02T17:00:00Z",
+              "2024-03-02T20:00:00Z",
+              "2024-03-03T16:00:00Z",
+              "2024-03-03T17:00:00Z",
+              "2024-03-03T20:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 20,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "Racing Prodigy - 21 GMT - Standing Start",
+        "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+        "series_id": 549,
+        "series_name": "Racing Prodigy Mazda Spec MX-5 Golden Ticket Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2024-03-01",
+        "start_type": "Standing",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Classic",
+          "track_id": 352,
+          "track_name": "Lime Rock Park"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 45,
+          "simulated_start_time": "2024-04-01T13:20:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0,
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2024-03-03T21:00:00Z"
+      },
+      {
+        "season_id": 4705,
+        "race_week_num": 3,
+        "car_restrictions": [
+          {
+            "car_id": 34,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "race_setup_id": 225154,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": true,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 3,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 2,
+            "minutes": 8,
+            "start_time_offset": 0,
+            "type": 4,
+            "type_name": "Lone Qualifying",
+            "unlimited_laps": false,
+            "unlimited_time": false
+          },
+          {
+            "laps": 32767,
+            "minutes": 20,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qual_time_descriptors": [],
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 34,
+            "session_times": [
+              "2024-03-08T20:00:00Z",
+              "2024-03-09T16:00:00Z",
+              "2024-03-09T17:00:00Z",
+              "2024-03-09T20:00:00Z",
+              "2024-03-10T16:00:00Z",
+              "2024-03-10T17:00:00Z",
+              "2024-03-10T20:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 20,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "Racing Prodigy - 21 GMT - Standing Start",
+        "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+        "series_id": 549,
+        "series_name": "Racing Prodigy Mazda Spec MX-5 Golden Ticket Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2024-03-08",
+        "start_type": "Standing",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Summit Point Raceway",
+          "track_id": 9,
+          "track_name": "Summit Point Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_gen_option": 0,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -80510310758577,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 45,
+          "simulated_start_time": "2024-03-09T12:35:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 2,
+            "skies_low": 1,
+            "temp_high": 20.2,
+            "temp_low": 20.3,
+            "temp_units": 1,
+            "wind_dir": 3,
+            "wind_high": 11.4,
+            "wind_low": 10.9,
+            "wind_units": 1
+          },
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2024-03-10T21:00:00Z"
+      },
+      {
+        "season_id": 4705,
+        "race_week_num": 4,
+        "car_restrictions": [
+          {
+            "car_id": 34,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "race_setup_id": 225154,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": true,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 3,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 2,
+            "minutes": 8,
+            "start_time_offset": 0,
+            "type": 4,
+            "type_name": "Lone Qualifying",
+            "unlimited_laps": false,
+            "unlimited_time": false
+          },
+          {
+            "laps": 32767,
+            "minutes": 20,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qual_time_descriptors": [],
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 34,
+            "session_times": [
+              "2024-03-15T20:00:00Z",
+              "2024-03-16T16:00:00Z",
+              "2024-03-16T17:00:00Z",
+              "2024-03-16T20:00:00Z",
+              "2024-03-17T16:00:00Z",
+              "2024-03-17T17:00:00Z",
+              "2024-03-17T20:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 20,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "Racing Prodigy - 21 GMT - Standing Start",
+        "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+        "series_id": 549,
+        "series_name": "Racing Prodigy Mazda Spec MX-5 Golden Ticket Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2024-03-15",
+        "start_type": "Standing",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "track_id": 451,
+          "track_name": "Rudskogen Motorsenter"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_gen_option": 0,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -38283106558216,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 74,
+          "simulated_start_time": "2024-05-01T13:55:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 1,
+            "temp_high": 19.1,
+            "temp_low": 19,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 12.8,
+            "wind_low": 12.3,
+            "wind_units": 1
+          },
+          "wind_dir": 4,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2024-03-17T21:00:00Z"
+      },
+      {
+        "season_id": 4705,
+        "race_week_num": 5,
+        "car_restrictions": [
+          {
+            "car_id": 34,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "race_setup_id": 225154,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": true,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 3,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 2,
+            "minutes": 8,
+            "start_time_offset": 0,
+            "type": 4,
+            "type_name": "Lone Qualifying",
+            "unlimited_laps": false,
+            "unlimited_time": false
+          },
+          {
+            "laps": 32767,
+            "minutes": 20,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qual_time_descriptors": [],
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 34,
+            "session_times": [
+              "2024-03-22T20:00:00Z",
+              "2024-03-23T16:00:00Z",
+              "2024-03-23T17:00:00Z",
+              "2024-03-23T20:00:00Z",
+              "2024-03-24T16:00:00Z",
+              "2024-03-24T17:00:00Z",
+              "2024-03-24T20:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 20,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "Racing Prodigy - 21 GMT - Standing Start",
+        "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+        "series_id": 549,
+        "series_name": "Racing Prodigy Mazda Spec MX-5 Golden Ticket Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2024-03-22",
+        "start_type": "Standing",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "International",
+          "track_id": 180,
+          "track_name": "Oulton Park Circuit"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_gen_option": 0,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": 122939597418530,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 58,
+          "simulated_start_time": "2024-03-23T13:05:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 66,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 1,
+            "skies_low": 1,
+            "temp_high": 19.1,
+            "temp_low": 19.2,
+            "temp_units": 1,
+            "wind_dir": 5,
+            "wind_high": 12.8,
+            "wind_low": 12.9,
+            "wind_units": 1
+          },
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 4
+        },
+        "week_end_time": "2024-03-24T21:00:00Z"
+      },
+      {
+        "season_id": 4705,
+        "race_week_num": 6,
+        "car_restrictions": [
+          {
+            "car_id": 34,
+            "max_dry_tire_sets": 0,
+            "max_pct_fuel_fill": 100,
+            "power_adjust_pct": 0,
+            "race_setup_id": 225154,
+            "weight_penalty_kg": 0
+          }
+        ],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": true,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 3,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 2,
+            "minutes": 8,
+            "start_time_offset": 0,
+            "type": 4,
+            "type_name": "Lone Qualifying",
+            "unlimited_laps": false,
+            "unlimited_time": false
+          },
+          {
+            "laps": 32767,
+            "minutes": 20,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 3,
+        "qual_attached": true,
+        "qual_time_descriptors": [],
+        "qualify_laps": 2,
+        "qualify_length": 8,
+        "race_lap_limit": null,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 34,
+            "session_times": [
+              "2024-03-29T20:00:00Z",
+              "2024-03-30T16:00:00Z",
+              "2024-03-30T17:00:00Z",
+              "2024-03-30T20:00:00Z",
+              "2024-03-31T16:00:00Z",
+              "2024-03-31T17:00:00Z",
+              "2024-03-31T20:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": 20,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "Racing Prodigy - 21 GMT - Standing Start",
+        "season_name": "Racing Prodigy Mazda MX-5 Golden Ticket Series - 2024 Season 1",
+        "series_id": 549,
+        "series_name": "Racing Prodigy Mazda Spec MX-5 Golden Ticket Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2024-03-29",
+        "start_type": "Standing",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Full Course",
+          "track_id": 465,
+          "track_name": "Virginia International Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 0,
+        "weather": {
+          "allow_fog": false,
+          "forecast_gen_option": 0,
+          "forecast_options": {
+            "allow_fog": false,
+            "forecast_type": 1,
+            "precipitation": 1,
+            "skies": 0,
+            "stop_precip": 0,
+            "temperature": 0,
+            "weather_seed": -124404911027972,
+            "wind_dir": 0,
+            "wind_speed": 0
+          },
+          "precip_option": 0,
+          "rel_humidity": 99,
+          "simulated_start_time": "2024-03-30T13:30:00",
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            15,
+            35
+          ],
+          "skies": 3,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 0,
+          "track_water": 0,
+          "version": 1,
+          "weather_summary": {
+            "max_precip_rate": 0,
+            "max_precip_rate_desc": "None",
+            "precip_chance": 0,
+            "skies_high": 3,
+            "skies_low": 1,
+            "temp_high": 18.6,
+            "temp_low": 18.7,
+            "temp_units": 1,
+            "wind_dir": 2,
+            "wind_high": 20.9,
+            "wind_low": 20.8,
+            "wind_units": 1
+          },
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 13
+        },
+        "week_end_time": "2024-03-31T21:00:00Z"
+      }
+    ],
+    "season_quarter": 1,
+    "season_short_name": "2024 Season 1",
+    "season_year": 2024,
+    "send_to_open_practice": true,
+    "series_id": 549,
+    "short_parade_lap": false,
+    "skipi_rating_exchanges": false,
+    "start_date": "2024-02-13T00:00:00Z",
+    "start_on_qual_tire": false,
+    "start_zone": false,
+    "track_types": [
+      {
+        "track_type": "sports_car"
+      }
+    ],
+    "unowned_track_package_ids": [
+      34,
+      268
+    ],
+    "unsport_conduct_rule_mode": 3
+  }
+]

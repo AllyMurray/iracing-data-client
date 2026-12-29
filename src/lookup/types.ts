@@ -54,7 +54,19 @@ const LookupFlairs = z.object({
 });
 const LookupGet = z.array(
   z.object({
-    lookups: z.array(z.unknown()),
+    lookups: z.array(
+      z.object({
+        lookupType: z.string(),
+        lookupValues: z.array(
+          z.object({
+            value: z.string(),
+            name: z.optional(z.string()),
+            description: z.string(),
+            seq: z.optional(z.number()),
+          }),
+        ),
+      }),
+    ),
     tag: z.string(),
   }),
 );

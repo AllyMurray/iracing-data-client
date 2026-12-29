@@ -1,5 +1,3 @@
-import { isMemberMap } from '../sample-data';
-
 /** ---- Generate Zod schema from JSON sample ---- */
 export function generateZodSchemaFromSample(sample: any, schemaName: string): string {
   function toResponseKey(key: string): string {
@@ -47,7 +45,7 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
     }
   }
 
-  function mergeArrayOfObjects(items: any[], depth: number = 0, field = ''): string {
+  function mergeArrayOfObjects(items: any[], depth: number = 0): string {
     // Merge all objects in the array to detect field variations
     const mergedObject: any = {};
     const fieldValues: Record<string, Set<any>> = {};
@@ -86,14 +84,12 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
       }
     }
 
-    // Read member maps before merging adds markers that would turn individual
-    // customer IDs into required or optional properties in the generated type.
-    if (isMemberMap(field)) {
-      const keys = Object.keys(fieldValues).filter((key) => !key.startsWith('__'));
-      if (keys.length && keys.every((key) => /^\d+$/.test(key))) {
-        const values = keys.flatMap((key) => [...fieldValues[key]]);
-        return `z.record(z.string(), ${getRecordValueSchemaFromValues(values, depth)})`;
-      }
+    // Numeric keys are IDs, including car/class counts and member maps.
+    // A fixed object schema would discard IDs absent from the samples.
+    const keys = Object.keys(fieldValues).filter((key) => !key.startsWith('__'));
+    if (keys.length && keys.every((key) => /^\d+$/.test(key))) {
+      const values = keys.flatMap((key) => [...fieldValues[key]]);
+      return `z.record(z.string(), ${getRecordValueSchemaFromValues(values, depth)})`;
     }
 
     const totalObjects = items.length;
@@ -106,7 +102,7 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
 
       if (nonNullObjects.length > 0) {
         // Recursively merge non-null nested objects
-        const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, depth + 1, fieldKey);
+        const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, depth + 1);
         // Store the merged schema (it will be processed by getZodTypeForValue)
         mergedObject[fieldKey] = { __mergedSchema: mergedNestedSchema };
 
@@ -133,6 +129,9 @@ export function generateZodSchemaFromSample(sample: any, schemaName: string): st
         // Recursively merge nested array items
         const mergedNestedSchema = mergeArrayOfObjects(allItems, depth + 1);
         mergedObject[fieldKey] = { __mergedArraySchema: mergedNestedSchema };
+      } else if (allItems.length > 0) {
+        // The first schedule can have an empty list of numeric car class IDs.
+        mergedObject[fieldKey] = allItems;
       }
     }
 
@@ -353,7 +352,11 @@ ${objIndent}})`;
       const nullableMarker = `__nullable_${key}`;
       const optionalMarker = `__optional_${key}`;
 
-      if (obj[nullableMarker] === true) {
+      if (value === null && (key.endsWith('_id') || key.endsWith('Id'))) {
+        // A list can contain only null pace car IDs even though the IDs,
+        // when present, are numbers. Apply the same rule as a single object.
+        zodType = 'z.nullable(z.number())';
+      } else if (obj[nullableMarker] === true) {
         // This field can be null based on sample variations
         if (zodType === 'z.null()') {
           // We need to find the actual type from the non-null values
@@ -369,19 +372,7 @@ ${objIndent}})`;
           zodType = `z.nullable(${zodType})`;
         }
       } else if (value === null) {
-        // Field is null - determine the type from field name patterns
-        // Common patterns for numeric IDs
-        if (
-          key.endsWith('_id') ||
-          key.endsWith('Id') ||
-          key === 'package_id' ||
-          key === 'packageId'
-        ) {
-          zodType = 'z.nullable(z.number())';
-        } else {
-          // Default to nullable unknown for other null fields
-          zodType = 'z.nullable(z.unknown())';
-        }
+        zodType = 'z.nullable(z.unknown())';
       } else if (value === undefined) {
         zodType = `z.optional(${zodType})`;
       } else if (value === '') {
@@ -454,16 +445,9 @@ ${objIndent}})`;
           }
         }
 
-        // Process nested arrays to merge all variations
+        // A populated array can follow an empty one, even for primitive IDs.
         for (const [fieldKey, allItems] of Object.entries(nestedArrays)) {
-          if (
-            allItems.length > 0 &&
-            allItems.every((item) => item && typeof item === 'object' && !Array.isArray(item))
-          ) {
-            // For nested arrays, we should recursively process them
-            // But for now, just use the collected items directly
-            mergedObject[fieldKey] = allItems;
-          }
+          mergedObject[fieldKey] = allItems;
         }
 
         // Check if any fields are dictionaries with mixed value types
@@ -514,7 +498,7 @@ ${objIndent}})`;
             !mergedObject[fieldKey]?.__recordSchema
           ) {
             // Recursively merge non-null nested objects
-            const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, 0, fieldKey);
+            const mergedNestedSchema = mergeArrayOfObjects(nonNullObjects, 0);
             // Extract just the object schema part (remove the const and z.array wrapper)
             const objectSchema = mergedNestedSchema
               .replace(/^const \w+ = z\.array\(/, '')

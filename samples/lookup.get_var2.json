@@ -1,0 +1,17 @@
+[
+  {
+    "lookups": [
+      {
+        "lookup_type": "weather_wind_speed_max",
+        "lookup_values": [
+          {
+            "value": "30",
+            "description": "Session weather max wind speed",
+            "seq": 30
+          }
+        ]
+      }
+    ],
+    "tag": "weather"
+  }
+]

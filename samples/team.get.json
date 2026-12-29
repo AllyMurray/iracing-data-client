@@ -1,33 +1,32 @@
 {
-  "team_id": -318499,
+  "team_id": -346109,
   "owner_id": -1,
-  "team_name": "WTEC Tide",
-  "created": "2023-06-15T20:38:18Z",
+  "team_name": "Team Driver 1",
+  "created": "2024-02-02T03:57:30Z",
   "hidden": false,
-  "message": "Sample message",
-  "about": "Sample description",
-  "url": "www.WtecRacing.Co.Uk",
-  "roster_count": 11,
+  "about": "",
+  "url": "",
+  "roster_count": 1,
   "recruiting": true,
   "private_wall": true,
-  "is_default": false,
+  "is_default": true,
   "is_owner": false,
   "is_admin": false,
   "suit": {
-    "pattern": 8,
-    "color1": "ffffff",
-    "color2": "1517bb",
-    "color3": "000000"
+    "pattern": 1,
+    "color1": "4bd3fd",
+    "color2": "ffffff",
+    "color3": "013990"
   },
   "owner": {
     "cust_id": -1,
     "display_name": "Driver 1",
     "helmet": {
-      "pattern": 41,
-      "color1": "ffffff",
-      "color2": "000000",
-      "color3": "0500f0",
-      "face_type": 5,
+      "pattern": 1,
+      "color1": "4bd3fd",
+      "color2": "ffffff",
+      "color3": "013990",
+      "face_type": 0,
       "helmet_type": 0
     },
     "owner": true,
@@ -39,7 +38,7 @@
   },
   "team_applications": [],
   "pending_requests": [],
-  "is_member": true,
+  "is_member": false,
   "is_applicant": false,
   "is_invite": false,
   "is_ignored": false,
@@ -48,155 +47,15 @@
       "cust_id": -1,
       "display_name": "Driver 1",
       "helmet": {
-        "pattern": 41,
-        "color1": "ffffff",
-        "color2": "000000",
-        "color3": "0500f0",
-        "face_type": 5,
+        "pattern": 1,
+        "color1": "4bd3fd",
+        "color2": "ffffff",
+        "color3": "013990",
+        "face_type": 0,
         "helmet_type": 0
       },
       "owner": true,
       "admin": true
-    },
-    {
-      "cust_id": -2,
-      "display_name": "Driver 2",
-      "helmet": {
-        "pattern": 28,
-        "color1": "000000",
-        "color2": "ff0000",
-        "color3": "000000",
-        "face_type": 0,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": true
-    },
-    {
-      "cust_id": -3,
-      "display_name": "Driver 3",
-      "helmet": {
-        "pattern": 12,
-        "color1": "0018f0",
-        "color2": "e2f222",
-        "color3": "0a0a0a",
-        "face_type": 0,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -4,
-      "display_name": "Driver 4",
-      "helmet": {
-        "pattern": 37,
-        "color1": "ff4747",
-        "color2": "001e6b",
-        "color3": "ffffff",
-        "face_type": 0,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -5,
-      "display_name": "Driver 5",
-      "helmet": {
-        "pattern": 68,
-        "color1": "000000",
-        "color2": "ff00f5",
-        "color3": "00f0ff",
-        "face_type": 4,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -6,
-      "display_name": "Driver 6",
-      "helmet": {
-        "pattern": 1,
-        "color1": "0b63d9",
-        "color2": "ffffff",
-        "color3": "ffffff",
-        "face_type": 8,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -7,
-      "display_name": "Driver 7",
-      "helmet": {
-        "pattern": 22,
-        "color1": "000000",
-        "color2": "ffffff",
-        "color3": "f57a31",
-        "face_type": 8,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -8,
-      "display_name": "Driver 8",
-      "helmet": {
-        "pattern": 67,
-        "color1": "000000",
-        "color2": "f34600",
-        "color3": "f34600",
-        "face_type": 11,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -9,
-      "display_name": "Driver 9",
-      "helmet": {
-        "pattern": 36,
-        "color1": "000000",
-        "color2": "ffffff",
-        "color3": "4f4f4f",
-        "face_type": 4,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -10,
-      "display_name": "Driver 10",
-      "helmet": {
-        "pattern": 63,
-        "color1": "ffffff",
-        "color2": "ffffff",
-        "color3": "ee7c06",
-        "face_type": 0,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -11,
-      "display_name": "Driver 11",
-      "helmet": {
-        "pattern": 63,
-        "color1": "000000",
-        "color2": "ff1700",
-        "color3": "ffffff",
-        "face_type": 0,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
     }
   ]
 }

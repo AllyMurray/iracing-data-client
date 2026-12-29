@@ -1,0 +1,1456 @@
+[
+  {
+    "season_id": 1946,
+    "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+    "active": false,
+    "allowed_season_members": null,
+    "capture_anon_telem": false,
+    "car_class_ids": [
+      50
+    ],
+    "car_classes": {
+      "50": {
+        "car_class_id": 50,
+        "cars_in_class": [
+          {
+            "car_id": 56,
+            "package_id": 158
+          },
+          {
+            "car_id": 103,
+            "package_id": 266
+          },
+          {
+            "car_id": 110,
+            "package_id": 286
+          }
+        ],
+        "relative_speed": 81
+      }
+    },
+    "car_switching": false,
+    "car_types": [
+      {
+        "car_type": "chevy"
+      },
+      {
+        "car_type": "classa"
+      },
+      {
+        "car_type": "cupcar"
+      },
+      {
+        "car_type": "nascar"
+      },
+      {
+        "car_type": "oval"
+      }
+    ],
+    "caution_laps_do_not_count": false,
+    "complete": true,
+    "connection_black_flag": false,
+    "consec_caution_within_nlaps": 2,
+    "consec_cautions_single_file": false,
+    "distributed_matchmaking": false,
+    "driver_change_rule": 0,
+    "driver_changes": false,
+    "drops": 1,
+    "elig": {
+      "own_car": false,
+      "own_track": true
+    },
+    "enable_pitlane_collisions": false,
+    "equalize_fuel_fill_times": false,
+    "fixed_setup": false,
+    "forecast_gen_option": 0,
+    "green_white_checkered_limit": 0,
+    "grid_by_class": false,
+    "group_ids": [
+      1,
+      2,
+      11
+    ],
+    "hardcore_level": 0,
+    "has_mpr": false,
+    "has_supersessions": false,
+    "ignore_license_for_practice": false,
+    "incident_limit": 15,
+    "incident_warn_mode": 0,
+    "incident_warn_param1": 0,
+    "incident_warn_param2": 0,
+    "is_heat_racing": false,
+    "license_group": 5,
+    "license_group_types": [
+      {
+        "license_group_type": 5
+      }
+    ],
+    "lucky_dog": true,
+    "max_team_drivers": 1,
+    "max_weeks": 10,
+    "min_team_drivers": 1,
+    "multiclass": false,
+    "must_use_diff_tire_types_in_race": false,
+    "next_race_session": null,
+    "num_fast_tows": 0,
+    "num_opt_laps": 0,
+    "official": true,
+    "op_duration": 120,
+    "open_practice_session_type_id": 170,
+    "qualifier_must_start_race": false,
+    "race_week": 9,
+    "race_week_to_make_divisions": 11,
+    "region_competition": false,
+    "restrict_by_member": false,
+    "restrict_to_car": false,
+    "restrict_viewing": false,
+    "schedule_description": "Race at 2 GMT on Wednesday. (Tuesday in the US timezones)",
+    "schedules": [
+      {
+        "season_id": 1946,
+        "race_week_num": 0,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 167,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 149,
+            "session_times": [
+              "2017-11-08T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 167,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 149,
+            "session_times": [
+              "2017-11-08T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2017-11-08",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": "Oval",
+          "track_id": 121,
+          "track_name": "[Legacy] Texas Motor Speedway - 2009"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 38,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 65,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 6,
+          "wind_units": 0,
+          "wind_value": 8
+        },
+        "week_end_time": "2017-11-08T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 1,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 156,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 37,
+            "session_times": [
+              "2017-11-15T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 156,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 37,
+            "session_times": [
+              "2017-11-15T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2017-11-15",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": "[Retired] Oval w/open dogleg",
+          "track_id": 236,
+          "track_name": "[Retired] Phoenix Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 28,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 72,
+          "time_of_day": 3,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 2,
+          "wind_units": 0,
+          "wind_value": 6
+        },
+        "week_end_time": "2017-11-15T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 2,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 134,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 125,
+            "session_times": [
+              "2017-11-22T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 134,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 125,
+            "session_times": [
+              "2017-11-22T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2017-11-22",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": "Oval",
+          "track_id": 20,
+          "track_name": "Homestead Miami Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 72,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 0,
+          "temp_units": 0,
+          "temp_value": 76,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 3,
+          "wind_units": 0,
+          "wind_value": 11
+        },
+        "week_end_time": "2017-11-22T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 3,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 100,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 119,
+            "session_times": [
+              "2017-11-29T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 100,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 119,
+            "session_times": [
+              "2017-11-29T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2017-11-29",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": "Oval",
+          "track_id": 225,
+          "track_name": "Auto Club Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 55,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 3,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2017-11-29T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 4,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 167,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 149,
+            "session_times": [
+              "2017-12-13T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 167,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 149,
+            "session_times": [
+              "2017-12-13T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2017-12-13",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": "Oval - 2008",
+          "track_id": 53,
+          "track_name": "EchoPark Speedway (Atlanta)"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 55,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2017-12-13T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 5,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 134,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 116,
+            "session_times": [
+              "2017-12-20T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 134,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 116,
+            "session_times": [
+              "2017-12-20T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2017-12-20",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 115,
+          "track_name": "Darlington Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 55,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2017-12-20T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 6,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 1,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 10,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 55,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 42,
+            "session_times": [
+              "2018-01-10T01:30:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 55,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 42,
+            "session_times": [
+              "2018-01-10T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Inside",
+        "schedule_name": "pro - oval road - 2 GMT race qual 130 10 min warm 3 lap qual ",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2018-01-10",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "[Retired] NASCAR Short",
+          "track_id": 48,
+          "track_name": "Sonoma Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 10,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 55,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2018-01-10T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 7,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 200,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 37,
+            "session_times": [
+              "2018-01-17T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 200,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 37,
+            "session_times": [
+              "2018-01-17T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2018-01-17",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": "[Retired] Richmond - 2007",
+          "track_id": 31,
+          "track_name": "Richmond Raceway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 55,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 3,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2018-01-17T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 8,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 200,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 141,
+            "session_times": [
+              "2018-01-24T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 200,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 141,
+            "session_times": [
+              "2018-01-24T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2018-01-24",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "track_id": 162,
+          "track_name": "Dover Motor Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 55,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 0,
+          "type": 1,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2018-01-24T23:50:00Z"
+      },
+      {
+        "season_id": 1946,
+        "race_week_num": 9,
+        "car_restrictions": [],
+        "category": "oval",
+        "category_id": 1,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": true,
+          "qualify_scoring_type": 0,
+          "restart_type": 2,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 100,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": true,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 128,
+            "session_times": [
+              "2018-01-31T01:45:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 100,
+        "race_time_descriptors": [
+          {
+            "repeating": false,
+            "session_minutes": 128,
+            "session_times": [
+              "2018-01-31T02:00:00Z"
+            ],
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Double-file Back",
+        "schedule_name": "pro oval - 2 GMT race qual at 45 past",
+        "season_name": "NASCAR iRacing Pro Series - Oval - 2017 Season",
+        "series_id": 95,
+        "series_name": "NASCAR iRacing Pro Series",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2018-01-31",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "oval",
+          "category_id": 1,
+          "config_name": "Oval",
+          "track_id": 191,
+          "track_name": "Daytona International Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 55,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 3,
+          "type": 0,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2018-02-01T23:50:00Z"
+      }
+    ],
+    "season_quarter": 4,
+    "season_short_name": "2017 Season",
+    "season_year": 2017,
+    "send_to_open_practice": false,
+    "series_id": 95,
+    "short_parade_lap": false,
+    "skipi_rating_exchanges": false,
+    "start_date": "2017-11-07T00:00:00Z",
+    "start_on_qual_tire": false,
+    "start_zone": false,
+    "track_types": [
+      {
+        "track_type": "oval"
+      }
+    ],
+    "unowned_track_package_ids": [
+      5,
+      23,
+      35,
+      36,
+      59,
+      61,
+      100,
+      151,
+      163
+    ],
+    "unsport_conduct_rule_mode": 0
+  },
+  {
+    "season_id": 2009,
+    "season_name": "13th Week iRacing Figure GR8",
+    "active": false,
+    "allowed_season_members": null,
+    "capture_anon_telem": false,
+    "car_class_ids": [
+      24,
+      48
+    ],
+    "car_classes": {
+      "24": {
+        "car_class_id": 24,
+        "cars_in_class": [
+          {
+            "car_id": 27,
+            "package_id": 83
+          }
+        ],
+        "relative_speed": 33
+      },
+      "48": {
+        "car_class_id": 48,
+        "cars_in_class": [
+          {
+            "car_id": 44,
+            "package_id": 136
+          }
+        ],
+        "relative_speed": 46
+      }
+    },
+    "car_switching": false,
+    "car_types": [
+      {
+        "car_type": "gs"
+      },
+      {
+        "car_type": "road"
+      },
+      {
+        "car_type": "sportscar"
+      }
+    ],
+    "caution_laps_do_not_count": false,
+    "complete": true,
+    "connection_black_flag": false,
+    "consec_caution_within_nlaps": 2,
+    "consec_cautions_single_file": false,
+    "distributed_matchmaking": false,
+    "driver_change_rule": 0,
+    "driver_changes": false,
+    "drops": 0,
+    "elig": {
+      "own_car": true,
+      "own_track": false
+    },
+    "enable_pitlane_collisions": false,
+    "equalize_fuel_fill_times": false,
+    "fixed_setup": false,
+    "forecast_gen_option": 0,
+    "green_white_checkered_limit": 0,
+    "grid_by_class": false,
+    "group_ids": [
+      1,
+      2
+    ],
+    "hardcore_level": 1,
+    "has_mpr": false,
+    "has_supersessions": false,
+    "ignore_license_for_practice": false,
+    "incident_limit": 0,
+    "incident_warn_mode": 0,
+    "incident_warn_param1": 0,
+    "incident_warn_param2": 0,
+    "is_heat_racing": false,
+    "license_group": 1,
+    "license_group_types": [
+      {
+        "license_group_type": 1
+      }
+    ],
+    "lucky_dog": false,
+    "max_team_drivers": 1,
+    "max_weeks": 31,
+    "min_team_drivers": 1,
+    "multiclass": true,
+    "must_use_diff_tire_types_in_race": false,
+    "next_race_session": null,
+    "num_fast_tows": 1,
+    "num_opt_laps": 0,
+    "official": false,
+    "op_duration": 120,
+    "open_practice_session_type_id": 170,
+    "qualifier_must_start_race": false,
+    "race_week": 0,
+    "race_week_to_make_divisions": 32,
+    "region_competition": false,
+    "restrict_by_member": false,
+    "restrict_to_car": false,
+    "restrict_viewing": false,
+    "schedules": [
+      {
+        "season_id": 2009,
+        "race_week_num": 0,
+        "car_restrictions": [],
+        "category": "sports_car",
+        "category_id": 5,
+        "enable_pitlane_collisions": false,
+        "event_options": {
+          "allow_wave_arounds": true,
+          "cautions_enabled": false,
+          "qualify_scoring_type": 0,
+          "restart_type": 0,
+          "short_parade_lap": false,
+          "single_file_consec_cautions": false,
+          "standing_start": false,
+          "starting_grid_type": 1
+        },
+        "event_sessions": [
+          {
+            "laps": 32767,
+            "minutes": 5,
+            "start_time_offset": 0,
+            "type": 3,
+            "type_name": "Open Practice",
+            "unlimited_laps": true,
+            "unlimited_time": false
+          },
+          {
+            "laps": 10,
+            "minutes": 10080,
+            "start_time_offset": 0,
+            "type": 6,
+            "type_name": "Race",
+            "unlimited_laps": false,
+            "unlimited_time": true
+          }
+        ],
+        "full_course_cautions": false,
+        "practice_length": 0,
+        "qual_attached": false,
+        "qual_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "end_offset_minutes": 1439,
+            "first_session_time": "00:05:00",
+            "repeat_minutes": 5,
+            "repeating": true,
+            "session_minutes": 11,
+            "start_date": "2017-12-05",
+            "super_session": false
+          }
+        ],
+        "qualify_laps": 0,
+        "qualify_length": 0,
+        "race_lap_limit": 10,
+        "race_time_descriptors": [
+          {
+            "day_offset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "end_offset_minutes": 1439,
+            "first_session_time": "00:00:00",
+            "repeat_minutes": 30,
+            "repeating": true,
+            "session_minutes": 11,
+            "start_date": "2017-12-05",
+            "super_session": false
+          }
+        ],
+        "race_time_limit": null,
+        "race_week_car_classes": [],
+        "restart_type": "Single-file Maintain",
+        "schedule_name": "13thweek oval 50 lap race every half pracqual every 5",
+        "season_name": "13th Week iRacing Figure GR8",
+        "series_id": 245,
+        "series_name": "13th Week iRacing Figure GR8",
+        "short_parade_lap": false,
+        "special_event_type": null,
+        "start_date": "2017-12-05",
+        "start_type": "Rolling",
+        "start_zone": false,
+        "track": {
+          "category": "road",
+          "category_id": 2,
+          "config_name": "Figure Eight",
+          "track_id": 217,
+          "track_name": "Irwindale Speedway"
+        },
+        "track_state": {
+          "leave_marbles": false
+        },
+        "warmup_length": 5,
+        "weather": {
+          "fog": 0,
+          "rel_humidity": 55,
+          "simulated_time_multiplier": 1,
+          "simulated_time_offsets": [
+            0
+          ],
+          "skies": 1,
+          "temp_units": 0,
+          "temp_value": 78,
+          "time_of_day": 2,
+          "type": 0,
+          "version": 0,
+          "weather_var_initial": 0,
+          "weather_var_ongoing": 0,
+          "wind_dir": 0,
+          "wind_units": 0,
+          "wind_value": 2
+        },
+        "week_end_time": "2017-12-11T23:55:00Z"
+      }
+    ],
+    "season_quarter": 4,
+    "season_short_name": "2017 Season 4 - 13th Week",
+    "season_year": 2017,
+    "send_to_open_practice": true,
+    "series_id": 245,
+    "short_parade_lap": false,
+    "skipi_rating_exchanges": false,
+    "start_date": "2017-12-05T00:00:00Z",
+    "start_on_qual_tire": false,
+    "start_zone": false,
+    "track_types": [
+      {
+        "track_type": "sports_car"
+      }
+    ],
+    "unowned_track_package_ids": [
+      6
+    ],
+    "unsport_conduct_rule_mode": 0
+  }
+]

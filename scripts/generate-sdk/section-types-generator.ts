@@ -3,6 +3,7 @@ import * as path from 'node:path';
 import { toPascal, toCamelCase } from './utils';
 import { type Flat } from './types';
 import { generateZodSchemaFromSample } from './schema-generator';
+import { sampleEndpoint } from '../sample-data';
 
 /** ---- Generate section types file ---- */
 export async function generateSectionTypes(
@@ -221,12 +222,12 @@ function findSampleVariations(baseSamplePath: string): string[] {
   // Look up its siblings using the endpoint name and include each file once.
   const baseDir = path.dirname(baseSamplePath);
   const selected = path.basename(baseSamplePath);
-  const baseName = selected.replace(/(?:_var\d+)?\.json$/, '');
+  const baseName = sampleEndpoint(selected);
 
   try {
     const files = fs.readdirSync(baseDir);
-    for (const file of files) {
-      if (file !== selected && file.startsWith(`${baseName}_var`) && file.endsWith('.json')) {
+    for (const file of files.sort()) {
+      if (file !== selected && file.endsWith('.json') && sampleEndpoint(file) === baseName) {
         sampleFiles.push(path.join(baseDir, file));
       }
     }

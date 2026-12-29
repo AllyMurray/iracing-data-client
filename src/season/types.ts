@@ -33,6 +33,7 @@ const SeasonRaceGuide = z.object({
       endTime: z.string(),
       sessionId: z.optional(z.number()),
       entryCount: z.number(),
+      splitCount: z.optional(z.number()),
     }),
   ),
   blockBeginTime: z.string(),

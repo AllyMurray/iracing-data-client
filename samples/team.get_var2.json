@@ -1,33 +1,32 @@
 {
-  "team_id": -318499,
+  "team_id": -361230,
   "owner_id": -1,
-  "team_name": "WTEC Tide",
-  "created": "2023-06-15T20:38:18Z",
+  "team_name": "Team Driver 1",
+  "created": "2024-04-27T18:36:09Z",
   "hidden": false,
-  "message": "Sample message",
   "about": "Sample description",
-  "url": "www.WtecRacing.Co.Uk",
-  "roster_count": 11,
-  "recruiting": true,
+  "url": "",
+  "roster_count": 2,
+  "recruiting": false,
   "private_wall": true,
-  "is_default": false,
-  "is_owner": false,
-  "is_admin": false,
+  "is_default": true,
+  "is_owner": true,
+  "is_admin": true,
   "suit": {
-    "pattern": 8,
+    "pattern": 1,
     "color1": "ffffff",
-    "color2": "1517bb",
-    "color3": "000000"
+    "color2": "000000",
+    "color3": "0a0a0a"
   },
   "owner": {
     "cust_id": -1,
     "display_name": "Driver 1",
     "helmet": {
-      "pattern": 41,
-      "color1": "ffffff",
-      "color2": "000000",
-      "color3": "0500f0",
-      "face_type": 5,
+      "pattern": 12,
+      "color1": "0018f0",
+      "color2": "e2f222",
+      "color3": "0a0a0a",
+      "face_type": 0,
       "helmet_type": 0
     },
     "owner": true,
@@ -48,13 +47,100 @@
       "cust_id": -1,
       "display_name": "Driver 1",
       "helmet": {
-        "pattern": 41,
-        "color1": "ffffff",
-        "color2": "000000",
-        "color3": "0500f0",
-        "face_type": 5,
+        "pattern": 12,
+        "color1": "0018f0",
+        "color2": "e2f222",
+        "color3": "0a0a0a",
+        "face_type": 0,
         "helmet_type": 0
       },
+      "licenses": [
+        {
+          "category_id": 1,
+          "category": "oval",
+          "category_name": "Oval",
+          "license_level": 2,
+          "safety_rating": 2.5,
+          "cpi": 10.10941,
+          "irating": 1350,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 1,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 5,
+          "category": "sports_car",
+          "category_name": "Sports Car",
+          "license_level": 19,
+          "safety_rating": 3.09,
+          "cpi": 51.073196,
+          "irating": 1651,
+          "tt_rating": 1332,
+          "mpr_num_races": 5,
+          "color": "0153db",
+          "group_name": "Class A",
+          "group_id": 5,
+          "pro_promotable": false,
+          "seq": 2,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 6,
+          "category": "formula_car",
+          "category_name": "Formula Car",
+          "license_level": 11,
+          "safety_rating": 3.57,
+          "cpi": 33.461452,
+          "irating": 1254,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "feec04",
+          "group_name": "Class C",
+          "group_id": 3,
+          "pro_promotable": false,
+          "seq": 3,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 3,
+          "category": "dirt_oval",
+          "category_name": "Dirt Oval",
+          "license_level": 2,
+          "safety_rating": 2.5,
+          "cpi": 10.10941,
+          "irating": 1350,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 4,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 4,
+          "category": "dirt_road",
+          "category_name": "Dirt Road",
+          "license_level": 2,
+          "safety_rating": 2.5,
+          "cpi": 10.10941,
+          "irating": 1350,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 5,
+          "mpr_num_tts": 0
+        }
+      ],
       "owner": true,
       "admin": true
     },
@@ -63,138 +149,99 @@
       "display_name": "Driver 2",
       "helmet": {
         "pattern": 28,
-        "color1": "000000",
-        "color2": "ff0000",
-        "color3": "000000",
-        "face_type": 0,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": true
-    },
-    {
-      "cust_id": -3,
-      "display_name": "Driver 3",
-      "helmet": {
-        "pattern": 12,
-        "color1": "0018f0",
-        "color2": "e2f222",
-        "color3": "0a0a0a",
-        "face_type": 0,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -4,
-      "display_name": "Driver 4",
-      "helmet": {
-        "pattern": 37,
-        "color1": "ff4747",
-        "color2": "001e6b",
-        "color3": "ffffff",
-        "face_type": 0,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -5,
-      "display_name": "Driver 5",
-      "helmet": {
-        "pattern": 68,
-        "color1": "000000",
-        "color2": "ff00f5",
-        "color3": "00f0ff",
-        "face_type": 4,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -6,
-      "display_name": "Driver 6",
-      "helmet": {
-        "pattern": 1,
-        "color1": "0b63d9",
+        "color1": "0143eb",
         "color2": "ffffff",
-        "color3": "ffffff",
-        "face_type": 8,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -7,
-      "display_name": "Driver 7",
-      "helmet": {
-        "pattern": 22,
-        "color1": "000000",
-        "color2": "ffffff",
-        "color3": "f57a31",
-        "face_type": 8,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -8,
-      "display_name": "Driver 8",
-      "helmet": {
-        "pattern": 67,
-        "color1": "000000",
-        "color2": "f34600",
-        "color3": "f34600",
-        "face_type": 11,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -9,
-      "display_name": "Driver 9",
-      "helmet": {
-        "pattern": 36,
-        "color1": "000000",
-        "color2": "ffffff",
-        "color3": "4f4f4f",
-        "face_type": 4,
-        "helmet_type": 0
-      },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -10,
-      "display_name": "Driver 10",
-      "helmet": {
-        "pattern": 63,
-        "color1": "ffffff",
-        "color2": "ffffff",
-        "color3": "ee7c06",
+        "color3": "ff8a00",
         "face_type": 0,
         "helmet_type": 0
       },
-      "owner": false,
-      "admin": false
-    },
-    {
-      "cust_id": -11,
-      "display_name": "Driver 11",
-      "helmet": {
-        "pattern": 63,
-        "color1": "000000",
-        "color2": "ff1700",
-        "color3": "ffffff",
-        "face_type": 0,
-        "helmet_type": 0
-      },
+      "licenses": [
+        {
+          "category_id": 1,
+          "category": "oval",
+          "category_name": "Oval",
+          "license_level": 2,
+          "safety_rating": 2.38,
+          "cpi": 9.386023,
+          "irating": 1257,
+          "tt_rating": 1350,
+          "mpr_num_races": 1,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 1,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 5,
+          "category": "sports_car",
+          "category_name": "Sports Car",
+          "license_level": 6,
+          "safety_rating": 2.95,
+          "cpi": 19.518667,
+          "irating": 1436,
+          "tt_rating": 1350,
+          "mpr_num_races": 14,
+          "color": "fc8a27",
+          "group_name": "Class D",
+          "group_id": 2,
+          "pro_promotable": false,
+          "seq": 2,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 6,
+          "category": "formula_car",
+          "category_name": "Formula Car",
+          "license_level": 6,
+          "safety_rating": 2.06,
+          "cpi": 11.436302,
+          "irating": 983,
+          "tt_rating": 1350,
+          "mpr_num_races": 1,
+          "color": "fc8a27",
+          "group_name": "Class D",
+          "group_id": 2,
+          "pro_promotable": false,
+          "seq": 3,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 3,
+          "category": "dirt_oval",
+          "category_name": "Dirt Oval",
+          "license_level": 2,
+          "safety_rating": 2.5,
+          "cpi": 10.10941,
+          "irating": 1350,
+          "tt_rating": 1350,
+          "mpr_num_races": 0,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 4,
+          "mpr_num_tts": 0
+        },
+        {
+          "category_id": 4,
+          "category": "dirt_road",
+          "category_name": "Dirt Road",
+          "license_level": 2,
+          "safety_rating": 2.87,
+          "cpi": 12.901028,
+          "irating": 1135,
+          "tt_rating": 1350,
+          "mpr_num_races": 7,
+          "color": "fc0706",
+          "group_name": "Rookie",
+          "group_id": 1,
+          "pro_promotable": false,
+          "seq": 5,
+          "mpr_num_tts": 0
+        }
+      ],
       "owner": false,
       "admin": false
     }
