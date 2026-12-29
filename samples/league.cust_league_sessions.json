@@ -77,7 +77,7 @@
       "league_id": 15123,
       "league_name": "NEC League Series 2026/2027",
       "league_season_id": 137914,
-      "league_season_name": "NEC",
+      "league_season_name": "Sample league season",
       "session_type": 3,
       "order_id": 51857199,
       "min_license_level": 1,
@@ -1369,9 +1369,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 283076,
-          "qual_setup_filename": "sonoma.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 283076,
-          "race_setup_filename": "sonoma.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 543
         },
         {
@@ -1384,9 +1384,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 237992,
-          "qual_setup_filename": "sonoma.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 237992,
-          "race_setup_filename": "sonoma.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 288
         },
         {
@@ -1399,9 +1399,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 237955,
-          "qual_setup_filename": "sonoma.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 237955,
-          "race_setup_filename": "sonoma.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 321
         },
         {
@@ -1414,9 +1414,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 238029,
-          "qual_setup_filename": "sonoma.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 238029,
-          "race_setup_filename": "sonoma.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 399
         }
       ],

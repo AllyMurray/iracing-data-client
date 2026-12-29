@@ -265,6 +265,89 @@ describe('API sample sanitisation', () => {
     ]);
   });
 
+  it('removes member references from heat settings, season names and nested setup filenames', () => {
+    const session = {
+      host: { display_name: 'Hidden Name', cust_id: 812345 },
+      league_season_name: 'Hidden Name 812345',
+      heat_ses_info: {
+        heat_info_name: 'Heat for Hidden Name 812345',
+        description: 'Contact Hidden Owner 923456',
+        heat_laps: 12,
+      },
+      cars: [
+        { race_setup_filename: '812345-Hidden Name.sto', qual_setup_filename: 'Hidden Owner.sto' },
+        { race_setup_filename: null, qual_setup_filename: '' },
+      ],
+    };
+    for (const endpoint of [
+      'hosted.sessions',
+      'hosted.combined_sessions',
+      'league.cust_league_sessions',
+      'league.season_sessions',
+    ]) {
+      const response = { sessions: [session] };
+      const sample = sanitiseSample(endpoint, response);
+      expect(sample).toEqual({
+        sessions: [
+          {
+            host: { display_name: 'Driver 1', cust_id: -1 },
+            league_season_name: 'Sample league season',
+            heat_ses_info: {
+              heat_info_name: 'Sample heat',
+              description: 'Sample heat description',
+              heat_laps: 12,
+            },
+            cars: [
+              {
+                race_setup_filename: 'sample-race.sto',
+                qual_setup_filename: 'sample-qualifying.sto',
+              },
+              { race_setup_filename: null, qual_setup_filename: '' },
+            ],
+          },
+        ],
+      });
+      expect(sanitiseSample(endpoint, sample)).toEqual(sample);
+      expect(generateZodSchemaFromSample(sample, 'Test')).toBe(
+        generateZodSchemaFromSample(response, 'Test'),
+      );
+    }
+    expect(
+      sanitiseSample('league.seasons', { seasons: [{ season_name: 'Hidden Owner 923456' }] }),
+    ).toEqual({
+      seasons: [{ season_name: 'Sample league season' }],
+    });
+    const official = {
+      season_name: 'Official Series',
+      heat_ses_info: { heat_info_name: 'Sprint', description: 'Ten laps' },
+    };
+    expect(sanitiseSample('series.seasons', [official])).toEqual([official]);
+  });
+
+  it('masks account balances and login times while preserving their types', () => {
+    const member = {
+      last_login: '2031-02-01T12:34:56Z',
+      account: { ir_dollars: 12.5, ir_credits: 8, status: 'active' },
+    };
+    const sample = sanitiseSample('member.info', member);
+    expect(sample).toEqual({
+      last_login: '2000-01-01T00:00:00Z',
+      account: { ir_dollars: 0, ir_credits: 0, status: 'active' },
+    });
+    expect(sanitiseSample('member.info', sample)).toEqual(sample);
+    expect(sanitiseSample('member.profile', { member_info: member })).toEqual({
+      member_info: sample,
+    });
+    expect(sanitiseSample('member.get', { members: [member, { last_login: null }] })).toEqual({
+      members: [sample, { last_login: null }],
+    });
+    expect(
+      sanitiseSample('member.info', { account: { irDollars: '27.00', irCredits: null } }),
+    ).toEqual({
+      account: { irDollars: '0', irCredits: null },
+    });
+  });
+
   it('masks a driver ID repeated in a lap-data group ID and unsigned path', () => {
     const lap = {
       chunk_info: { base_download_url: 'https://example.org/laps/812345/' },
@@ -429,12 +512,20 @@ describe('API sample sanitisation', () => {
     try {
       const file = join(dir, 'member.get_var2.json');
       const named = join(dir, 'league.season_sessions_var_winner.json');
+      const hosted = join(dir, 'hosted.sessions.json');
       const input = JSON.stringify({ cust_id: 923456, display_name: 'Hidden Name' });
       writeFileSync(file, input);
       writeFileSync(named, JSON.stringify({ winner: { id: 923456, name: 'Hidden Name' } }));
+      writeFileSync(
+        hosted,
+        JSON.stringify({
+          sessions: [{ cars: [{ race_setup_filename: 'Hidden Name 923456.sto' }] }],
+        }),
+      );
       const report = run('sanitise-samples', ['--check', dir], 1);
       expect(report).toContain('member.get_var2.json');
       expect(report).toContain('league.season_sessions_var_winner.json');
+      expect(report).toContain('hosted.sessions.json');
       expect(readFileSync(file, 'utf8')).toBe(input);
       run('sanitise-samples', [dir]);
       expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({
@@ -444,6 +535,7 @@ describe('API sample sanitisation', () => {
       expect(JSON.parse(readFileSync(named, 'utf8'))).toEqual({
         winner: { id: -1, name: 'Driver 1' },
       });
+      expect(readFileSync(hosted, 'utf8')).not.toMatch(/Hidden Name|923456/);
       run('sanitise-samples', ['--check', dir]);
     } finally {
       rmSync(dir, { recursive: true, force: true });

@@ -669,9 +669,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 230834,
-          "qual_setup_filename": "chilibowl.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 230834,
-          "race_setup_filename": "chilibowl.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 467
         }
       ],
@@ -739,10 +739,10 @@
         "consolation_scores_champ_points": true,
         "created": "2018-03-15T18:32:49Z",
         "cust_id": 0,
-        "description": "50 Entries  5 Minute Practice \r\n5, 8-lap heats  Top 3 Transfer directly to the Feature \r\nD-Main - 10 laps  Top 4 Transfer to C Main \r\nC-Main - 15 Laps  Top 4 Transfer to B Main \r\nB Main - 20 Laps  Top 8 Transfer to A Main \r\nA Main (Feature) - 23 Drivers  30 Laps",
+        "description": "Sample heat description",
         "heat_caution_type": 0,
         "heat_info_id": 1024,
-        "heat_info_name": "iRacing - 50 Entries - 5 heat races - Stacked Consolations - 5 min practice",
+        "heat_info_name": "Sample heat",
         "heat_laps": 8,
         "heat_length_minutes": 15,
         "heat_max_field_size": 10,
@@ -948,9 +948,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 277333,
-          "qual_setup_filename": "fixed.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 303647,
-          "race_setup_filename": "baseline.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 416
         }
       ],
@@ -1420,9 +1420,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 264203,
-          "qual_setup_filename": "baseline.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 264203,
-          "race_setup_filename": "baseline.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 379
         }
       ],
@@ -2156,7 +2156,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 302928,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 456
         },
         {
@@ -2169,7 +2169,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 303246,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 401
         },
         {
@@ -2182,7 +2182,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 303229,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 484
         },
         {
@@ -2195,7 +2195,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 303324,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 438
         },
         {
@@ -2208,7 +2208,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 296732,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 471
         },
         {
@@ -2221,7 +2221,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 303159,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 345
         },
         {
@@ -2234,7 +2234,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 302959,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 343
         },
         {
@@ -2247,7 +2247,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 289323,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 532
         }
       ],
@@ -3508,10 +3508,10 @@
         "consolation_scores_champ_points": true,
         "created": "2018-03-15T18:33:56Z",
         "cust_id": 0,
-        "description": "50 Entries  30 Minute Practice \r\n5, 8-lap heats  Top 3 Transfer directly to the Feature \r\nD-Main - 10 laps  Top 4 Transfer to C Main \r\nC-Main - 15 Laps  Top 4 Transfer to B Main \r\nB Main - 20 Laps  Top 8 Transfer to A Main \r\nA Main (Feature)  23 Drivers 30 Laps",
+        "description": "Sample heat description",
         "heat_caution_type": 0,
         "heat_info_id": 1025,
-        "heat_info_name": "iRacing - 50 Entries - 5 heat races - Stacked Consolations - 30 min practice",
+        "heat_info_name": "Sample heat",
         "heat_laps": 8,
         "heat_length_minutes": 15,
         "heat_max_field_size": 10,

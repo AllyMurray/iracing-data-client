@@ -18,6 +18,10 @@ const memberText: Record<string, string> = {
   sessionname: 'Sample session',
   sessiondesc: 'Sample session description',
   airostername: 'Sample AI roster',
+  leagueseasonname: 'Sample league season',
+  racesetupfilename: 'sample-race.sto',
+  qualsetupfilename: 'sample-qualifying.sto',
+  lastlogin: '2000-01-01T00:00:00Z',
 };
 
 function fieldName(key: string): string {
@@ -192,10 +196,21 @@ export function sanitiseSample(endpoint: string, response: unknown): unknown {
       if (typeof value === 'number') return value === 0 ? value : sampleId(value);
       if (typeof value === 'string') return value === '0' ? value : String(sampleId(value));
     }
+    if (parent === 'account' && (field === 'irdollars' || field === 'ircredits')) {
+      if (typeof value === 'number') return 0;
+      if (typeof value === 'string') return '0';
+    }
     if (typeof value !== 'string') return value;
 
     if (isMemberKey(parent, key)) return `Driver ${alias(key)}`;
     if (Object.hasOwn(memberText, field)) return memberText[field];
+    if (field === 'seasonname' && endpoint.startsWith('league.'))
+      return memberText.leagueseasonname;
+    // Official series also have heat names and descriptions supplied by iRacing.
+    if (parent === 'heatsesinfo' && /^(?:hosted|league)\./.test(endpoint)) {
+      if (field === 'heatinfoname') return 'Sample heat';
+      if (field === 'description') return 'Sample heat description';
+    }
     if (field === 'rules' && endpoint.startsWith('league.')) return 'Sample league rules';
     if (signedLink.test(value)) return field === 'chunkfilenames' ? 'chunk.json' : placeholderUrl;
     // This path can contain a driver ID even if neither ID is returned separately.

@@ -71,7 +71,7 @@
       "league_id": 4402,
       "league_name": "ACI ESPORT Formula",
       "league_season_id": 128881,
-      "league_season_name": "Campionato Italiano ACI ESport F4 2026",
+      "league_season_name": "Sample league season",
       "session_type": 11,
       "order_id": 47141182,
       "min_license_level": 1,
@@ -714,7 +714,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 280540,
-          "race_setup_filename": "Vets_S26_Rd7_Sebring_80L_JMcK.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 492
         },
         {
@@ -727,7 +727,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 280541,
-          "race_setup_filename": "Vets_S26_Rd7_Sebring_80L_JMcK.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 488
         }
       ],
@@ -869,7 +869,7 @@
       "league_id": 12984,
       "league_name": "Shake n' Bake",
       "league_season_id": 127032,
-      "league_season_name": "Time Attack - 2026 992.2 PCup Season 1",
+      "league_season_name": "Sample league season",
       "session_type": 12,
       "order_id": 45842864,
       "min_license_level": 1,

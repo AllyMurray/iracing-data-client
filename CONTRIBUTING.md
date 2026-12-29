@@ -375,11 +375,12 @@ qualifying sessions.
 requires explicit, affirmative, revocable consent to publish a member's display
 name or customer identifier. The scraper and the standings probe use synthetic
 names and IDs within each fixture, including member-map keys and repeated
-references in owner and winner fields. Session titles, session descriptions,
+references in owner and winner fields. Session titles and descriptions, hosted
+and league heat names and descriptions, setup filenames, league season names,
 team names in registrations and results, AI roster names, league rules, about
-text and messages can name people absent from a response, so the scraper
-replaces non-empty values with examples. It also replaces signed links, lap
-download paths and URLs containing customer IDs.
+text and messages can name people absent from a response. The scraper replaces
+non-empty values with examples. It also masks account balances, last login
+times, signed links, lap download paths and URLs containing customer IDs.
 Race statistics, settings, car and track data, and ordinary links retain their
 original values. These rules apply only when saving fixtures. The SDK returns
 the API's values.

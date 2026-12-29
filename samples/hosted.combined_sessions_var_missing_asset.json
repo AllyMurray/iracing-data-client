@@ -3653,9 +3653,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 280816,
-          "qual_setup_filename": "peccgb_s6_round3q.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 280815,
-          "race_setup_filename": "peccgb_s6_round3.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 367
         }
       ],
@@ -3675,7 +3675,7 @@
         "cust_id": -11,
         "heat_caution_type": 0,
         "heat_info_id": 214897,
-        "heat_info_name": "peccgb",
+        "heat_info_name": "Sample heat",
         "heat_laps": 25,
         "heat_length_minutes": 25,
         "heat_max_field_size": 30,
@@ -3947,9 +3947,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 267936,
-          "qual_setup_filename": "high_downforce.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 267936,
-          "race_setup_filename": "high_downforce.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 518
         }
       ],
@@ -4200,9 +4200,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 280812,
-          "qual_setup_filename": "lagunaseca_R.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 280811,
-          "race_setup_filename": "lagunaseca_Q.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 463
         }
       ],
@@ -4846,9 +4846,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 271598,
-          "qual_setup_filename": "baseline.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 271598,
-          "race_setup_filename": "baseline.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 291
         },
         {
@@ -4861,9 +4861,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 257569,
-          "qual_setup_filename": "baseline.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 257569,
-          "race_setup_filename": "baseline.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 377
         },
         {
@@ -4876,9 +4876,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 257578,
-          "qual_setup_filename": "baseline.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 257578,
-          "race_setup_filename": "baseline.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 392
         },
         {
@@ -4891,9 +4891,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 243722,
-          "qual_setup_filename": "baseline.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 243722,
-          "race_setup_filename": "baseline.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 375
         }
       ],
@@ -11163,7 +11163,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 276714,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 456
         },
         {
@@ -11176,7 +11176,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 276955,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 449
         },
         {
@@ -11189,7 +11189,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 270944,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 484
         },
         {
@@ -11202,7 +11202,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 277039,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 401
         },
         {
@@ -11215,7 +11215,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 243604,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 329
         },
         {
@@ -11228,7 +11228,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 277108,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 438
         },
         {
@@ -11241,7 +11241,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 276966,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 476
         },
         {
@@ -11254,7 +11254,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 276695,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 498
         },
         {
@@ -11267,7 +11267,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 276740,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 343
         },
         {
@@ -11280,7 +11280,7 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "race_setup_id": 272510,
-          "race_setup_filename": "ringmeister.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 532
         }
       ],
@@ -11559,9 +11559,9 @@
           "power_adjust_pct": 0,
           "max_dry_tire_sets": 0,
           "qual_setup_id": 277096,
-          "qual_setup_filename": "fixed.sto",
+          "qual_setup_filename": "sample-qualifying.sto",
           "race_setup_id": 277096,
-          "race_setup_filename": "fixed.sto",
+          "race_setup_filename": "sample-race.sto",
           "package_id": 438
         }
       ],
